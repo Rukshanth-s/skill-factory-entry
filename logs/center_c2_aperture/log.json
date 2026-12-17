@@ -1,0 +1,105 @@
+{
+ "task": "center_c2_aperture",
+ "model": "claude-opus-5-5",
+ "dev_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "iterations": [
+  {
+   "iteration": 1,
+   "kind": "experiment",
+   "file": "01_experiment.py",
+   "llm": {
+    "tokens_in": 2091,
+    "tokens_out": 1366,
+    "seconds": 12.3
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 11.7,
+     "printed": "truth keys ['beamShift', 'c2Aperture', 'c2Stig', 'gunTilt', 'eucentricZ_um', 'rotationCentre_mrad', 'objApertureOffset_mrad', 'projector', 'objStig_nm', 'defocus_nm', 'scherzer_nm', 'gunShift', 'pivotX', 'pivotY', 'comaFree_mrad', 'diffStig', 'saAperture_um', 'seed', 'threefoldAstig_nm', 'voltageCentre_mrad', 'stageTilt_deg', 'drift_nm', 'level', 'c2LensOffAxis_um', 'intensityWalk_nm', 'thermal_nm', 'htDrift_ppm', 'htDefocus_nm', 'gunDrift', 'fullsim']\nc2Aperture 0.34131281919078904\nap 1.7326358238283266e-05 -5.710342306966546e-06 I 0.457138 mag MagnificationData(label=Mh 20000 x, magnification_sub_mode=Mh, objective_lens_mode=HM, nominal=20000, calibrated=19600, rotation=0) spot 3\nbeam shift 0.0 0.0\nexp=0.01 I0 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=852 max=857 c=(2.23,1.57) r=94.5 edge=0 dt=1.22\nexp=0.05 I0 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=4245 max=4251 c=(2.23,1.58) r=94.5 edge=0 dt=0.45\nexp=0.20 I0 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=16971 max=16979 c=(2.24,1.58) r=94.5 edge=0 dt=0.46\nI=0.440 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=2 p99.8=1301 max=1305 c=(8.48,1.95) r=171.0 edge=0 dt=0.37\nI=0.457 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=4191 max=4197 c=(3.00,2.01) r=95.1 edge=0 dt=0.39\nI=0.465 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=10745 max=10753 c=(-0.24,1.67) r=59.3 edge=0 dt=0.46\nI=0.470 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=27701 max=27723 c=(-2.23,1.37) r=36.9 edge=0 dt=0.47\nI=0.474 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=65535 max=65535 c=(-3.86,1.22) r=20.2 edge=0 dt=0.38\nI=0.479 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=2933 max=65535 c=(-5.89,0.94) r=13.6 edge=0 dt=0.38\nI=0.484 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=61741 max=61779 c=(-7.87,0.76) r=24.7 edge=0 dt=0.38\nI=0.490 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=14153 max=14162 c=(-10.32,0.40) r=51.7 edge=0 dt=0.42\nI=0.500 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=4078 max=4084 c=(-14.33,-0.07) r=96.4 edge=0 dt=0.39\nI=0.515 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=2 p99.8=1424 max=1428 c=(-20.41,-0.81) r=163.4 edge=0 dt=0.38\nmoved 1e-05 0 readback 2.7326358238283265e-05 -5.710342306966546e-06 truth 0.16612609532604677\n  I=0.470 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=27697 max=27709 c=(-8.78,0.50) r=36.9 edge=0 dt=0.41\n  I=0.474 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=65535 max=65535 c=(-6.60,1.23) r=20.2 edge=0 dt=0.40\n  I=0.484 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=61738 max=61777 c=(-4.64,0.75) r=24.6 edge=0 dt=0.39\n  I=0.490 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=14151 max=14161 c=(-3.51,0.42) r=51.7 edge=0 dt=0.37\nmoved 0 1e-05 readback 1.7326358238283266e-05 4.289657693033455e-06 truth 0.6379931837518777\n  I=0.470 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=27696 max=27710 c=(-3.64,5.63) r=36.9 edge=0 dt=0.41\n  I=0.474 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=65535 max=65535 c=(-3.87,3.93) r=20.2 edge=0 dt=0.43\n  I=0.484 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=61745 max=61782 c=(-7.94,-2.55) r=24.6 edge=0 dt=0.43\n  I=0.490 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=14152 max=14162 c=(-10.33,-6.41) r=51.7 edge=0 dt=0.50\nmoved -1e-05 0 readback 7.326358238283266e-06 -5.710342306966546e-06 truth 0.8398755869410954\n  I=0.470 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=27698 max=27714 c=(1.50,0.51) r=36.9 edge=0 dt=0.49\n  I=0.474 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=65535 max=65535 c=(-1.10,1.23) r=20.2 edge=0 dt=0.44\n  I=0.484 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=61734 max=61766 c=(-11.06,0.72) r=24.6 edge=0 dt=0.45\n  I=0.490 shape=(512, 512) px=5.87206793e-09 min=0 p1=0 med=0 p99.8=14152 max=14160 c=(-17.11,0.40) r=51.7 edge=0 dt=0.41\nrestored truth 0.34131281919078904 total s 11.7\n"
+    }
+   ],
+   "comment": "I'm starting with an experiment, since I don't know three things yet: how `ap.position` maps to the misalignment, how the beam looks on the screen at different intensities, and how far its centre moves. It measures the beam centroid and size on FLUCAM at several intensities, for the starting aperture position and after a known shift in x and y."
+  },
+  {
+   "iteration": 2,
+   "kind": "skill",
+   "file": "02_skill.py",
+   "llm": {
+    "tokens_in": 6061,
+    "tokens_out": 4450,
+    "seconds": 43.3
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": true,
+     "error": null,
+     "details": {
+      "start": 0.34131281919078904,
+      "end": 0.0003976594295819209
+     },
+     "seconds": 3.6,
+     "printed": "w0 [-12.91  -1.57] J px/um [[1.905, -0.001], [0.002, -1.898]]\nwalk [0.024 0.006] correction um [-0.013  0.003]\nmoved um 6.78 -0.819 converged True time 3.6\n"
+    },
+    {
+     "seed": 2,
+     "ok": true,
+     "error": null,
+     "details": {
+      "start": 0.28561809270875527,
+      "end": 0.0009505402204606359
+     },
+     "seconds": 4.1,
+     "printed": "w0 [10.56 -2.56] J px/um [[1.907, 0.0], [-0.0, -1.908]]\nwalk [ 0.062 -0.009] correction um [-0.032 -0.005]\nmoved um -5.534 -1.34 converged True time 4.1\n"
+    },
+    {
+     "seed": 3,
+     "ok": true,
+     "error": null,
+     "details": {
+      "start": 0.3249242043029518,
+      "end": 0.0003795204308403264
+     },
+     "seconds": 3.8,
+     "printed": "w0 [-11.     5.62] J px/um [[1.9, -0.005], [0.0, -1.906]]\nwalk [ 0.006 -0.012] correction um [-0.003 -0.006]\nmoved um 5.798 2.951 converged True time 3.8\n"
+    },
+    {
+     "seed": 4,
+     "ok": true,
+     "error": null,
+     "details": {
+      "start": 0.270983617210295,
+      "end": 0.0003287996206528075
+     },
+     "seconds": 4.2,
+     "printed": "w0 [-9.    5.06] J px/um [[1.907, -0.003], [0.001, -1.907]]\nwalk [-0.019 -0.015] correction um [ 0.01  -0.008]\nmoved um 4.721 2.66 converged True time 4.2\n"
+    },
+    {
+     "seed": 5,
+     "ok": true,
+     "error": null,
+     "details": {
+      "start": 0.27054549236316233,
+      "end": 0.0002182736578382313
+     },
+     "seconds": 4.0,
+     "printed": "w0 [ 7.37 -7.2 ] J px/um [[1.903, 0.002], [0.001, -1.903]]\nwalk [0.017 0.019] correction um [-0.009  0.01 ]\nmoved um -3.87 -3.786 converged True time 4.0\n"
+    }
+   ],
+   "comment": "The experiment gives enough to write a first skill.\n\n**What I learned (seed 1)**\n- **Scale:** the four truth values fit misalignment = distance from centre / 20 \u00b5m, on both axes. Success (< 0.01) therefore means getting within 0.2 \u00b5m.\n- **Signal:** the beam centroid moves linearly with both intensity and aperture offset. Between I = 0.474 and 0.490, the walk changes by about 0.95 px per \u00b5m. Solving for zero walk gives a correction of (+6.76, -0.86) \u00b5m, while truth gives (+6.78, -0.81) \u00b5m. That would leave a misalignment of about 0.003.\n- **Trap:** after a downward intensity step, the centroid is shifted by about (-1.4, -0.9) px. This shows up at 0.440 and at every return to 0.470, and it is gone after the next upward step. It looks like lens hysteresis and would cause an error of more than 1 \u00b5m.\n\n**What the skill does**\n1. It measures the walk between I = 0.465 and 0.497. This is a wide range without saturation, with the beam well inside the frame. It always approaches from below, via 0.450.\n2. It shifts the aperture in x and then in y to measure the 2x2 response on the current microscope, so no gain is hard-coded.\n3. It solves for zero walk, moves there, then re-measures and corrects until the remaining correction is negligible.\n\nI haven't confirmed that setting 0.450 without taking an image clears the hysteresis. The scores will show that.",
+   "score": 0.9870369151806276
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "task": "eucentric_height",
+ "model": "claude-opus-5-5",
+ "dev_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "iterations": [
+  {
+   "iteration": 1,
+   "kind": "experiment",
+   "file": "01_experiment.py",
+   "llm": {
+    "tokens_in": 2112,
+    "tokens_out": 1897,
+    "seconds": 17.0
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 27.2,
+     "printed": "truth {'beamShift': 0.020084276376175693, 'c2Aperture': 0.010239384575723702, 'c2Stig': 0.029525668473215774, 'gunTilt': 0.026587013522574875, 'eucentricZ_um': 14.798747162218206, 'rotationCentre_mrad': 0.3138177817920223, 'objApertureOffset_mrad': None, 'projector': 0.019891438954509795, 'objStig_nm': 1.234157260134824, 'defocus_nm': 14795.750020866659, 'scherzer_nm': -60.708307386428864, 'gunShift': 0.01493274145119358, 'pivotX': 0.03929308367660269, 'pivotY': 0.02713648549979553, 'comaFree_mrad': 0.3138177817920223, 'diffStig': 0.01340382493333891, 'saAperture_um': None, 'seed': 1, 'threefoldAstig_nm': 291.1137075908482, 'voltageCentre_mrad': 0.29755535079952894, 'stageTilt_deg': [0, 0], 'drift_nm': [0.0, 0.01], 'level': 'slight', 'c2LensOffAxis_um': 0.49999999999999994, 'intensityWalk_nm': 517.0470073841382, 'thermal_nm': [-0.0, -0.0], 'htDrift_ppm': 0.004, 'htDefocus_nm': 0.0, 'gunDrift': 0.00013339945254502806, 'fullsim': {'defocus_nm': 14795.750020866659, 'A1_nm': 1.234157260134824, 'A1_deg': -62.19123571179821, 'tilt_mrad': [0.31303944193565303, -0.02208863874212778], 'objOff_mrad': [-0.02625146812573681, -0.17613666694302696], 'lm': False}}\nstage 4.7286498801026714e-08 1.8018547853037414e-06 0.0 0.0 None\nmag MagnificationData(label=Mh 98000 x, magnification_sub_mode=Mh, objective_lens_mode=HM, nominal=98000, calibrated=96040, rotation=0) defocus 0.0 C2 0.457138\nmag 8300 px_nm 13.962 mean 33794.0 std 257564.0 min 0 max 2056852 repeat (0, 0, 0.9999999369747161) 2 frames 3.15s\nmag 14000 px_nm 8.562 mean 82902.4 std 399015.1 min 0 max 2056727 repeat (0, 0, 0.9999995221171104) 2 frames 1.89s\nmag 28500 px_nm 4.180 mean 116367.5 std 259357.1 min 0 max 1546787 repeat (0, 0, 0.9999875272527575) 2 frames 1.17s\nmag 46000 px_nm 2.523 mean 116364.7 std 126979.5 min 0 max 1061586 repeat (0, 0, 0.9998741184086182) 2 frames 0.85s\nmag 98000 px_nm 1.195 mean 54584.3 std 14018.9 min 0 max 625383 repeat (0, 0, 0.9881451168269098) 2 frames 1.64s\n--- tilt series at 8300 err_um 14.798747162218206\ndeg 1 read 1.000 shift_um row 0.000 col 0.000 q 1.00 move 0.04s x 0.047 y 1.802 z 0.000\ndeg 2 read 2.000 shift_um row 0.000 col 0.000 q 1.00 move 0.03s x 0.047 y 1.802 z 0.000\ndeg 4 read 4.000 shift_um row 0.000 col 0.000 q 1.00 move 0.03s x 0.047 y 1.802 z 0.000\ndeg 8 read 8.000 shift_um row 0.000 col 0.000 q 1.00 move 0.08s x 0.047 y 1.802 z 0.000\ndeg -4 read -3.923 shift_um row 0.000 col 0.000 q 1.00 move 0.03s x 0.047 y 1.802 z 0.000\ndeg 0 read -0.071 shift_um row 0.000 col 0.000 q 1.00 move 0.03s x 0.047 y 1.802 z 0.000\n--- tilt series at 28500 err_um 14.798747162218206\ndeg 1 read 1.000 shift_um row 0.000 col 0.000 q 1.00 move 0.04s x 0.047 y 1.802 z 0.000\ndeg 2 read 2.000 shift_um row 0.000 col 0.000 q 1.00 move 0.03s x 0.047 y 1.802 z 0.000\ndeg 4 read 4.000 shift_um row 0.000 col 0.000 q 1.00 move 0.04s x 0.047 y 1.802 z 0.000\ndeg 8 read 8.000 shift_um row 0.000 col 0.000 q 1.00 move 0.03s x 0.047 y 1.802 z 0.000\ndeg -4 read -3.956 shift_um row 0.000 col 0.000 q 1.00 move 0.03s x 0.047 y 1.802 z 0.000\ndeg 0 read -0.042 shift_um row 0.000 col 0.000 q 1.00 move 0.03s x 0.047 y 1.802 z 0.000\n--- z moves\ndz asked 3.00 read 3.000 err before 14.798747162218206 after 17.798747162218206\ndz asked -3.00 read -3.000 err before 17.798747162218206 after 14.798747162218206\ntotal 27.2s\n"
+    }
+   ],
+   "comment": "This is a first experiment, so there is no result to build on yet. It measures pixel size, frame time and image contrast at several magnifications. It then measures how the image shifts with alpha tilt compared with the true height error, and how repeatable stage tilt and z moves are. The skill can use the shift-tilt slope to calculate the height error."
+  },
+  {
+   "iteration": 2,
+   "kind": "experiment",
+   "file": "02_experiment.py",
+   "llm": {
+    "tokens_in": 5724,
+    "tokens_out": 3389,
+    "seconds": 30.2
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 2,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 39.0,
+     "printed": "truth err -6.078914064634592 defocus_nm -6075.924189841054\ndefocus +1um -> truth defocus_nm -5075.920387804917\nC2 0.457 mag 14000 lit 0.99 mean 116384 max 2053496\nC2 0.457 mag 28500 lit 0.24 mean 116404 max 593316\nC2 0.457 mag 46000 lit 0.66 mean 116396 max 256597\nC2 0.457 mag 98000 lit 0.99 mean 39735 max 86328\nC2 0.430 mag 14000 lit 0.28 mean 116299 max 427524\nC2 0.430 mag 28500 lit 0.95 mean 95729 max 124656\nC2 0.430 mag 46000 lit 0.99 mean 36458 max 53362\nC2 0.430 mag 98000 lit 0.99 mean 8182 max 17313\nC2 0.400 mag 14000 lit 0.71 mean 116282 max 167909\nC2 0.400 mag 28500 lit 0.99 mean 38899 max 48334\nC2 0.400 mag 46000 lit 0.99 mean 14177 max 20169\nC2 0.400 mag 98000 lit 0.99 mean 3181 max 6316\nC2 0.457 mag 28500 focus=start err -6.08 px_nm 4.180 lit 0.24 mean 116409 std 205647\n  deg 0.5 d_read 0.500 expect_nm -53 row 0 col 0 q 0.83 q2 0.73\n  deg 1 d_read 1.000 expect_nm -106 row 0 col 4 q 0.84 q2 0.62\n  deg 2 d_read 2.000 expect_nm -212 row 0 col 0 q 0.85 q2 0.62\nC2 0.457 mag 46000 focus=start err -6.08 px_nm 2.523 lit 0.66 mean 116396 std 83109\n  deg 0.5 d_read 0.436 expect_nm -46 row -5 col 45 q 0.72 q2 0.45\n  deg 1 d_read 1.000 expect_nm -106 row -13 col 106 q 0.50 q2 0.46\n  deg 2 d_read 2.000 expect_nm -212 row 3 col 3 q 0.47 q2 0.42\nC2 0.457 mag 98000 focus=start err -6.08 px_nm 1.195 lit 0.99 mean 39731 std 1808\n  deg 0.5 d_read 0.433 expect_nm -46 row -5 col 47 q 0.81 q2 0.07\n  deg 1 d_read 1.000 expect_nm -106 row -11 col 106 q 0.72 q2 0.07\n  deg 2 d_read 2.000 expect_nm -212 row -22 col 212 q 0.54 q2 0.07\nC2 0.430 mag 28500 focus=start err -6.08 px_nm 4.180 lit 0.95 mean 95742 std 19848\n  deg 0.5 d_read 0.444 expect_nm -47 row -4 col 46 q 0.42 q2 0.20\n  deg 1 d_read 1.000 expect_nm -106 row -13 col 105 q 0.31 q2 0.21\n  deg 2 d_read 2.000 expect_nm -212 row -25 col 213 q 0.25 q2 0.20\nC2 0.430 mag 46000 focus=start err -6.08 px_nm 2.523 lit 0.99 mean 36455 std 897\n  deg 0.5 d_read 0.448 expect_nm -48 row -5 col 48 q 0.51 q2 0.03\n  deg 1 d_read 1.000 expect_nm -106 row -13 col 106 q 0.44 q2 0.03\n  deg 2 d_read 2.000 expect_nm -212 row -23 col 212 q 0.44 q2 0.02\nC2 0.430 mag 98000 focus=start err -6.08 px_nm 1.195 lit 0.99 mean 8183 std 440\n  deg 0.5 d_read 0.455 expect_nm -48 row -5 col 48 q 0.73 q2 0.07\n  deg 1 d_read 1.000 expect_nm -106 row -11 col 105 q 0.58 q2 0.06\n  deg 2 d_read 2.000 expect_nm -212 row -22 col 212 q 0.48 q2 0.06\nC2 0.43 mag 46000 focus=specimen err -6.08 px_nm 2.523 lit 0.99 mean 38148 std 470\n  deg 0.5 d_read 0.452 expect_nm -48 row -5 col 50 q 0.04 q2 0.02\n  deg 1 d_read 1.000 expect_nm -106 row -13 col 106 q 0.04 q2 0.02\n  deg 2 d_read 2.000 expect_nm -212 row -23 col 209 q 0.04 q2 0.03\n  deg -1 d_read -0.969 expect_nm 103 row 10 col -101 q 0.05 q2 0.02\nz moved, want 2.0, mag 46000 err 2.00 px_nm 2.523 lit 0.99 mean 38714 std 572\n  deg 2 d_read 2.000 expect_nm 70 row 8 col -68 q 0.13 q2 0.02\n  deg 5 d_read 5.000 expect_nm 174 row 18 col -172 q 0.11 q2 0.02\n  deg 10 d_read 10.000 expect_nm 347 row 38 col -343 q 0.04 q2 0.02\nz moved, want 0.0, mag 46000 err 0.00 px_nm 2.523 lit 0.99 mean 38127 std 468\n  deg 2 d_read 1.959 expect_nm 0 row 0 col 0 q 0.05 q2 0.02\n  deg 5 d_read 5.000 expect_nm 0 row -3 col -3 q 0.04 q2 0.02\n  deg 10 d_read 10.000 expect_nm 0 row -320 col -61 q 0.02 q2 0.02\ntotal 39.0s\n"
+    }
+   ],
+   "comment": "The zero shifts with correlation 1.00 look like an artefact. At low magnification the bright edge of the beam is in the frame and stays fixed, so the correlation probably locked onto that edge instead of the specimen.\n\nThis experiment divides out the illumination and masks the beam edge. It then compares measured shifts with the expected err\u00b7sin(tilt) at three magnifications, with the beam as found and spread, and with the objective at its starting focus and refocused on the specimen. It also repeats the measurement after changing z, to check the sign and slope. I use seed 2 to get a second starting state."
+  },
+  {
+   "iteration": 3,
+   "kind": "skill",
+   "file": "03_skill.py",
+   "llm": {
+    "tokens_in": 10289,
+    "tokens_out": 4257,
+    "seconds": 39.8
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": true,
+     "error": null,
+     "details": {
+      "start_um": 14.798747162218206,
+      "end_um": -0.03387880304281765
+     },
+     "seconds": 2.8,
+     "printed": "deg 1.0 err 14.83 um q 0.38 q2 0.03 perp 1 nm ok True\nz 0.00 -> -14.83 um\ndeg 3.0 err -0.05 um q 0.32 q2 0.02 perp -0 nm ok True\nend z -14.83 um tilt 0.000 deg converged True\n"
+    },
+    {
+     "seed": 2,
+     "ok": true,
+     "error": null,
+     "details": {
+      "start_um": -6.078914064634592,
+      "end_um": 0.03612144364637526
+     },
+     "seconds": 2.8,
+     "printed": "deg 1.0 err -6.12 um q 0.44 q2 0.02 perp 1 nm ok True\nz 0.00 -> 6.12 um\ndeg 3.0 err 0.05 um q 0.32 q2 0.02 perp 0 nm ok True\nend z 6.12 um tilt 0.000 deg converged True\n"
+    },
+    {
+     "seed": 3,
+     "ok": true,
+     "error": null,
+     "details": {
+      "start_um": 10.420811523101293,
+      "end_um": -0.05301921366969964
+     },
+     "seconds": 2.9,
+     "printed": "deg 1.0 err 10.47 um q 0.58 q2 0.03 perp -0 nm ok True\nz 0.00 -> -10.47 um\ndeg 3.0 err -0.05 um q 0.33 q2 0.02 perp -0 nm ok True\nend z -10.47 um tilt 0.000 deg converged True\n"
+    },
+    {
+     "seed": 4,
+     "ok": true,
+     "error": null,
+     "details": {
+      "start_um": -11.789072954258883,
+      "end_um": -0.006013375391514586
+     },
+     "seconds": 2.7,
+     "printed": "deg 1.0 err -11.78 um q 0.59 q2 0.04 perp 0 nm ok True\nz 0.00 -> 11.78 um\ndeg 3.0 err 0.00 um q 0.23 q2 0.02 perp -0 nm ok True\nend z 11.78 um tilt 0.000 deg converged True\n"
+    },
+    {
+     "seed": 5,
+     "ok": true,
+     "error": null,
+     "details": {
+      "start_um": -7.221346826269292,
+      "end_um": 0.04331188788075302
+     },
+     "seconds": 2.7,
+     "printed": "deg 1.0 err -7.26 um q 0.43 q2 0.03 perp -1 nm ok True\nz 0.00 -> 7.26 um\ndeg 3.0 err 0.05 um q 0.33 q2 0.02 perp 0 nm ok True\nend z 7.26 um tilt 0.000 deg converged True\n"
+    }
+   ],
+   "comment": "The \"zero shift\" in iteration 1 was the fixed beam edge. With the beam spread (C2 about 0.43) and the illumination divided out, the shift follows err\u00b7sin(tilt) to within a few nm. It lies along about (row +0.11, col \u22120.99) for a positive error. The stage readback of the tilt is accurate enough to use directly.\n\nContrast almost disappears when the specimen is in focus, which is what happens near the eucentric height when focus is left at its start value.\n\nThis skill works as follows:\n- **Setup:** it uses 46000x with the beam spread.\n- **First pass:** it measures with a 1\u00b0 tilt, where the starting height error itself supplies the defocus contrast, then corrects z.\n- **Later passes:** it offsets the focus by \u22124 \u00b5m to keep contrast and measures with a 3\u00b0 tilt, where one pixel is about 0.05 \u00b5m of height. It repeats until the remaining error is small.\n- **Weak correlation:** it rejects the measurement and retries with a different focus, then a nearby area.\n- **Sign check:** the shift direction has only been confirmed on seed 2, so the skill flips the sign if a correction doubles the error.",
+   "score": 0.9908184160116256
+  }
+ ]
+}
