@@ -26,6 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PROMPTS, LOGS, SKILLS = ROOT / "factory" / "prompts", ROOT / "logs", ROOT / "skills"
 TASKS = ["tem_autofocus", "eucentric_height", "center_c2_aperture", "find_particles", "raster_count"]
 DEV_SEEDS = [1, 2, 3, 4, 5]
+# second round: one seed for each of the six particle classes (3 sizes x round or needle), and a margin above F1 = 0.6
+ROUND2 = {"find_particles": {"seeds": [1, 2, 4, 12, 20, 26], "min_f1": 0.70}}
 MAX_SKILLS, MAX_EXPERIMENTS = 8, 6
 RUN_TIMEOUT_S = 300
 MAX_FRAME = 1024                  # larger frames can take 6 GB of memory in the twin
@@ -126,9 +128,8 @@ def run_on_twin(kind, path, task, seed, port):
     return res
 
 
-def score(runs):
+def score(runs, n):
     """The bench's score: success rate / (1 + mean time / 300 s)."""
-    n = len(DEV_SEEDS)
     return sum(r["ok"] for r in runs) / n / (1 + sum(r["seconds"] for r in runs) / len(runs) / 300)
 
 
@@ -150,14 +151,20 @@ def feedback(entry):
     return "\n".join(lines)
 
 
-def develop(task, port):
-    folder = LOGS / task
+def develop(task, port, round2=False):
+    """round2: go on from the skill in skills/ with the seeds in ROUND2; the result goes to logs/<task>_round2/best.py."""
+    folder = LOGS / (task + "_round2" if round2 else task)
+    seeds = ROUND2[task]["seeds"] if round2 else DEV_SEEDS
+    min_f1 = ROUND2[task]["min_f1"] if round2 else 0.0
     if (folder / "log.json").exists():
         sys.exit("%s exists: move it away to start a new development run" % folder)
     folder.mkdir(parents=True)
     system = (PROMPTS / "system.md").read_text()
     prompt = (PROMPTS / (task + ".md")).read_text()
     history, log, best = "", [], None
+    if round2:
+        prompt += "\n" + (PROMPTS / (task + "_round2.md")).read_text()
+        prompt += "\n```python\n%s```\n" % (SKILLS / (task + ".py")).read_text()
     n_skill = n_exp = 0
     while n_skill < MAX_SKILLS:
         budget = "Left: %d skill attempts, %d experiments." % (MAX_SKILLS - n_skill, MAX_EXPERIMENTS - n_exp)
@@ -180,45 +187,47 @@ def develop(task, port):
                  "comment": re.sub(r"```.*?```", "", reply, flags=re.S).strip()}
         if not bad:
             wanted = re.search(r"^# *SEED: *(\d+)", code, re.M | re.I)
-            seed = int(wanted.group(1)) if wanted and int(wanted.group(1)) in DEV_SEEDS else DEV_SEEDS[0]
-            for s in ([seed] if kind == "experiment" else DEV_SEEDS):
+            seed = int(wanted.group(1)) if wanted and int(wanted.group(1)) in seeds else seeds[0]
+            for s in ([seed] if kind == "experiment" else seeds):
                 entry["runs"].append(run_on_twin(kind, path, task, s, port))
-                if kind == "skill" and sum(not r["ok"] for r in entry["runs"]) >= 3:
+                if kind == "skill" and not round2 and sum(not r["ok"] for r in entry["runs"]) >= 3:
                     break                                     # clearly not working yet: save twin time
         if kind == "skill":
-            entry["score"] = score(entry["runs"]) if entry["runs"] else 0.0
+            entry["score"] = score(entry["runs"], len(seeds)) if entry["runs"] else 0.0
         log.append(entry)
         (folder / "log.json").write_text(json.dumps(
-            {"task": task, "model": MODEL, "dev_seeds": DEV_SEEDS, "iterations": log}, indent=1))
+            {"task": task, "model": MODEL, "dev_seeds": seeds, "iterations": log}, indent=1))
         text = feedback(entry)
         history += "\n# Iteration %d (%s)\n%s\n```python\n%s```\n## Result\n%s\n" % (
             k, kind, entry["comment"], code, text)
         passed = sum(r["ok"] for r in entry["runs"]) if kind == "skill" else 0
-        print("%s %02d %-10s %s" % (task, k, kind, "passed %d/%d score %.3f" % (passed, len(DEV_SEEDS), entry["score"])
+        print("%s %02d %-10s %s" % (task, k, kind, "passed %d/%d score %.3f" % (passed, len(seeds), entry["score"])
               if kind == "skill" else "done"), bad or "", flush=True)
-        if kind == "skill" and passed and (best is None or entry["score"] > best):
+        done = passed == len(seeds) and all(r["details"].get("f1", 1.0) >= min_f1 for r in entry["runs"])
+        if done or (passed and (best is None or entry["score"] > best)):
             best = entry["score"]
             SKILLS.mkdir(exist_ok=True)
-            (SKILLS / (task + ".py")).write_text(code)
-        if passed == len(DEV_SEEDS):
+            (folder / "best.py" if round2 else SKILLS / (task + ".py")).write_text(code)
+        if done:
             break
     print("%s finished: best score %s" % (task, best), flush=True)
 
 
 def report():
     print("| Task | Iterations | Experiments | Skill attempts | LLM calls | Tokens in / out | Twin time (min) | "
-          "Best on seeds 1-5 |\n|---|---|---|---|---|---|---|---|")
-    for task in TASKS:
+          "Best on development seeds |\n|---|---|---|---|---|---|---|---|")
+    for task in TASKS + [t + "_round2" for t in ROUND2]:
         f = LOGS / task / "log.json"
         if not f.exists():
             continue
-        it = json.loads(f.read_text())["iterations"]
+        data = json.loads(f.read_text())
+        it = data["iterations"]
         skills = [e for e in it if e["kind"] == "skill"]
         best = max([sum(r["ok"] for r in e["runs"]) for e in skills] or [0])
         print("| `%s` | %d | %d | %d | %d | %d / %d | %.1f | %d/%d |" % (
             task, len(it), len(it) - len(skills), len(skills), len(it), sum(e["llm"]["tokens_in"] for e in it),
             sum(e["llm"]["tokens_out"] for e in it), sum(r["seconds"] for e in it for r in e["runs"]) / 60,
-            best, len(DEV_SEEDS)))
+            best, len(data["dev_seeds"])))
 
 
 if __name__ == "__main__":
@@ -227,6 +236,7 @@ if __name__ == "__main__":
     d = sub.add_parser("develop")
     d.add_argument("task", choices=TASKS)
     d.add_argument("--port", type=int, default=7524)
+    d.add_argument("--round2", action="store_true", help="go on from the finished skill with the seeds in ROUND2")
     sub.add_parser("report")
     a = ap.parse_args()
-    develop(a.task, a.port) if a.cmd == "develop" else report()
+    develop(a.task, a.port, a.round2) if a.cmd == "develop" else report()

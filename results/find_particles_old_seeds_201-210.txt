@@ -1,0 +1,72 @@
+exp 4.29 bright 398656 even 0.99 focus 1.27 um px 2.936
+sig 0.083 det 196
+1:63,39 z93 2r:2,-29 z93 3:-170,11 z123 4:200,-37 z133 5:-7,39 z116 6:-3,-79 z96 7:0,24 z96 8r:41,-5 z80
+cover 1.000 all 796 10R:270 10N:145 20R:227 20N:277 40R:55 40N:75
+round d hist 0-120 by 10: [75, 165, 105, 75, 31, 16, 5, 3, 0, 0, 0, 0]
+size [40.0, 120.0] aspect [3.0, 50.0] tiles 9 returned 91 t 46
+find_particles       seed 201  FAIL  46.1 s  {"true": 37, "found": 91, "matched": 33, "f1": 0.515625}
+exp 4.50 bright 432119 even 0.99 focus -0.57 um px 2.936
+sig 0.097 det 212
+1:-142,16 z88 2:29,98 z70 3:129,-19 z104 4:244,-48 z107 5:12,103 z104 6:-29,-244 z96 7:-178,162 z91 8:198,-21 z106
+cover 1.000 all 735 10R:240 10N:174 20R:143 20N:259 40R:19 40N:63
+round d hist 0-120 by 10: [120, 146, 94, 33, 14, 2, 2, 0, 1, 0, 0, 0]
+size [10.0, 30.0] aspect [3.0, 50.0] tiles 9 returned 194 t 40
+find_particles       seed 202  ok    40.4 s  {"true": 214, "found": 194, "matched": 159, "f1": 0.7794117647058824}
+exp 4.57 bright 398805 even 0.99 focus 1.08 um px 2.090
+sig 0.069 det 169
+1:-31,89 z135 2r:6,-0 z151 3:23,84 z155 4:199,-42 z125 5:-91,-8 z93 6:-14,-212 z109 7:-21,-91 z128 8r:-27,5 z126 9r:-67,7 z113 10r:-2,-7 z102 11:-5,163 z130 12r:-4,-8 z125 13r:-0,11 z109 14r:11,-3 z109 15:48,-2 z105 16:-148,-26 z137
+cover 1.000 all 1149 10R:303 10N:192 20R:331 20N:300 40R:122 40N:77
+round d hist 0-120 by 10: [198, 191, 112, 121, 54, 44, 17, 5, 1, 0, 0, 1]
+size [40.0, 120.0] aspect [1.0, 1.6] tiles 17 returned 152 t 69
+find_particles       seed 203  ok    68.9 s  {"true": 156, "found": 152, "matched": 103, "f1": 0.6688311688311688}
+exp 4.49 bright 429648 even 0.99 focus -0.50 um px 2.936
+sig 0.079 det 180
+1:130,-24 z104 2r:-1,50 z91 3r:138,-22 z89 4r:25,-3 z85 5:-109,-250 z87 6r:13,93 z94 7:-260,22 z99 8r:-4,0 z88
+cover 1.000 all 543 10R:166 10N:126 20R:117 20N:193 40R:22 40N:48
+round d hist 0-120 by 10: [88, 96, 70, 28, 15, 4, 1, 1, 1, 0, 0, 0]
+size [10.0, 30.0] aspect [1.0, 1.6] tiles 9 returned 184 t 73
+find_particles       seed 204  FAIL  72.7 s  {"true": 274, "found": 184, "matched": 94, "f1": 0.4104803493449782}
+exp 4.55 bright 424865 even 1.00 focus -0.82 um px 2.936
+sig 0.060 det 288
+1:-289,5 z123 2r:-1,-22 z114 3:178,-16 z108 4:-73,13 z91 5:-6,188 z131 6:-15,-218 z86 7:-116,-126 z107 8r:-13,13 z93
+cover 1.000 all 819 10R:267 10N:143 20R:227 20N:299 40R:52 40N:89
+round d hist 0-120 by 10: [84, 163, 104, 78, 31, 14, 3, 3, 1, 0, 0, 0]
+size [20.0, 60.0] aspect [1.0, 1.6] tiles 9 returned 237 t 71
+find_particles       seed 205  ok    71.0 s  {"true": 399, "found": 237, "matched": 211, "f1": 0.6635220125786163}
+exp 4.61 bright 431104 even 0.99 focus -1.30 um px 2.936
+sig 0.064 det 277
+1:-204,-25 z88 2r:0,1 z103 3:-38,35 z107 4:66,33 z113 5:-39,-40 z129 6r:-3,-4 z98 7:-153,22 z101 8:25,-8 z71
+cover 1.000 all 811 10R:250 10N:149 20R:194 20N:281 40R:41 40N:74
+round d hist 0-120 by 10: [120, 163, 87, 70, 24, 13, 1, 3, 0, 0, 0, 0]
+size [10.0, 30.0] aspect [1.0, 1.6] tiles 9 returned 285 t 71
+find_particles       seed 206  ok    71.1 s  {"true": 271, "found": 285, "matched": 187, "f1": 0.6726618705035972}
+exp 4.60 bright 432622 even 0.99 focus -1.29 um px 2.936
+sig 0.078 det 257
+1:-100,-2 z84 2r:17,86 z77 3:156,50 z93 4:79,-6 z110 5:2,268 z112 6:-92,86 z96 7r:10,-1 z88 8:74,-50 z106
+cover 1.000 all 922 10R:322 10N:146 20R:263 20N:284 40R:55 40N:75
+round d hist 0-120 by 10: [114, 188, 134, 87, 33, 9, 6, 2, 2, 2, 0, 1]
+size [40.0, 120.0] aspect [3.0, 50.0] tiles 9 returned 84 t 41
+find_particles       seed 207  FAIL  41.4 s  {"true": 38, "found": 84, "matched": 31, "f1": 0.5081967213114754}
+exp 4.61 bright 427618 even 0.99 focus -1.14 um px 2.936
+sig 0.080 det 180
+1:-35,-51 z104 2r:3,46 z82 3:-112,35 z129 4r:-47,10 z92 5:-6,92 z101 6:41,146 z91 7r:66,-11 z88 8:-161,7 z102
+cover 1.000 all 767 10R:253 10N:130 20R:226 20N:255 40R:57 40N:71
+round d hist 0-120 by 10: [80, 150, 103, 74, 40, 9, 4, 2, 2, 0, 0, 0]
+size [40.0, 120.0] aspect [3.0, 50.0] tiles 9 returned 86 t 44
+find_particles       seed 208  FAIL  43.9 s  {"true": 35, "found": 86, "matched": 29, "f1": 0.47933884297520657}
+exp 4.33 bright 395769 even 1.00 focus 0.64 um px 2.936
+sig 0.067 det 332
+1:-2,-17 z114 2:39,-10 z96 3:110,54 z95 4:235,-2 z120 5:-5,-62 z105 6:-63,11 z101 7:-256,-35 z107 8r:-46,5 z102
+cover 1.000 all 963 10R:349 10N:134 20R:311 20N:281 40R:104 40N:85
+round d hist 0-120 by 10: [67, 210, 139, 103, 46, 23, 21, 3, 5, 4, 1, 1]
+size [20.0, 60.0] aspect [1.0, 1.6] tiles 9 returned 322 t 68
+find_particles       seed 209  ok    67.9 s  {"true": 413, "found": 322, "matched": 274, "f1": 0.7455782312925171}
+exp 4.59 bright 425977 even 0.99 focus -1.12 um px 2.936
+sig 0.081 det 196
+1:11,-34 z85 2:0,-48 z113 3:135,-30 z145 4:100,19 z92 5:5,128 z113 6:28,277 z98 7:190,-34 z95 8:94,-120 z120
+cover 1.000 all 944 10R:330 10N:137 20R:286 20N:285 40R:72 40N:85
+round d hist 0-120 by 10: [115, 201, 129, 95, 43, 19, 4, 4, 1, 1, 0, 0]
+size [20.0, 60.0] aspect [3.0, 50.0] tiles 9 returned 291 t 39
+find_particles       seed 210  ok    38.6 s  {"true": 275, "found": 291, "matched": 239, "f1": 0.8445229681978798}
+
+score 0.101

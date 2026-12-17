@@ -1,0 +1,425 @@
+{
+ "task": "find_particles",
+ "model": "claude-opus-5-5",
+ "dev_seeds": [
+  1,
+  2,
+  4,
+  12,
+  20,
+  26
+ ],
+ "iterations": [
+  {
+   "iteration": 1,
+   "kind": "experiment",
+   "file": "01_experiment.py",
+   "llm": {
+    "tokens_in": 9324,
+    "tokens_out": 7858,
+    "seconds": 62.7
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 20,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 61.3,
+     "printed": "truth n 1182 first {'x_nm': -3725.500325642228, 'y_nm': -3048.841223335276, 'd_nm': np.float64(28.332), 'aspect': 1.0}\ntruth per class [282, 420, 151, 218, 307, 38] aspect 1.6-3: 0 d<10: 215 d>120: 0\nfocus -1.31 um, even 0.99\ntp/true/returned   round10 round20 round40 needle10 needle20 needle40\n20000 df4 n1       65/79/105 72/123/81  20/52/25  34/54/45  63/70/73   9/11/19\n20000 df4 n2       68/79/120 82/123/93  22/52/27  38/54/48  63/70/73   9/11/19\n   exp 4.43 even 0.99 px 2.936 sig 0.063 frames 5.1 s\n20000 df2 n1        44/79/77 54/123/62  18/52/19  33/54/37  60/70/64   9/11/20\n20000 df2 n2        54/79/89 66/123/74  18/52/22  37/54/42  62/70/69   9/11/19\n   exp 4.74 even 0.99 px 2.936 sig 0.102 frames 5.5 s\n28500 df4 n1        36/46/68  50/72/57  16/25/20  20/30/29  32/40/36     5/7/8\n   exp 4.75 even 1.00 px 2.090 sig 0.074 frames 2.4 s\n28500 df2 n1        36/46/60  46/72/51  14/25/15  21/30/27  33/40/35     5/7/7\n   exp 5.26 even 1.00 px 2.090 sig 0.109 frames 2.3 s\n46000 df2 n1         9/15/14  21/25/23   7/11/12     5/8/7  12/13/12     1/2/3\n   exp 5.98 even 0.99 px 1.262 sig 0.125 frames 4.9 s\ntile (0, 0)        64/78/104 75/123/86  22/52/25  32/55/41  61/70/66   9/11/18\n   centre offset 5 3 votes 114\ntile (1, 1)         44/48/82  45/74/55  10/32/13  23/40/32  40/46/53    5/5/18\n   centre offset -162 -492 votes 65\ntile (-1, 1)       71/83/111 73/125/83  14/37/18  35/60/46  72/89/84   7/10/21\n   centre offset 672 -576 votes 116\ntile (-1, -1)      30/39/107  34/60/80   4/21/16  20/34/48  49/56/82    8/9/27\n   centre offset 484 -700 votes 64\ntile (1, -1)        28/40/92  32/48/81  10/22/30  21/39/53  44/52/87    4/5/28\n   centre offset -73 -719 votes 57\nCLASS (40, 120, True) true 40 returned 112 tp 33\n FP d,asp,comp,peak>dist:true d,asp,n true near | 42,4.2,c1.04,p17>1:35,5.0 n1 | 44,4.4,c1.04,p17>1:35,5.0 n1 | 38,4.5,c1.04,p16>1:31,5.0 n1 | 47,4.9,c1.05,p15>1:37,5.0 n2 | 39,4.2,c1.05,p20>2:34,5.0 n1 | 46,5.0,c1.04,p17>3:36,5.0 n1 | 45,5.0,c1.05,p15>2:36,5.0 n1 | 38,4.5,c1.04,p15>1:29,5.0 n1 | 48,5.0,c1.06,p14>2:39,5.0 n1 | 44,4.2,c1.02,p21>2:37,5.0 n1 | 47,4.7,c1.05,p20>2:39,5.0 n1 | 41,4.7,c1.04,p19>1:35,5.0 n2 | 47,5.0,c1.04,p16>1:36,5.0 n1 | 45,4.7,c1.04,p16>2:35,5.0 n2 | 46,5.0,c1.05,p15>2:37,5.0 n2 | 44,4.9,c1.06,p12>1:35,5.0 n1 | 41,5.0,c1.04,p11>1:31,5.0 n1 | 88,4.1,c1.13,p7>90:36,1.0 n1 | 83,13.1,c1.09,p8>214:26,1.0 n0 | 39,8.7,c1.17,p7>124:54,5.0 n0 | 104,6.0,c1.14,p6>138:23,1.0 n1 | 53,4.8,c1.19,p6>191:85,1.0 n0 | 43,4.4,c1.04,p23>0:39,5.0 n1 | 42,4.3,c1.05,p19>2:35,5.0 n1\n FN true d,asp,gap>dist:found d,asp | 47,5.0,gap111>0:27,1.9 | 41,5.0,gap78>1:29,2.2 | 40,5.0,gap16>11:7,1.6 | 45,5.0,gap16>51:7,1.6 | 48,5.0,gap17>47:13,2.2 | 43,5.0,gap159>1:23,1.1 | 49,5.0,gap6>1:37,2.7\n TP size ratio pct 10/50/90 [1.09 1.21 1.27] aspect ratio [0.8  1.02 1.18]\nCLASS (10, 30, False) true 288 returned 496 tp 237\n FP d,asp,comp,peak>dist:true d,asp,n true near | 27,1.9,c1.02,p46>0:47,5.0 n1 | 20,1.2,c1.03,p41>1:38,5.0 n1 | 29,2.2,c1.02,p35>1:41,5.0 n1 | 18,1.4,c1.02,p35>0:32,5.0 n1 | 25,2.1,c1.03,p26>0:30,5.0 n1 | 14,1.2,c1.04,p14>1:24,5.0 n1 | 31,1.1,c1.04,p17>2:31,1.0 n1 | 15,1.5,c1.06,p18>185:9,1.0 n0 | 15,1.5,c1.04,p14>5:21,5.0 n1 | 14,1.5,c1.10,p22>82:5,1.0 n0 | 30,1.1,c1.03,p13>2:30,1.0 n1 | 30,1.0,c1.03,p11>2:31,1.0 n1 | 13,1.1,c1.05,p10>0:10,1.0 n1 | 31,1.1,c1.05,p10>2:33,1.0 n1 | 28,1.1,c1.03,p8>2:32,1.0 n1 | 27,1.1,c1.03,p8>1:33,1.0 n1 | 20,1.7,c1.05,p29>8:9,1.0 n1 | 10,1.0,c1.05,p8>1:10,1.0 n1 | 28,1.1,c1.02,p8>2:31,1.0 n1 | 31,1.1,c1.03,p10>2:31,1.0 n1 | 10,1.3,c1.07,p7>1:9,1.0 n1 | 10,1.0,c1.05,p7>0:8,1.0 n1\n FN true d,asp,gap>dist:found d,asp | 23,1.0,gap31>67:45,1.0 | 10,1.0,gap51>2:7,1.6 | 24,1.0,gap67>97:8,1.3 | 30,1.0,gap57>158:23,1.1 | 10,1.0,gap118>1:8,1.5 | 29,1.0,gap14>130:9,1.1 | 25,1.0,gap38>70:20,1.2 | 10,1.0,gap96>2:9,1.1 | 25,1.0,gap62>80:11,1.0 | 10,1.0,gap66>0:8,1.5 | 21,1.0,gap13>162:7,1.0 | 10,1.0,gap39>0:9,1.2 | 10,1.0,gap29>0:9,1.1 | 10,1.0,gap89>132:81,6.2 | 11,1.0,gap37>0:9,1.2 | 12,1.0,gap21>2:9,1.2 | 10,1.0,gap89>135:83,6.2 | 29,1.0,gap44>59:7,1.0 | 25,1.0,gap76>96:9,1.1 | 10,1.0,gap54>1:9,1.2 | 25,1.0,gap38>70:18,1.3 | 30,1.0,gap122>161:36,1.2\n TP size ratio pct 10/50/90 [0.8  0.95 1.09] aspect ratio [1.   1.09 1.23]\nt 61\n"
+    }
+   ],
+   "comment": "I can't yet tell whether the weak classes fail because of noise, resolution, overlapping particles or wrong size/shape measurements, so I'm starting with an experiment instead of guessing at thresholds.\n\nOn seed 20 it does two things:\n- **Settings:** it runs the present detector on the start tile with different magnifications, defocus values and frame averaging, and scores all six classes against the truth.\n- **Errors:** it maps four more tiles with the present settings. For needles 40-120 nm and round 10-30 nm, it then lists what each false detection really is and what happened to each missed particle."
+  },
+  {
+   "iteration": 2,
+   "kind": "experiment",
+   "file": "02_experiment.py",
+   "llm": {
+    "tokens_in": 18587,
+    "tokens_out": 9728,
+    "seconds": 85.9
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 4,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 14.9,
+     "printed": "truth n 1152 per class [275, 409, 149, 194, 287, 36]\nfocus 1.07 um\n\n== 20000 px 2.94 exp 4.31 sig 0.082 offset -0.1 0.1 det 206 true 261\npresent tp/true/ret 52/63/85 50/84/64 11/35/14 28/45/37 62/71/68 8/8/24\nhalfmax tp/true/ret 52/63/81 48/84/57 11/35/17 34/45/45 62/71/68 8/8/25\nfound round gap<0, 0-10, >10: 5-10 0/0 0/2 17/53 | 10-15 0/0 1/1 25/27 | 15-20 0/0 1/1 8/8 | 20-30 0/0 0/1 21/25 | 30-40 0/0 1/1 18/27 | 40-60 0/0 0/0 14/30 | 60-120 0/0 0/0 2/5\n size ratio 10/50/90, aspect: 5-10 p0.76/0.96/1.28 a1.2 h0.87/1.10/2.64 a1.1 | 10-15 p0.87/1.00/1.16 a1.2 h0.83/0.90/1.09 a1.1 | 15-20 p0.87/0.93/1.05 a1.1 h0.75/0.82/0.87 a1.0 | 20-30 p0.83/0.97/1.02 a1.1 h0.81/0.86/0.91 a1.1 | 30-40 p0.64/0.92/1.02 a1.2 h0.80/0.87/1.03 a1.2 | 40-60 p0.41/0.93/1.07 a1.5 h0.78/0.88/1.07 a1.4\nfound needle gap<0, 0-10, >10: 5-10 0/0 0/0 0/0 | 10-15 0/0 0/0 0/4 | 15-20 0/0 0/0 4/4 | 20-30 0/0 2/2 35/35 | 30-40 0/0 2/3 22/24 | 40-60 0/0 1/1 6/6 | 60-120 0/0 0/0 1/1\n size ratio 10/50/90, aspect: 15-20 p1.01/1.06/1.12 a3.5 h0.95/1.05/1.12 a3.7 | 20-30 p0.86/1.14/1.29 a4.2 h0.82/1.07/1.19 a4.6 | 30-40 p0.83/1.11/1.26 a4.3 h0.68/0.99/1.12 a5.0 | 40-60 p1.06/1.13/1.23 a4.4 h0.95/1.00/1.13 a5.0\nisolated round d>=18 found 59 A Z B s/sig pct 10/50/90: 0.95/1.00/1.00 ; 0.95/1.00/1.00 ; 0.99/1.01/1.04 ; 3.88/8.36/13.68\nisolated round d>=18 missed 32 A Z B s/sig pct 10/50/90: 1.00/1.00/1.00 ; 1.00/1.00/1.00 ; 1.00/1.00/1.01 ; -1.56/1.23/3.13\nlost d52 gap37 A1.00 Z1.00 B1.00 s1.4 near 68:7 | \nlost d80 gap46 A0.87 Z0.87 B0.87 s-2.8 near 98:163 | \nlost d54 gap74 A1.00 Z1.00 B1.00 s-2.7 near 118:32 | \nlost d31 gap106 A1.00 Z1.00 B1.00 s-0.8 near 135:23 | \nlost d31 gap101 A1.00 Z1.00 B1.00 s1.4 near 128:22 | \nlost d26 gap49 A1.00 Z1.00 B1.00 s0.8 near 72:28 | \nlost d48 gap32 A1.00 Z1.00 B1.00 s-1.9 near 69:17 | \nlost d46 gap50 A1.00 Z1.00 B1.00 s-0.8 near 94:47 | \nlost d41 gap71 A1.00 Z1.00 B1.00 s2.2 near 140:36 | \n\n== 28500 px 2.09 exp 4.74 sig 0.079 offset 1.7 2.1 det 162 true 143\npresent tp/true/ret 28/34/42 35/53/38 11/20/15 17/24/34 35/39/45 5/5/19\nhalfmax tp/true/ret 20/34/31 36/53/54 10/20/24 21/24/29 35/39/48 5/5/26\nfound round gap<0, 0-10, >10: 5-10 0/0 1/1 22/30 | 10-15 0/0 1/1 10/10 | 15-20 0/0 0/0 4/4 | 20-30 0/0 0/1 13/18 | 30-40 0/0 0/0 14/16 | 40-60 0/0 0/0 13/18 | 60-120 0/0 0/0 2/2\n size ratio 10/50/90, aspect: 5-10 p0.68/0.90/1.17 a1.3 h0.74/0.85/1.37 a1.2 | 10-15 p0.86/0.97/1.09 a1.1 h0.74/0.81/1.05 a1.1 | 15-20 p0.72/0.84/0.87 a1.1 h0.73/0.75/1.86 a1.1 | 20-30 p0.89/0.98/1.01 a1.1 h0.85/0.88/0.93 a1.1 | 30-40 p0.69/0.94/0.99 a1.2 h0.83/0.89/1.00 a1.1 | 40-60 p0.24/0.96/1.08 a1.2 h0.82/0.88/0.98 a1.1\nfound needle gap<0, 0-10, >10: 5-10 0/0 0/0 0/0 | 10-15 0/0 0/0 1/1 | 15-20 0/0 0/0 2/2 | 20-30 0/0 1/1 20/20 | 30-40 0/0 1/1 11/12 | 40-60 0/0 1/1 4/4 | 60-120 0/0 0/0 0/0\n size ratio 10/50/90, aspect: 20-30 p0.92/1.15/1.29 a4.9 h0.82/1.08/1.14 a5.5 | 30-40 p0.97/1.15/1.24 a4.9 h0.87/1.05/1.13 a5.7 | 40-60 p1.02/1.13/1.17 a4.2 h0.92/1.00/1.04 a4.7\nisolated round d>=18 found 44 A Z B s/sig pct 10/50/90: 0.96/1.00/1.00 ; 0.98/1.00/1.00 ; 0.99/1.01/1.05 ; 5.05/9.94/18.32\nisolated round d>=18 missed 12 A Z B s/sig pct 10/50/90: 1.00/1.00/1.00 ; 1.00/1.00/1.00 ; 1.00/1.00/1.03 ; -0.24/2.14/3.31\nlost d28 gap19 A1.00 Z1.00 B1.02 s2.7 near 45:28 | \nlost d46 gap50 A1.00 Z1.00 B1.00 s3.3 near 95:46 | \nlost d41 gap71 A1.00 Z1.00 B1.00 s-0.3 near 126:53 | \nlost d21 gap32 A1.00 Z1.00 B1.04 s4.4 near 56:27 | 0:14,1.2,1.09,16.1,5 1:7,1.3,1.07,5.2,5\nlost d23 gap123 A1.01 Z1.00 B1.03 s1.8 near 138:7 | \nt 15\n"
+    }
+   ],
+   "comment": "# Iteration 2 (experiment)\n\n**What I learned**\n- **Needles 40-120 nm:** most of the false ones are real needles of 29-39 nm measured about 1.2x too large. The contour sits about one pixel outside each edge, so this is a size bias that can be corrected, not noise.\n- **Large needles measured too small:** a few with very strong contrast are outlined too high on the peak (47 nm read as 27 nm).\n- **Round particles:** many misses are 20-30 nm particles with clear space around them and no detection nearby. Averaging frames barely helps, so noise is not the main cause. I don't know the cause yet, and it probably limits all the round classes.\n\n**What I try now**\n\nThis experiment runs on seed 4, with the start tile at two magnifications:\n- **Misses:** it gives the detection rate against the gap to the nearest neighbour. For isolated misses, it prints the contrast in all three focus frames and the test values at each contour level, which should show which step loses them.\n- **Size:** it compares the present contour with a half-maximum contour, as size and aspect ratios per size bin, and scores both on all six classes."
+  },
+  {
+   "iteration": 3,
+   "kind": "experiment",
+   "file": "03_experiment.py",
+   "llm": {
+    "tokens_in": 27904,
+    "tokens_out": 8978,
+    "seconds": 82.4
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 4,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 37.9,
+     "printed": "followed 56 per bin [10, 15, 15, 16, 0]\nfocus 1.07 um\n\n20k df4 n3: px 2.94 exp 4.30 frames 11.5 s offset 0,0 px score 56.3 tilt none noise/px 0.0023\n  10-20 n10 z>5: ampA 10 ampZ 9 ampB 10 edgA 10 edgZ 9 edgB 10 phase 10 any 10\n  20-30 n15 z>5: ampA 11 ampZ 2 ampB 15 edgA 15 edgZ 1 edgB 15 phase 15 any 15\n  30-40 n15 z>5: ampA 6 ampZ 3 ampB 13 edgA 15 edgZ 2 edgB 15 phase 14 any 15\n  40-60 n16 z>5: ampA 8 ampZ 4 ampB 7 edgA 16 edgZ 2 edgB 16 phase 13 any 16\n  60-121 n0 z>5: ampA 0 ampZ 0 ampB 0 edgA 0 edgZ 0 edgB 0 phase 0 any 0\n\n20k df10 n1: px 2.94 exp 2.58 frames 4.9 s offset 0,0 px score 54.4 tilt none noise/px 0.0040\n  10-20 n10 z>5: ampA 10 ampZ 9 ampB 8 edgA 10 edgZ 8 edgB 10 phase 10 any 10\n  20-30 n15 z>5: ampA 13 ampZ 2 ampB 15 edgA 15 edgZ 1 edgB 15 phase 15 any 15\n  30-40 n15 z>5: ampA 15 ampZ 3 ampB 13 edgA 15 edgZ 2 edgB 15 phase 14 any 15\n  40-60 n16 z>5: ampA 13 ampZ 2 ampB 14 edgA 16 edgZ 2 edgB 16 phase 11 any 16\n  60-121 n0 z>5: ampA 0 ampZ 0 ampB 0 edgA 0 edgZ 0 edgB 0 phase 0 any 0\n\n20k df25 n1: px 2.94 exp 2.58 frames 3.7 s offset 2,-2 px score 48.0 tilt none noise/px 0.0051\n  10-20 n10 z>5: ampA 5 ampZ 0 ampB 10 edgA 10 edgZ 6 edgB 10 phase 10 any 10\n  20-30 n15 z>5: ampA 12 ampZ 2 ampB 15 edgA 15 edgZ 1 edgB 15 phase 11 any 15\n  30-40 n15 z>5: ampA 14 ampZ 2 ampB 15 edgA 15 edgZ 2 edgB 15 phase 12 any 15\n  40-60 n16 z>5: ampA 14 ampZ 3 ampB 16 edgA 16 edgZ 1 edgB 16 phase 10 any 16\n  60-121 n0 z>5: ampA 0 ampZ 0 ampB 0 edgA 0 edgZ 0 edgB 0 phase 0 any 0\n\n28.5k df4 n1: px 2.09 exp 4.72 frames 3.4 s offset 1,1 px score 46.7 tilt none noise/px 0.0041\n  10-20 n10 z>5: ampA 10 ampZ 9 ampB 10 edgA 10 edgZ 9 edgB 10 phase 10 any 10\n  20-30 n15 z>5: ampA 11 ampZ 1 ampB 15 edgA 15 edgZ 1 edgB 15 phase 15 any 15\n  30-40 n15 z>5: ampA 8 ampZ 2 ampB 13 edgA 15 edgZ 2 edgB 15 phase 13 any 15\n  40-60 n16 z>5: ampA 4 ampZ 2 ampB 10 edgA 16 edgZ 2 edgB 16 phase 11 any 16\n  60-121 n0 z>5: ampA 0 ampZ 0 ampB 0 edgA 0 edgZ 0 edgB 0 phase 0 any 0\n\n20k df4 n1 tilt 12: px 2.94 exp 4.42 frames 4.0 s offset 74,-10 px score 56.1 tilt x axis noise/px 0.0039\n  10-20 n10 z>5: ampA 10 ampZ 9 ampB 10 edgA 10 edgZ 9 edgB 10 phase 10 any 10\n  20-30 n15 z>5: ampA 15 ampZ 4 ampB 15 edgA 15 edgZ 3 edgB 15 phase 15 any 15\n  30-40 n15 z>5: ampA 14 ampZ 3 ampB 15 edgA 15 edgZ 1 edgB 15 phase 15 any 15\n  40-60 n16 z>5: ampA 15 ampZ 4 ampB 16 edgA 16 edgZ 4 edgB 16 phase 16 any 16\n  60-121 n0 z>5: ampA 0 ampZ 0 ampB 0 edgA 0 edgZ 0 edgB 0 phase 0 any 0\n\nweakest (by phase z), z of ampZ/edgA/edgZ/edgB/phase per condition\nd36 df4 -2/311/1/206/-2 | df10 -0/1227/0/533/4 | df25 -2/1605/-1/1820/3 | 28k -1/152/-1/83/1 | tilt -9/2903/2/2841/95\nd51 df4 -5/1015/0/1316/-2 | df10 -2/2729/0/2329/-3 | df25 -3/4154/-1/6406/-6 | 28k -2/242/1/364/2 | tilt -4/2568/1/3128/82\nd52 df4 -5/1440/1/1864/-3 | df10 -3/3051/1/2641/-7 | df25 -3/5101/0/7581/-19 | 28k -3/364/1/492/4 | tilt -2/1836/2/2030/49\nd48 df4 -3/520/1/663/-4 | df10 -3/1360/0/774/-1 | df25 -2/1739/0/2211/13 | 28k -3/204/-0/137/-0 | tilt -35/542/49/386/23\nd40 df4 -3/382/0/256/-5 | df10 -3/1301/-1/720/-5 | df25 -3/2721/0/3597/9 | 28k -1/216/0/172/4 | tilt -2/1998/-0/2183/63\nd45 df4 -3/1056/0/1782/7 | df10 -0/3122/-1/2627/6 | df25 -2/4808/1/9881/3 | 28k -1/435/-0/602/10 | tilt -2/2413/-1/2049/71\nd42 df4 -4/89/1/339/8 | df10 -1/375/-1/741/4 | df25 -4/1270/0/3301/2 | 28k -1/52/-0/167/5 | tilt -3/635/13/495/23\nd55 df4 -4/1450/1/1978/10 | df10 -3/4029/-0/4326/9 | df25 -3/6624/0/10140/2 | 28k -2/507/0/495/16 | tilt -15/2174/6/2075/50\nd42 df4 -144/1123/672/1765/12 | df10 -101/2516/217/2334/9 | df25 -75/4694/148/8576/-12 | 28k -70/425/240/637/16 | tilt -3/3185/0/2515/59\nd51 df4 -4/1852/-1/3154/12 | df10 -2/4393/1/5494/4 | df25 -4/4250/-2/9924/-28 | 28k -2/555/-1/878/25 | tilt -2/2267/-1/3050/57\nd41 df4 -2/264/-0/570/12 | df10 -0/970/0/1803/6 | df25 -3/1765/-0/3889/2 | 28k -1/120/1/305/4 | tilt -13/3211/3/2936/74\nd46 df4 -3/541/0/850/12 | df10 -1/1850/0/816/4 | df25 -2/2301/-1/3542/18 | 28k -3/198/2/198/10 | tilt -4/3657/-1/3074/85\n\nd:ampZ%,phase(rad) base condition, sorted by d\n20:-0.24,0.79 21:-0.14,0.54 22:-0.01,0.75 23:-0.03,0.85 23:-0.08,0.53 25:-0.13,0.38 26:-0.24,1.14 27:-4.60,0.86 27:-0.20,0.68 28:0.00,0.49 28:-0.22,1.08 29:0.01,0.96 29:-0.17,0.81 29:-0.12,0.36 29:-0.66,1.31 31:-0.12,0.66 32:-0.16,0.56 32:-0.04,0.69 33:-4.76,1.31 34:-0.14,1.03 35:-0.20,0.50 36:-0.12,-0.04 37:-0.07,0.38 37:-0.03,0.78 37:-0.10,0.59 38:-0.04,0.71 38:-1.78,1.19 38:-0.27,0.46 39:-0.20,0.61 40:-0.15,-0.09 40:-0.84,0.67 41:-0.18,-0.28 41:-0.10,0.55 41:-0.10,0.21 42:-0.19,0.15 42:-6.73,0.22 43:-0.27,0.97 45:-0.15,0.15 45:-0.28,1.74 46:-0.18,0.27 46:-0.22,0.60 48:-0.16,-0.09 51:-0.22,-0.06 51:-0.21,0.30 52:-0.20,-0.06\n\nprofiles A;Z;B in %, r/d 0-.1-.2-.3-.4-.5-.6-.7-.9\nweak d36 -0.2 -0.1 -0.0 1.5 -1.4 -0.3 0.3 -0.0 ; 0.1 -0.1 -0.1 -0.1 0.1 0.1 0.1 0.0 ; 0.0 -0.2 0.1 -0.3 -0.2 0.4 -0.3 0.1\nweak d51 -0.2 -0.1 -0.2 0.8 -0.9 -0.2 0.1 -0.1 ; -0.1 -0.3 -0.2 -0.2 -0.1 -0.0 -0.0 -0.0 ; -0.3 -0.1 -0.0 -0.0 -0.5 -0.1 0.4 0.1\nweak d52 0.0 -0.2 -0.3 1.7 -2.4 0.4 0.0 -0.0 ; -0.2 -0.2 -0.2 -0.2 -0.2 -0.1 -0.1 -0.1 ; -0.4 -0.3 0.1 -0.1 -0.3 -0.1 -0.0 0.0\nweak d48 -0.2 -0.1 -0.1 1.7 -2.2 0.5 -0.0 -0.0 ; -0.1 -0.1 -0.2 -0.2 -0.1 0.0 0.0 0.0 ; -0.3 -0.1 0.0 -0.4 -1.6 1.0 0.1 -0.0\nweak d40 -0.2 -0.1 -0.1 1.3 -2.0 0.3 0.4 0.0 ; -0.2 -0.3 -0.2 -0.2 -0.2 -0.0 -0.0 -0.0 ; -0.0 -0.4 0.5 -1.2 -0.7 0.6 0.2 0.1\nstrong d45 -0.0 -0.2 0.1 -8.5 -0.2 4.1 1.3 0.0 ; -0.4 -0.3 -0.2 -0.2 -0.1 -0.0 -0.0 -0.0 ; -0.4 -0.0 2.4 6.3 -1.1 -3.8 -0.7 0.0\nstrong d38 -1.6 -2.4 0.1 -8.8 -1.9 3.0 1.4 0.0 ; -1.7 -1.8 -1.8 -1.7 -0.8 -0.2 0.0 -0.0 ; -1.9 -1.6 -0.1 3.6 -1.2 -3.3 -0.6 -0.0\nstrong d43 -0.3 -0.2 0.2 -5.0 -1.2 3.2 0.5 0.0 ; -0.2 -0.3 -0.3 -0.2 -0.1 -0.0 -0.0 0.0 ; -0.3 -0.2 0.9 4.8 -1.9 -2.1 -0.4 -0.0\nt 38\n"
+    }
+   ],
+   "comment": "The missed round particles don't look like a threshold problem. Isolated particles of 26-80 nm show no contrast in their core at any of the three focus values, and the phase map is empty there. One possible reason is that a sharp-edged cube whose phase step is close to a multiple of 2\u03c0 gives almost no Fresnel contrast. I haven't confirmed this.\n\nIf so, better contours can't recover them, and I need an imaging condition in which they show up. The size bias is clear and correctable: needles come out about 1.13x too large with the present contour, and about right at half maximum.\n\n**What I try now**\n\nThis experiment runs on seed 4 and looks for where the information on the missed particles is:\n- **Conditions:** it images the start tile in focus with averaging, at defocus 4, 10 and 25 \u00b5m, at 28 500x, and with the stage tilted by 12\u00b0.\n- **Signals:** at each isolated round particle it measures core contrast, edge-fringe energy and phase, each compared with empty places of the same size. It then counts how many stand out per size bin.\n- **Weakest particles:** it follows the ones with the least signal through all conditions and prints their radial profiles."
+  },
+  {
+   "iteration": 4,
+   "kind": "experiment",
+   "file": "04_experiment.py",
+   "llm": {
+    "tokens_in": 37557,
+    "tokens_out": 16246,
+    "seconds": 139.6
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 12,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 103.1,
+     "printed": "alpha 0.00 -> 12.00 deg, focus 1.14, exp 4.26, tilt shift 77.4,-8.4 px score 57.4\nfocus left after tilt -0.03 um\n1:-76,-35 z113 2:64,257 z111 3:182,5 z145 4:29,-10 z104 5:22,289 z115 6:49,-17 z113 7:-294,18 z149 8:116,-12 z131 | tiles took 69 s with 2 frames each\ncover 1.000\n\nF1 (tp/true/ret)  10R  20R  40R  10N  20N  40N\nn1 s0.7: det 1096 matched 1049 of 1213, sig 0.101, 5 s\n  p raw 1.00 1.00  0.76(218/279/294) 0.95(434/458/457) 0.87(150/187/157) 0.70(126/212/148) 0.86(243/301/266) 0.58(34/43/74)\n  p cal 0.96 1.12  0.81(235/279/298) 0.95(433/458/454) 0.91(170/187/186) 0.75(150/212/190) 0.86(239/301/257) 0.70(29/43/40)\n  h raw 1.00 1.00  0.64(183/279/295) 0.93(422/458/454) 0.68(102/187/115) 0.77(148/212/172) 0.87(244/301/262) 0.59(30/43/58)\n  h cal 0.87 1.05  0.79(222/279/281) 0.96(437/458/455) 0.91(178/187/206) 0.80(160/212/189) 0.85(234/301/247) 0.62(29/43/51)\n  g raw 1.00 1.00  0.71(210/279/316) 0.95(434/458/455) 0.81(127/187/128) 0.74(135/212/155) 0.86(250/301/283) 0.62(34/43/67)\n  g cal 0.91 1.09  0.82(237/279/301) 0.95(435/458/455) 0.93(175/187/189) 0.78(159/212/197) 0.85(241/301/265) 0.68(30/43/45)\nn1 s0.9: det 1047 matched 1008 of 1213, sig 0.101, 5 s\n  p raw 1.00 1.00  0.76(221/279/306) 0.95(433/458/455) 0.87(149/187/157) 0.68(120/212/142) 0.85(239/301/263) 0.56(34/43/78)\n  p cal 0.95 1.11  0.80(231/279/302) 0.95(432/458/454) 0.91(171/187/187) 0.72(140/212/179) 0.85(234/301/250) 0.68(29/43/42)\n  h raw 1.00 1.00  0.65(198/279/327) 0.92(417/458/447) 0.69(103/187/113) 0.75(141/212/162) 0.86(243/301/261) 0.59(30/43/58)\n  h cal 0.86 1.06  0.80(241/279/327) 0.96(435/458/451) 0.91(180/187/208) 0.79(157/212/184) 0.85(234/301/248) 0.63(29/43/49)\n  g raw 1.00 1.00  0.71(216/279/327) 0.95(430/458/452) 0.79(124/187/125) 0.72(128/212/145) 0.86(250/301/280) 0.59(32/43/65)\n  g cal 0.91 1.09  0.81(240/279/314) 0.95(432/458/451) 0.92(175/187/192) 0.77(154/212/188) 0.84(236/301/262) 0.67(30/43/47)\nn2 s0.7: det 1119 matched 1057 of 1213, sig 0.092, 5 s\n  p raw 1.00 1.00  0.75(219/279/305) 0.95(434/458/459) 0.86(150/187/161) 0.69(126/212/154) 0.83(240/301/280) 0.57(33/43/73)\n  p cal 0.96 1.12  0.80(236/279/313) 0.96(437/458/456) 0.89(166/187/184) 0.73(149/212/199) 0.82(230/301/258) 0.66(28/43/42)\n  h raw 1.00 1.00  0.64(190/279/313) 0.92(421/458/454) 0.68(106/187/124) 0.78(151/212/175) 0.87(245/301/261) 0.55(28/43/59)\n  h cal 0.87 1.04  0.80(225/279/286) 0.96(439/458/457) 0.91(181/187/213) 0.79(157/212/186) 0.86(234/301/246) 0.56(27/43/53)\n  g raw 1.00 1.00  0.71(214/279/324) 0.95(434/458/458) 0.78(122/187/127) 0.73(135/212/156) 0.83(243/301/282) 0.57(33/43/72)\n  g cal 0.91 1.08  0.81(237/279/309) 0.96(440/458/458) 0.91(173/187/193) 0.77(157/212/195) 0.83(234/301/266) 0.60(29/43/54)\n\nposition error nm: median [-0.4  0.5], p90 3.5, linear x [0.6 0.4] y [-0.2  0.7] const [-0.5  0.8] (at 3 um)\nR 8-12 found 151/196 rad/nm [0.062 0.08  0.098] p 0.75/0.92/1.12 lo 0.84 hi 1.00 h 0.73/0.84/0.97 lo 0.81 hi 0.85 asp 1.1\nR 12-20 found 82/85 rad/nm [0.061 0.097 0.113] p 0.84/0.93/1.05 lo 0.93 hi 0.93 h 0.73/0.78/0.87 lo 0.78 hi 0.77 asp 1.0\nR 20-30 found 117/118 rad/nm [0.041 0.054 0.066] p 0.88/0.96/1.01 lo 0.95 hi 0.97 h 0.82/0.86/0.89 lo 0.85 hi 0.86 asp 1.1\nR 30-40 found 171/175 rad/nm [0.034 0.05  0.066] p 0.92/0.96/1.02 lo 0.97 hi 0.96 h 0.84/0.87/0.91 lo 0.88 hi 0.87 asp 1.1\nR 40-60 found 162/165 rad/nm [0.03  0.048 0.064] p 0.92/0.95/1.05 lo 0.98 hi 0.94 h 0.85/0.87/0.94 lo 0.89 hi 0.87 asp 1.1\nR 60-121 found 21/22 rad/nm [0.037 0.046 0.061] p 0.90/0.93/1.03 lo 1.01 hi 0.92 h 0.84/0.87/0.91 lo 0.89 hi 0.86 asp 1.1\nN 8-12 found 0/3\nN 12-20 found 41/44 rad/nm [0.035 0.041 0.063] p 0.78/1.06/1.25 h 0.64/1.01/1.20 asp 4.1\nN 20-30 found 149/165 rad/nm [0.032 0.04  0.063] p 0.80/1.13/1.26 h 0.75/1.05/1.14 asp 5.2\nN 30-40 found 96/97 rad/nm [0.034 0.042 0.065] p 0.82/1.12/1.25 h 0.75/1.04/1.12 asp 5.1\nN 40-60 found 39/39 rad/nm [0.029 0.04  0.063] p 0.58/1.11/1.25 h 0.65/1.05/1.12 asp 5.2\nN 60-121 found 4/4 rad/nm [0.027 0.038 0.043] p 0.92/1.11/1.22 h 1.05/1.15/1.54 asp 4.6\n\nweak class (40, 120, True) F1 0.68\nFP d,asp,comp,snr>dist:true d,asp | 108,11.7,c1.12,p7>108:10,1 | 87,9.4,c1.13,p7>119:33,1 | 81,6.1,c1.09,p6>112:54,5 | 77,8.3,c1.13,p8>118:26,1 | 65,4.7,c1.22,p7>120:50,1 | 55,4.0,c1.22,p8>104:8,1 | 54,6.2,c1.12,p6>81:10,1 | 53,5.8,c1.10,p7>127:18,5 | 53,4.3,c1.05,p7>62:7,1 | 48,6.8,c1.21,p5>74:17,1 | 45,5.5,c1.05,p16>1:38,5 | 45,5.6,c1.05,p16>1:38,5 | 45,5.5,c1.02,p15>2:38,5 | 45,5.3,c1.04,p17>2:38,5\nFN true d>dist:found d,asp | 41>6:12,1.8 | 49>4:28,1.9 | 48>2:39,3.1 | 47>7:25,1.9 | 41>3:32,2.6 | 44>9:32,2.9 | 41>4:39,3.6 | 41>4:21,1.6 | 44>3:41,3.6 | 41>3:43,4.9 | 41>2:43,4.3 | 45>3:40,3.2 | 42>17:22,1.3\n\nweak class (10, 30, True) F1 0.78\nFP d,asp,comp,snr>dist:true d,asp | 33,4.1,c1.05,p18>1:32,5 | 33,3.9,c1.04,p20>1:33,5 | 33,3.4,c1.03,p25>1:36,5 | 32,5.8,c1.10,p6>1:31,5 | 32,2.9,c1.15,p8>68:35,1 | 32,4.8,c1.04,p8>1:33,5 | 32,5.9,c1.08,p6>3:32,5 | 32,3.4,c1.03,p11>4:35,5 | 32,4.3,c1.05,p15>1:30,5 | 32,2.6,c1.02,p32>3:41,5 | 32,6.4,c1.10,p6>2:31,5 | 32,2.9,c1.03,p30>9:44,5 | 32,3.1,c1.22,p6>159:60,1 | 31,3.4,c1.03,p19>3:34,5\nFN true d>dist:found d,asp | 29>1:33,5.7 | 24>5:16,1.6 | 18>1:14,2.1 | 28>1:34,5.2 | 29>5:13,1.3 | 30>2:33,4.8 | 25>48:54,1.1 | 28>50:36,1.1 | 19>2:13,1.7 | 29>1:35,5.5 | 24>169:83,5.6 | 30>1:34,5.8 | 24>5:15,1.8 | 21>2:15,1.9\nt 103\n"
+    }
+   ],
+   "comment": "The missed particles are there: every isolated round particle shows up in the edge fringes, but 14 of the 46 above 20 nm have almost no phase signal. A 12\u00b0 tilt fixes this. All 56 followed particles then stand out in the phase map, and the weakest go from z of about -2 to 12 up to 23-95. This fits the idea that a flat cube face with a phase step near a multiple of 2\u03c0 gives no signal, while a tilted face gives a ramp.\n\n**What I try now**\n\nThis is a full rehearsal of a tilted version of the skill, on seed 12, which I haven't looked at yet. The truth is used only for the evaluation:\n- **Frame:** it images the start tile flat, tilts by 12\u00b0, and registers the tilted tile to the flat one through the fringe energy. It then maps nine tiles tilted and converts the positions back. The affine residual against the truth shows whether this geometry is good enough for 10 nm particles.\n- **All six classes:** it gives F1 over the full area for one or two frames, two smoothing widths, and three size measures (present contour, half maximum and their geometric mean), each raw and with the median bias removed.\n- **Size bias:** it prints the size ratios per bin, with round particles also split by phase per nm, because gold and MgO may need different corrections.\n- **Errors:** it lists the false and missed particles for the two weakest classes."
+  },
+  {
+   "iteration": 5,
+   "kind": "skill",
+   "file": "05_skill.py",
+   "llm": {
+    "tokens_in": 51442,
+    "tokens_out": 11040,
+    "seconds": 88.3
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 212,
+      "found": 170,
+      "matched": 131,
+      "f1": 0.6858638743455497
+     },
+     "seconds": 68.1,
+     "printed": "exp 4.63 even 0.99 focus -1.35 px 2.936 tilt 12.0 shift -92,10 score 56\nsig 0.085 det 224\n1:-64,17 z115 2:26,-272 z115 3:134,-16 z109 4:-20,7 z89 5:4,-8 z101 6:6,11 z97 7:-236,24 z119 8:-120,15 z100\nclass slope pct 5/25/50/75: [0.029, 0.036, 0.047, 0.064] faint removed 0\ncover 1.000 all 936 size [10.0, 30.0] aspect [3.0, 50.0] tiles 9 returned 170 t 68\n"
+    },
+    {
+     "seed": 2,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 437,
+      "found": 420,
+      "matched": 404,
+      "f1": 0.942823803967328
+     },
+     "seconds": 62.1,
+     "printed": "exp 4.35 even 1.00 focus 0.51 px 2.936 tilt 12.0 shift 39,-4 score 59\nsig 0.092 det 280\n1:-130,1 z121 2:5,43 z105 3:141,-19 z135 4:262,10 z123 5:12,64 z126 6:-41,88 z105 7:-77,6 z127 8:76,-39 z121\nclass slope pct 5/25/50/75: [0.03, 0.045, 0.054, 0.063] faint removed 4\ncover 1.000 all 1020 size [20.0, 60.0] aspect [1.0, 1.6] tiles 9 returned 420 t 62\n"
+    },
+    {
+     "seed": 4,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 150,
+      "found": 152,
+      "matched": 140,
+      "f1": 0.9271523178807947
+     },
+     "seconds": 59.8,
+     "printed": "exp 4.31 even 0.99 focus 1.07 px 2.936 tilt 12.0 shift 75,-8 score 56\nsig 0.087 det 248\n1:25,-16 z97 2:46,123 z122 3:162,32 z114 4:12,-8 z110 5:-7,94 z130 6:-16,-118 z101 7:-29,7 z131 8:99,-17 z121\nclass slope pct 5/25/50/75: [0.018, 0.034, 0.048, 0.059] faint removed 3\ncover 1.000 all 923 size [40.0, 120.0] aspect [1.0, 1.6] tiles 9 returned 152 t 60\n"
+    },
+    {
+     "seed": 12,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 279,
+      "found": 290,
+      "matched": 223,
+      "f1": 0.7838312829525483
+     },
+     "seconds": 59.0,
+     "printed": "exp 4.27 even 1.00 focus 1.13 px 2.936 tilt 12.0 shift 77,-8 score 57\nsig 0.094 det 249\n1:-87,-13 z112 2:-25,-232 z118 3:282,-29 z137 4:52,-11 z100 5:-65,-161 z112 6:2,27 z105 7:-242,1 z137 8:82,-61 z121\nclass slope pct 5/25/50/75: [0.036, 0.056, 0.073, 0.104] faint removed 0\ncover 1.000 all 1076 size [10.0, 30.0] aspect [1.0, 1.6] tiles 9 returned 290 t 59\n"
+    },
+    {
+     "seed": 20,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 38,
+      "found": 41,
+      "matched": 28,
+      "f1": 0.7088607594936709
+     },
+     "seconds": 57.4,
+     "printed": "exp 4.61 even 0.99 focus -1.30 px 2.936 tilt 12.0 shift -90,10 score 59\nsig 0.090 det 272\n1:-22,-4 z102 2:-9,-240 z112 3:299,-35 z132 4:63,22 z106 5:6,51 z114 6:-17,-153 z97 7:-241,48 z142 8:263,-53 z105\nclass slope pct 5/25/50/75: [0.01, 0.013, 0.031, 0.036] faint removed 18\ncover 1.000 all 1046 size [40.0, 120.0] aspect [3.0, 50.0] tiles 9 returned 41 t 57\n"
+    },
+    {
+     "seed": 26,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 327,
+      "found": 241,
+      "matched": 233,
+      "f1": 0.8204225352112677
+     },
+     "seconds": 64.4,
+     "printed": "exp 4.26 even 1.00 focus 1.24 px 2.936 tilt 12.0 shift 85,-9 score 58\nsig 0.095 det 284\n1:-61,9 z97 2:6,11 z93 3:81,-11 z115 4:-8,-14 z88 5:-52,-46 z124 6:23,69 z90 7:-7,-34 z120 8:-128,24 z117\nclass slope pct 5/25/50/75: [0.025, 0.035, 0.042, 0.051] faint removed 7\ncover 1.000 all 945 size [20.0, 60.0] aspect [3.0, 50.0] tiles 9 returned 241 t 64\n"
+    }
+   ],
+   "comment": "The tilt works. On seed 12, which I hadn't looked at before, 1049 of 1213 particles were matched, and round 20 nm and up were found almost completely (471 of 480). The map covers the whole area, with a 90th-percentile position error of 3.5 nm. One frame per defocus does as well as two, so averaging can go.\n\n**What limits the score now**\n- **Size bias:** the geometric mean of the present contour and the half-maximum contour, divided by 0.91 (round) or 1.09 (needles), gave F1 of 0.78-0.95 in five classes. Needles 40-120 nm reached only 0.68. Seed 4 showed similar biases, untilted, so I treat these as properties of the method, not of one seed.\n- **False large needles:** 10 of the 14 listed ones are long, faint streaks with a peak of only 5-8 sigma. Real needles have a phase of about 0.03-0.06 rad per nm of diameter, while most of these streaks are near 0.01.\n\n**What I try now**\n\nThis skill turns the rehearsal into a real run:\n- **Mapping:** one flat tile fixes the frame, then nine tiles are mapped at 12\u00b0 tilt with single frames. If the tilted tile can't be registered to the flat one, it maps flat instead.\n- **Size:** it uses the bias-corrected geometric mean for every class.\n- **New filter:** a particle must have enough phase for its size, at least 0.015 rad/nm for round ones and 0.018 for needles. This is untested; it should remove most of the streaks and few real particles.\n\nSome high-contrast needles are still outlined too small. I'm leaving that until the scores show whether it matters.",
+   "score": 0.8291873963515755
+  },
+  {
+   "iteration": 6,
+   "kind": "experiment",
+   "file": "06_experiment.py",
+   "llm": {
+    "tokens_in": 61965,
+    "tokens_out": 11909,
+    "seconds": 96.5
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 52.2,
+     "printed": "focus -1.35 kc 0.978 exps {1: 5.034505240290601, 0: 4.624232016217165} t 52\n\n=== 20000 px 2.94: needles>=12 true 194 matched 189 small 30\nf0.15 good d 1.16/1.35/1.91 asp 3.8 comp<1.15 0.89 | small d 0.76/1.00/1.21 asp 1.23/2.14/2.81 comp<1.15 0.87 | round asp p90 1.8\nf0.20 good d 1.12/1.30/1.54 asp 4.1 comp<1.15 0.92 | small d 0.71/0.94/1.15 asp 1.22/2.24/2.89 comp<1.15 0.87 | round asp p90 1.7\nf0.25 good d 1.08/1.26/1.42 asp 4.3 comp<1.15 0.94 | small d 0.67/0.90/1.09 asp 1.21/2.28/2.93 comp<1.15 0.87 | round asp p90 1.5\nf0.30 good d 1.04/1.22/1.35 asp 4.4 comp<1.15 0.95 | small d 0.63/0.85/1.04 asp 1.17/2.34/3.02 comp<1.15 0.90 | round asp p90 1.4\nf0.40 good d 0.97/1.15/1.25 asp 4.8 comp<1.15 0.96 | small d 0.55/0.76/0.88 asp 1.18/2.31/3.04 comp<1.15 0.93 | round asp p90 1.3\nf0.50 good d 0.89/1.08/1.16 asp 5.2 comp<1.15 0.99 | small d 0.48/0.69/0.81 asp 1.18/2.50/3.36 comp<1.15 0.97 | round asp p90 1.2\nfit good d 0.57/0.96/1.12 asp 4.55/6.56/18.98 mis 0.02/0.03/0.08 | small d 0.48/0.69/0.82 asp 1.24/3.05/4.24 mis 0.02/0.07/9.00\nrad/nm good 0.03/0.04/0.05 small 0.04/0.07/0.09; snr good 8.09/12.13/19.08 small 11.57/21.11/31.12\npresent       0.82(145/166/186) 0.95(257/265/275) 0.89(94/98/114) 0.81(101/123/125) 0.87(140/164/158) 0.75(15/20/20)\nlow2.5lowest  0.82(145/166/186) 0.95(255/265/273) 0.88(92/98/111) 0.82(105/123/134) 0.85(137/164/158) 0.61(11/20/16)\nlow2.5highest 0.82(145/166/186) 0.95(255/265/273) 0.88(92/98/111) 0.82(107/123/137) 0.83(131/164/151) 0.70(14/20/20)\nlow3.2lowest  0.82(145/166/186) 0.95(257/265/275) 0.89(94/98/114) 0.82(105/123/134) 0.86(137/164/154) 0.67(11/20/13)\nlow3.2highest 0.82(145/166/186) 0.95(257/265/275) 0.89(94/98/114) 0.83(107/123/136) 0.85(134/164/151) 0.76(14/20/17)\nfit           0.82(143/166/183) 0.95(257/265/275) 0.89(94/98/114) 0.75(84/123/102) 0.81(120/164/134) 0.61(15/20/29)\nprofiles along axis: phase/sig ; A %, ; B % at [-0.7, -0.52, -0.38, -0.22, -0.08, 0.08, 0.22, 0.38, 0.52, 0.7]\nsmall d38 ang32 g0.40,1.2 | 0 -0 1 7 25 7 2 1 0 0 ; -0 0 -0 -1 -17 1 -0 -0 -0 0 ; 0 -0 0 -3 17 3 0 0 -0 -0\nsmall d29 ang110 g0.71,2.7 | 0 -0 5 17 20 19 13 1 -1 -1 ; 0 0 0 -8 -9 -8 -8 1 0 -0 ; -0 -1 3 12 9 10 6 -3 0 -0\nsmall d27 ang107 g0.77,3.5 | -3 -3 4 11 11 11 11 4 -4 -4 ; -0 1 -3 -8 -6 -6 -7 -6 2 0 ; -0 -3 5 8 7 6 9 3 -1 -0\nsmall d32 ang141 g0.68,2.3 | -2 -3 3 20 25 25 10 -1 -1 -1 ; -0 -0 1 -12 -12 -16 -5 2 0 -0 ; 0 -1 2 9 6 8 2 -0 -0 0\nsmall d35 ang130 g0.48,1.6 | -2 -3 -4 10 23 15 -2 -2 -2 -1 ; 0 0 2 -2 -7 -5 4 0 -0 0 ; -0 0 -5 4 10 7 -5 0 0 0\nsmall d29 ang23 g0.80,3.0 | 0 -0 9 19 18 18 16 3 0 0 ; 0 2 -5 -10 -8 -8 -10 1 0 0 ; 0 -1 3 11 8 9 12 -1 -0 -0\ngood d40 ang102 g0.88,3.9 | -1 -0 17 22 21 21 21 15 -2 -2 ; -0 3 -4 -5 -5 -5 -5 -5 3 -0 ; -0 -3 6 4 4 4 4 3 -2 0\ngood d19 ang24 g1.01,5.1 | -1 4 6 6 7 7 7 7 6 1 ; 2 -6 -5 -4 -5 -6 -5 -5 -7 2 ; -1 5 8 6 7 7 7 7 8 -1\ngood d24 ang83 g0.84,3.0 | -0 -0 6 12 12 12 11 4 -1 -1 ; -0 1 -2 -8 -6 -6 -8 -4 2 0 ; 0 -2 6 8 7 7 10 -0 -0 0\n\n=== 28500 px 2.09: needles>=12 true 194 matched 191 small 37\nf0.15 good d 1.12/1.31/1.60 asp 4.2 comp<1.15 0.91 | small d 0.71/0.94/1.16 asp 1.28/2.52/2.95 comp<1.15 0.92 | round asp p90 1.6\nf0.20 good d 1.09/1.27/1.44 asp 4.4 comp<1.15 0.94 | small d 0.65/0.90/1.11 asp 1.19/2.58/3.00 comp<1.15 0.92 | round asp p90 1.5\nf0.25 good d 1.05/1.23/1.37 asp 4.5 comp<1.15 0.93 | small d 0.62/0.86/1.02 asp 1.13/2.61/3.04 comp<1.15 0.95 | round asp p90 1.4\nf0.30 good d 1.02/1.20/1.31 asp 4.7 comp<1.15 0.94 | small d 0.58/0.83/0.98 asp 1.16/2.66/3.09 comp<1.15 0.95 | round asp p90 1.3\nf0.40 good d 0.95/1.14/1.22 asp 5.1 comp<1.15 0.96 | small d 0.52/0.77/0.89 asp 1.18/2.75/3.27 comp<1.15 0.97 | round asp p90 1.2\nf0.50 good d 0.90/1.07/1.15 asp 5.5 comp<1.15 0.97 | small d 0.46/0.71/0.82 asp 1.21/2.87/3.41 comp<1.15 0.97 | round asp p90 1.2\nfit good d 0.91/1.07/1.15 asp 4.17/5.76/6.64 mis 0.03/0.05/0.09 | small d 0.56/0.75/0.85 asp 1.22/3.02/4.48 mis 0.03/0.07/9.00\nrad/nm good 0.03/0.04/0.05 small 0.04/0.07/0.10; snr good 8.88/13.08/21.29 small 9.95/19.70/33.07\npresent       0.83(139/166/169) 0.96(261/266/279) 0.88(94/98/116) 0.76(101/123/143) 0.86(139/164/160) 0.75(15/20/20)\nlow2.5lowest  0.83(138/166/168) 0.96(261/266/279) 0.88(94/98/116) 0.78(108/123/153) 0.86(140/164/161) 0.65(11/20/14)\nlow2.5highest 0.83(138/166/168) 0.96(261/266/279) 0.88(94/98/116) 0.78(107/123/153) 0.84(134/164/154) 0.68(13/20/18)\nlow3.2lowest  0.83(139/166/169) 0.96(261/266/279) 0.88(94/98/116) 0.78(107/123/150) 0.86(139/164/160) 0.65(11/20/14)\nlow3.2highest 0.83(139/166/169) 0.96(261/266/279) 0.88(94/98/116) 0.78(107/123/151) 0.85(136/164/156) 0.68(13/20/18)\nfit           0.83(138/166/168) 0.96(261/266/278) 0.87(93/98/115) 0.76(100/123/139) 0.84(134/164/155) 0.73(15/20/21)\nt 52\n"
+    }
+   ],
+   "comment": "The tilt fixed the invisible particles, and the mean score is now 0.83. Five of the six seeds pass the 0.70 target. Seed 1 (needles 10-30 nm) is just short at 0.686, and seed 20 (needles 40-120 nm) only just passes at 0.709.\n\n**What I learned**\n- **Faint-streak filter:** it removed 18 false large needles on seed 20 and almost nothing in the other classes.\n- **Remaining needle errors:** on seed 12, most missed needles were detected but measured wrong. Many came out as short fragments (24 nm read as 16 nm with aspect 1.6), and the rest were near the size limits. On seed 1, 170 were returned for 212 true, which fits the same pattern.\n\n**What I try now**\n\nThis experiment runs on seed 1, with five tilted tiles, each imaged at 20 000x and 28 500x over the same field:\n- **Cause:** it compares fragmented needles with well-measured ones, using contours at six fractions of the peak and profiles along the needle. This should show whether a local bright spot pulls the contour inwards.\n- **Remedies:** it scores the present size measure, a rule that moves to a lower contour when that one is compact and elongated, and a fit of a blurred rectangle.\n- **Magnification:** the paired fields show whether finer pixels are worth the extra tiles."
+  },
+  {
+   "iteration": 7,
+   "kind": "skill",
+   "file": "07_skill.py",
+   "llm": {
+    "tokens_in": 74484,
+    "tokens_out": 15169,
+    "seconds": 126.4
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 211,
+      "found": 147,
+      "matched": 133,
+      "f1": 0.7430167597765363
+     },
+     "seconds": 62.3,
+     "printed": "exp 4.63 even 0.99 focus -1.36 px 2.936 tilt 12.0 shift -92,10 score 56\nsig 0.085 det 220\n1:z119 2:z125 3:z131 4:z114 5:z112 6:z104 7:z101 8:z122\nref 160 kv 2.965 a0 5.3 scatter 0.078 power 0.97 steep 15 of 54; dv/dn long pct 10/50/90 [0.89, 1.02, 1.37]\nin class 151, implausible removed 1, just below 0, just above 26\ncover 1.000 all 951 size [10.0, 30.0] aspect [3.0, 50.0] tiles 9 returned 147 t 62\n"
+    },
+    {
+     "seed": 2,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 437,
+      "found": 423,
+      "matched": 411,
+      "f1": 0.9558139534883721
+     },
+     "seconds": 57.8,
+     "printed": "exp 4.36 even 1.00 focus 0.51 px 2.936 tilt 12.0 shift 39,-4 score 59\nsig 0.090 det 290\n1:z112 2:z115 3:z122 4:z112 5:z115 6:z99 7:z102 8:z113\nref 208 kv 3.022 a0 5.3 scatter 0.068 power 0.95 steep 14 of 43; dv/dn long pct 10/50/90 [0.91, 1.01, 1.25]\nin class 431, implausible removed 3, just below 10, just above 10\ncover 1.000 all 1047 size [20.0, 60.0] aspect [1.0, 1.6] tiles 9 returned 423 t 58\n"
+    },
+    {
+     "seed": 4,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 150,
+      "found": 149,
+      "matched": 140,
+      "f1": 0.9364548494983278
+     },
+     "seconds": 58.3,
+     "printed": "exp 4.29 even 0.99 focus 1.08 px 2.936 tilt 12.0 shift 75,-8 score 56\nsig 0.089 det 247\n1:z115 2:z135 3:z112 4:z120 5:z131 6:z116 7:z120 8:z114\nref 197 kv 3.001 a0 5.3 scatter 0.073 power 0.99 steep 10 of 41; dv/dn long pct 10/50/90 [0.89, 1.02, 1.37]\nin class 157, implausible removed 5, just below 43, just above 0\ncover 1.000 all 990 size [40.0, 120.0] aspect [1.0, 1.6] tiles 9 returned 149 t 58\n"
+    },
+    {
+     "seed": 12,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 278,
+      "found": 261,
+      "matched": 219,
+      "f1": 0.8126159554730983
+     },
+     "seconds": 60.7,
+     "printed": "exp 4.27 even 1.00 focus 1.12 px 2.936 tilt 12.0 shift 77,-8 score 57\nsig 0.091 det 258\n1:z103 2:z113 3:z129 4:z101 5:z133 6:z113 7:z133 8:z121\nref 183 kv 2.994 a0 5.3 scatter 0.072 power 0.99 steep 18 of 52; dv/dn long pct 10/50/90 [0.9, 1.02, 1.32]\nin class 264, implausible removed 0, just below 27, just above 42\ncover 1.000 all 1009 size [10.0, 30.0] aspect [1.0, 1.6] tiles 9 returned 261 t 61\n"
+    },
+    {
+     "seed": 20,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 38,
+      "found": 51,
+      "matched": 31,
+      "f1": 0.6966292134831461
+     },
+     "seconds": 60.3,
+     "printed": "exp 4.61 even 0.99 focus -1.30 px 2.936 tilt 12.0 shift -90,10 score 59\nsig 0.089 det 279\n1:z118 2:z116 3:z130 4:z117 5:z140 6:z114 7:z115 8:z101\nref 221 kv 3.041 a0 5.3 scatter 0.064 power 0.98 steep 23 of 50; dv/dn long pct 10/50/90 [0.9, 1.0, 1.34]\nin class 64, implausible removed 13, just below 24, just above 0\ncover 1.000 all 1082 size [40.0, 120.0] aspect [3.0, 50.0] tiles 9 returned 51 t 60\n"
+    },
+    {
+     "seed": 26,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 327,
+      "found": 297,
+      "matched": 286,
+      "f1": 0.9166666666666665
+     },
+     "seconds": 62.4,
+     "printed": "exp 4.27 even 1.00 focus 1.24 px 2.936 tilt 12.0 shift 85,-9 score 58\nsig 0.090 det 289\n1:z85 2:z81 3:z104 4:z105 5:z103 6:z105 7:z121 8:z120\nref 216 kv 2.984 a0 5.3 scatter 0.069 power 1.01 steep 20 of 46; dv/dn long pct 10/50/90 [0.91, 1.02, 1.31]\nin class 307, implausible removed 6, just below 13, just above 1\ncover 1.000 all 1003 size [20.0, 60.0] aspect [3.0, 50.0] tiles 9 returned 297 t 62\n"
+    }
+   ],
+   "comment": "# Iteration 7 (skill)\n\n**What I learned**\n- **Finer pixels don't help:** needles 10-30 nm scored 0.76 at 28 500x against 0.81 at 20 000x.\n- **Lower contours and the rectangle fit don't help either:** none of them gave a clear gain across the needle classes.\n- **Likely cause:** the needles measured too small aren't broken up by a bright spot. Their profiles are short with fairly sharp ends, and their phase per nm is about 1.75x higher (0.07 against 0.04 rad/nm). That is what a needle pointing partly along the beam would look like: shorter in projection but thicker. No contour can recover its true length.\n\n**What I try now**\n\nThe phase summed over a particle is proportional to its volume, which doesn't depend on the viewing angle or the blur. For needles of similar shape, the true diameter therefore follows the cube root of that sum.\n- **Needle size:** it now comes from the summed phase. Each run sets the scale from its own clearly elongated needles, so no material constant or aspect ratio is built in.\n- **Steep needles:** a particle with a measured aspect of 1.5-2.2 now counts as a needle if its size, shape and volume fit a foreshortened one. Otherwise it stays round.\n- **Streaks:** the phase filter stays, and needles with too little volume for their outline are also dropped.\n\nThe size measure for round particles and the mapping are unchanged. The volume idea is untested, so the skill prints the scale, its scatter and the number of steep needles added.",
+   "score": 0.832639467110741
+  },
+  {
+   "iteration": 8,
+   "kind": "experiment",
+   "file": "08_experiment.py",
+   "llm": {
+    "tokens_in": 86273,
+    "tokens_out": 11303,
+    "seconds": 88.7
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 20,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 118.7,
+     "printed": "tiles 9 det 909 matched 863 of 1180, t 118\nvariant: skill kv, kv from truth | dv/true long 20+ nm, scatter, steep (asp<3) | F1 10R 10N 20N 40N\nn1 L500 w3   2.908 3.014 | 0.89/0.96/1.04 sc 0.051 | 0.77/0.89/1.01 | 0.77(202/282/246) 0.71(134/219/159) 0.84(235/305/256) 0.76(27/37/34)\nn1 L500 w2   2.916 3.011 | 0.90/0.97/1.03 sc 0.043 | 0.77/0.89/0.99 | 0.77(202/282/246) 0.71(134/219/157) 0.84(237/305/257) 0.75(26/37/32)\nn1 L500 w4.5 2.938 3.036 | 0.87/0.97/1.07 sc 0.070 | 0.76/0.89/1.06 | 0.77(202/282/246) 0.70(132/219/158) 0.83(232/305/255) 0.73(26/37/34)\nn2 L500 w3   2.901 3.028 | 0.89/0.96/1.04 sc 0.063 | 0.75/0.88/1.02 | 0.77(202/282/245) 0.72(136/219/160) 0.82(232/305/259) 0.77(27/37/33)\nn1 L250 w3   3.057 3.158 | 0.91/0.97/1.04 sc 0.050 | 0.80/0.91/1.01 | 0.77(202/282/244) 0.72(136/219/157) 0.84(236/305/257) 0.76(27/37/34)\nn1 L1000 w3  2.863 2.982 | 0.89/0.96/1.04 sc 0.052 | 0.77/0.88/0.99 | 0.76(202/282/247) 0.71(134/219/161) 0.84(235/305/256) 0.75(27/37/35)\ndv/true by true d: 12-20 n22 0.90/1.00/1.07 | 20-30 n124 0.87/0.95/1.05 | 30-36 n66 0.89/0.97/1.03 | 36-44 n47 0.82/0.95/0.99 | 44-60 n18 0.84/0.95/1.02 | 60-121 n4 0.94/0.96/1.11\ndv/true by peak rad: 0.0-0.8 n10 0.86/0.92/0.98 | 0.8-1.2 n72 0.87/0.95/1.03 | 1.2-1.8 n118 0.90/0.97/1.04 | 1.8-2.5 n36 0.84/0.95/1.03 | 2.5-9.0 n19 0.83/0.89/1.09\nneedle fits: [root] ; [root,dg,asp] ; [root,dg,asp,peak]\n   coef [1.158, 0.979] scatter 0.063 p90 0.119\n   F1 0.73(132/219/143) 0.84(242/305/268) 0.78(29/37/37)\n   coef [1.196, 1.019, -0.005, -0.076] scatter 0.049 p90 0.112\n   F1 0.73(132/219/141) 0.84(239/305/264) 0.79(30/37/39)\n   coef [0.936, 1.233, 0.001, -0.21, -0.173] scatter 0.047 p90 0.107\n   F1 0.74(133/219/140) 0.84(238/305/259) 0.78(31/37/42)\nround fits 8-40 nm: [dg] ; [dg,peak] ; [dg,peak,root]\n   coef [0.305, 0.942] scatter 0.058 p90 0.148\n   F1 0.78(211/282/258) 0.92(382/420/407)\n   coef [0.31, 0.94, 0.004] scatter 0.058 p90 0.148\n   F1 0.78(211/282/259) 0.92(382/420/407)\n   coef [0.296, 0.481, -0.202, 0.714] scatter 0.038 p90 0.113\n   F1 0.81(219/282/260) 0.93(384/420/408)\npresent F1 0.77(202/282/246) 0.93(378/420/396) 0.92(133/150/140) 0.71(134/219/159) 0.84(235/305/256) 0.76(27/37/34)\nneedle size factor:\n  0.92 0.67(137/219/189) 0.81(219/305/237) 0.60(18/37/23)\n  0.95 0.68(137/219/182) 0.81(223/305/244) 0.71(23/37/28)\n  0.97 0.70(137/219/172) 0.83(229/305/250) 0.74(25/37/31)\n  1.00 0.71(134/219/159) 0.84(235/305/256) 0.76(27/37/34)\n  1.03 0.72(132/219/146) 0.84(238/305/263) 0.77(28/37/36)\n  1.06 0.72(129/219/140) 0.84(242/305/269) 0.77(30/37/41)\nFP (40, 120, True) est(S steep),dn,asp,peak,snr>dist:true | 54,dn64,a3.1,p1.9,s23>15:52,1 | 54,dn68,a2.4,p1.7,s8>22:11,1 | 49,dn33,a4.3,p0.7,s8>60:13,1 | 44S,dn26,a2.2,p2.7,s31>17:41,1 | 44,dn41,a2.8,p1.0,s5>159:29,1 | 42,dn20,a2.3,p0.6,s6>117:8,1 | 40,dn24,a2.8,p2.9,s15>7:31,5\nFN true>dist:est,asp,peak,ok | 40>4:37N,a6.0,p1.5,ok1 | 43>8:37N,a1.8,p4.0,ok1 | 42>2:37N,a6.5,p1.5,ok1 | 47>6:39N,a1.9,p3.6,ok1 | 41>2:38N,a4.5,p1.7,ok1 | 41>3:37N,a2.6,p2.8,ok1 | 40>39:37N,a2.2,p2.0,ok1 | 45>69:37N,a2.2,p2.0,ok1 | 41>1:39N,a6.2,p1.4,ok1 | 44>3:35N,a1.9,p3.2,ok1\nFP (10, 30, False) est(S steep),dn,asp,peak,snr>dist:true | 30,dn25,a1.1,p1.3,s7>1:32,1 | 30,dn25,a1.1,p1.4,s7>0:31,1 | 30,dn25,a1.0,p1.4,s7>0:33,1 | 29,dn25,a1.2,p1.2,s6>0:32,1 | 29,dn24,a1.1,p1.1,s12>1:30,1 | 29,dn24,a1.2,p1.4,s7>2:31,1 | 29,dn24,a1.1,p1.5,s7>0:31,1 | 29,dn24,a1.0,p1.9,s9>0:30,1 | 29,dn24,a1.1,p1.9,s9>1:30,1 | 29,dn24,a1.1,p1.6,s8>1:30,1 | 28,dn24,a1.4,p1.0,s5>81:6,1 | 28,dn24,a1.0,p1.4,s7>1:31,1 | 28,dn24,a1.0,p1.3,s7>1:30,1 | 28,dn24,a1.0,p1.5,s8>1:31,1\nFN true>dist:est,asp,peak,ok | 11>2:10R,a1.3,p1.1,ok1 | 13>1:9R,a1.0,p1.0,ok1 | 25>122:27N,a4.3,p1.4,ok1 | 12>58:35N,a3.5,p2.1,ok1 | 12>115:26N,a4.9,p1.2,ok1 | 11>121:34N,a7.0,p1.4,ok1 | 12>2:9R,a1.0,p0.9,ok1\nt 119\n"
+    }
+   ],
+   "comment": "The volume measure helped most needle classes: seed 1 rose from 0.69 to 0.74 and seed 26 from 0.82 to 0.92. Five of the six seeds now pass. Seed 20 (needles 40-120 nm) is just short at 0.697, with 51 returned, 31 matched and 38 true.\n\n**What I learned**\n- **Seed 20:** the skill finds most of the large needles but returns 20 false ones. I can't tell from the score what they are. They could be 35-40 nm needles measured slightly too large, since 24 candidates sit just below the limit, or they could be wrongly added steep needles or streaks. Each needs a different fix, and moving the limit to suit one seed would be a guess.\n- **Scale:** the volume scale is stable across all six seeds (2.97-3.04), so a remaining bias should be correctable for every class.\n\n**What I try now**\n\nI'm using the last experiment on seed 20, with the same nine-tile tilted map as the skill:\n- **False ones:** it lists what each false and missed large needle really is, and which rule let it in.\n- **Size error:** it gives the bias and scatter of the volume size for long and steep needles. It compares one frame with two, three background filters and three summing widths.\n- **Better estimate:** it tests whether combining outline, aspect and volume lowers the scatter, and does the same for small round particles, the next weakest class.\n- **Margin:** it shows how F1 in all needle classes changes with the size scale."
+  },
+  {
+   "iteration": 9,
+   "kind": "skill",
+   "file": "09_skill.py",
+   "llm": {
+    "tokens_in": 98500,
+    "tokens_out": 16524,
+    "seconds": 137.1
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 212,
+      "found": 170,
+      "matched": 163,
+      "f1": 0.8534031413612566
+     },
+     "seconds": 58.1,
+     "printed": "exp 4.63 even 0.99 focus -1.35 px 2.936 tilt 12.0 shift -92,10 score 56\n1:z131 2:z115 3:z131 4:z112 5:z123 6:z99 7:z118 8:z132\npairs 777, repeat scatter of volume size 0.017\nref 194 kv 3.028 a0 5.2 scatter 0.056 steep 15; needles 346: odd 33 (>=40nm 26), unconfirmed 30; round alone 26\nin class 182, implausible removed 10, just below 0, just inside 0, just above 22\ncover 1.000 all 1091 size [10.0, 30.0] aspect [3.0, 50.0] tiles 9 returned 170 t 58\n"
+    },
+    {
+     "seed": 2,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 437,
+      "found": 432,
+      "matched": 417,
+      "f1": 0.9597238204833142
+     },
+     "seconds": 55.8,
+     "printed": "exp 4.36 even 1.00 focus 0.53 px 2.936 tilt 12.0 shift 39,-4 score 59\n1:z121 2:z110 3:z121 4:z100 5:z129 6:z105 7:z122 8:z123\npairs 838, repeat scatter of volume size 0.020\nref 229 kv 3.029 a0 5.2 scatter 0.049 steep 16; needles 344: odd 12 (>=40nm 5), unconfirmed 20; round alone 30\nin class 444, implausible removed 2, just below 9, just inside 8, just above 11\ncover 1.000 all 1097 size [20.0, 60.0] aspect [1.0, 1.6] tiles 9 returned 432 t 56\n"
+    },
+    {
+     "seed": 4,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 150,
+      "found": 147,
+      "matched": 137,
+      "f1": 0.9225589225589225
+     },
+     "seconds": 56.1,
+     "printed": "exp 4.30 even 0.99 focus 1.07 px 2.936 tilt 12.0 shift 75,-8 score 56\n1:z98 2:z131 3:z126 4:z115 5:z135 6:z128 7:z135 8:z113\npairs 720, repeat scatter of volume size 0.016\nref 189 kv 3.061 a0 5.3 scatter 0.062 steep 11; needles 339: odd 36 (>=40nm 25), unconfirmed 22; round alone 21\nin class 156, implausible removed 5, just below 46, just inside 31, just above 0\ncover 1.000 all 1020 size [40.0, 120.0] aspect [1.0, 1.6] tiles 9 returned 147 t 56\n"
+    },
+    {
+     "seed": 12,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 278,
+      "found": 308,
+      "matched": 249,
+      "f1": 0.8498293515358362
+     },
+     "seconds": 59.5,
+     "printed": "exp 4.27 even 1.00 focus 1.13 px 2.936 tilt 12.0 shift 77,-8 score 57\n1:z103 2:z101 3:z126 4:z120 5:z113 6:z102 7:z110 8:z121\npairs 731, repeat scatter of volume size 0.018\nref 205 kv 2.985 a0 5.2 scatter 0.063 steep 15; needles 325: odd 26 (>=40nm 15), unconfirmed 18; round alone 27\nin class 310, implausible removed 0, just below 33, just inside 35, just above 46\ncover 1.000 all 1081 size [10.0, 30.0] aspect [1.0, 1.6] tiles 9 returned 308 t 60\n"
+    },
+    {
+     "seed": 20,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 38,
+      "found": 34,
+      "matched": 30,
+      "f1": 0.8333333333333333
+     },
+     "seconds": 59.4,
+     "printed": "exp 4.61 even 0.99 focus -1.30 px 2.936 tilt 12.0 shift -90,10 score 59\n1:z108 2:z117 3:z135 4:z131 5:z135 6:z116 7:z115 8:z114\npairs 683, repeat scatter of volume size 0.019\nref 202 kv 2.981 a0 5.2 scatter 0.061 steep 17; needles 314: odd 24 (>=40nm 19), unconfirmed 28; round alone 44\nin class 58, implausible removed 24, just below 19, just inside 6, just above 0\ncover 1.000 all 991 size [40.0, 120.0] aspect [3.0, 50.0] tiles 9 returned 34 t 59\n"
+    },
+    {
+     "seed": 26,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 327,
+      "found": 294,
+      "matched": 288,
+      "f1": 0.927536231884058
+     },
+     "seconds": 61.2,
+     "printed": "exp 4.27 even 1.00 focus 1.24 px 2.936 tilt 12.0 shift 85,-9 score 58\n1:z105 2:z100 3:z134 4:z122 5:z120 6:z94 7:z120 8:z119\npairs 802, repeat scatter of volume size 0.018\nref 230 kv 3.029 a0 5.3 scatter 0.050 steep 15; needles 351: odd 18 (>=40nm 8), unconfirmed 23; round alone 15\nin class 323, implausible removed 26, just below 16, just inside 12, just above 1\ncover 1.000 all 1066 size [20.0, 60.0] aspect [3.0, 50.0] tiles 9 returned 294 t 61\n"
+    }
+   ],
+   "comment": "The last experiment shows three separate errors in the present skill.\n\n**What I learned**\n- **False large needles:** most of them don't fit a needle's geometry. Their outline, aspect and summed phase contradict each other, as with pairs of cubes or faint streaks.\n- **Needle size:** the volume size reads about 7% lower for steep needles than for needles overall, so several true 41-47 nm needles were measured at 35-39 nm. Summing over a 2 px margin instead of 3 px also cuts the scatter from 0.051 to 0.043.\n- **Small round particles:** many false ones are 30-33 nm particles measured just under 30 nm. Combining outline, peak and summed phase cut the scatter from 0.058 to 0.038, and F1 for 10-30 nm rose from 0.77 to 0.81. That fit was made and scored on seed 20 only, so the other seeds will test it.\n\n**What I try now**\n- **Repeated measurements:** tiles are 3.0 \u00b5m wide but only 1.98 \u00b5m apart, so many particles are imaged in two to four tiles. The skill now averages those measurements, with no extra frames.\n- **Confirmation:** a faint needle that another tile should show, but doesn't, is dropped.\n- **Needles:** they use the 2 px margin, an aspect correction for steep ones, and a consistency check between outline, aspect and volume. The check is looser below 30 nm, where blur changes the aspect.\n- **Round particles:** they use the combined size up to about 36 nm, then blend into the present measure by 50 nm.\n\nThe averaging, confirmation and consistency check are untested. The skill therefore prints how well sizes repeat between tiles and how many particles each rule removes.",
+   "score": 0.8371703641691083
+  }
+ ]
+}

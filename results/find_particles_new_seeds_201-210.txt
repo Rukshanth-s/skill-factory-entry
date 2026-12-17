@@ -1,0 +1,72 @@
+exp 4.30 even 0.99 focus 1.26 px 2.936 tilt 12.0 shift 87,-9 score 55
+1:z99 2:z114 3:z113 4:z105 5:z131 6:z111 7:z123 8:z117
+pairs 636, repeat scatter of volume size 0.018
+ref 177 kv 2.945 a0 5.4 scatter 0.075 steep 11; needles 287: odd 14 (>=40nm 8), unconfirmed 22; round alone 32
+in class 52, implausible removed 14, just below 16, just inside 12, just above 0
+cover 1.000 all 914 size [40.0, 120.0] aspect [3.0, 50.0] tiles 9 returned 38 t 63
+find_particles       seed 201  ok    63.0 s  {"true": 37, "found": 38, "matched": 29, "f1": 0.7733333333333334}
+exp 4.50 even 0.99 focus -0.58 px 2.936 tilt 12.0 shift -37,4 score 59
+1:z98 2:z107 3:z132 4:z106 5:z138 6:z104 7:z120 8:z103
+pairs 858, repeat scatter of volume size 0.017
+ref 210 kv 3.040 a0 5.2 scatter 0.055 steep 21; needles 339: odd 21 (>=40nm 14), unconfirmed 17; round alone 16
+in class 193, implausible removed 7, just below 0, just inside 0, just above 29
+cover 1.000 all 1075 size [10.0, 30.0] aspect [3.0, 50.0] tiles 9 returned 180 t 55
+find_particles       seed 202  ok    54.6 s  {"true": 214, "found": 180, "matched": 175, "f1": 0.8883248730964468}
+exp 4.29 even 0.99 focus 1.14 px 2.936 tilt 12.0 shift 78,-8 score 56
+1:z107 2:z102 3:z118 4:z109 5:z137 6:z112 7:z109 8:z113
+pairs 747, repeat scatter of volume size 0.019
+ref 204 kv 3.036 a0 5.3 scatter 0.053 steep 10; needles 335: odd 17 (>=40nm 9), unconfirmed 23; round alone 31
+in class 172, implausible removed 8, just below 42, just inside 38, just above 0
+cover 1.000 all 1035 size [40.0, 120.0] aspect [1.0, 1.6] tiles 9 returned 154 t 56
+find_particles       seed 203  ok    55.6 s  {"true": 156, "found": 154, "matched": 142, "f1": 0.9161290322580644}
+exp 4.48 even 0.99 focus -0.48 px 2.936 tilt 12.0 shift -31,3 score 56
+1:z100 2:z93 3:z110 4:z102 5:z132 6:z107 7:z110 8:z109
+pairs 558, repeat scatter of volume size 0.018
+ref 163 kv 2.851 a0 5.7 scatter 0.071 steep 10; needles 246: odd 7 (>=40nm 2), unconfirmed 12; round alone 21
+in class 228, implausible removed 0, just below 20, just inside 14, just above 42
+cover 1.000 all 851 size [10.0, 30.0] aspect [1.0, 1.6] tiles 9 returned 225 t 57
+find_particles       seed 204  ok    56.7 s  {"true": 274, "found": 225, "matched": 197, "f1": 0.7895791583166332}
+exp 4.55 even 1.00 focus -0.82 px 2.936 tilt 12.0 shift -55,6 score 58
+1:z115 2:z127 3:z123 4:z96 5:z137 6:z100 7:z132 8:z117
+pairs 852, repeat scatter of volume size 0.019
+ref 236 kv 3.051 a0 5.2 scatter 0.063 steep 8; needles 369: odd 22 (>=40nm 13), unconfirmed 16; round alone 15
+in class 421, implausible removed 3, just below 10, just inside 10, just above 8
+cover 1.000 all 1081 size [20.0, 60.0] aspect [1.0, 1.6] tiles 9 returned 405 t 54
+find_particles       seed 205  ok    54.4 s  {"true": 399, "found": 405, "matched": 385, "f1": 0.9577114427860696}
+exp 4.60 even 0.99 focus -1.30 px 2.936 tilt 12.0 shift -89,10 score 57
+1:z119 2:z111 3:z121 4:z102 5:z122 6:z114 7:z141 8:z120
+pairs 706, repeat scatter of volume size 0.020
+ref 189 kv 3.014 a0 5.3 scatter 0.068 steep 9; needles 332: odd 31 (>=40nm 15), unconfirmed 19; round alone 25
+in class 283, implausible removed 0, just below 26, just inside 15, just above 27
+cover 1.000 all 990 size [10.0, 30.0] aspect [1.0, 1.6] tiles 9 returned 278 t 56
+find_particles       seed 206  ok    56.4 s  {"true": 271, "found": 278, "matched": 237, "f1": 0.8633879781420766}
+exp 4.60 even 0.99 focus -1.30 px 2.936 tilt 12.0 shift -88,10 score 59
+1:z106 2:z127 3:z130 4:z112 5:z135 6:z106 7:z109 8:z105
+pairs 810, repeat scatter of volume size 0.015
+ref 222 kv 3.058 a0 5.3 scatter 0.052 steep 22; needles 345: odd 25 (>=40nm 20), unconfirmed 7; round alone 16
+in class 68, implausible removed 26, just below 21, just inside 10, just above 0
+cover 1.000 all 1090 size [40.0, 120.0] aspect [3.0, 50.0] tiles 9 returned 42 t 55
+find_particles       seed 207  ok    54.7 s  {"true": 38, "found": 42, "matched": 33, "f1": 0.825}
+exp 4.61 even 0.99 focus -1.14 px 2.936 tilt 12.0 shift -77,8 score 38
+1:z132 2:z117 3:z123 4:z107 5:z119 6:z130 7:z119 8:z130
+pairs 660, repeat scatter of volume size 0.019
+ref 190 kv 3.038 a0 5.2 scatter 0.064 steep 8; needles 310: odd 22 (>=40nm 15), unconfirmed 20; round alone 37
+in class 65, implausible removed 25, just below 19, just inside 14, just above 0
+cover 1.000 all 1003 size [40.0, 120.0] aspect [3.0, 50.0] tiles 9 returned 40 t 59
+find_particles       seed 208  ok    59.0 s  {"true": 35, "found": 40, "matched": 30, "f1": 0.7999999999999999}
+exp 4.32 even 1.00 focus 0.62 px 2.936 tilt 12.0 shift 45,-5 score 59
+1:z96 2:z103 3:z120 4:z113 5:z127 6:z93 7:z113 8:z101
+pairs 743, repeat scatter of volume size 0.017
+ref 199 kv 3.036 a0 5.3 scatter 0.058 steep 17; needles 342: odd 37 (>=40nm 29), unconfirmed 18; round alone 21
+in class 423, implausible removed 5, just below 10, just inside 7, just above 8
+cover 1.000 all 1063 size [20.0, 60.0] aspect [1.0, 1.6] tiles 9 returned 413 t 54
+find_particles       seed 209  ok    54.5 s  {"true": 413, "found": 413, "matched": 395, "f1": 0.9564164648910412}
+exp 4.58 even 0.99 focus -1.13 px 2.936 tilt 12.0 shift -74,8 score 45
+1:z111 2:z100 3:z139 4:z95 5:z110 6:z106 7:z109 8:z128
+pairs 708, repeat scatter of volume size 0.017
+ref 184 kv 3.018 a0 5.2 scatter 0.064 steep 10; needles 318: odd 43 (>=40nm 30), unconfirmed 28; round alone 23
+in class 295, implausible removed 48, just below 12, just inside 18, just above 1
+cover 1.000 all 1008 size [20.0, 60.0] aspect [3.0, 50.0] tiles 9 returned 245 t 58
+find_particles       seed 210  ok    57.6 s  {"true": 275, "found": 245, "matched": 232, "f1": 0.8923076923076924}
+
+score 0.168
