@@ -14,6 +14,8 @@ import ast
 import json
 import os
 import re
+import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -26,6 +28,8 @@ TASKS = ["tem_autofocus", "eucentric_height", "center_c2_aperture", "find_partic
 DEV_SEEDS = [1, 2, 3, 4, 5]
 MAX_SKILLS, MAX_EXPERIMENTS = 8, 6
 RUN_TIMEOUT_S = 300
+MAX_FRAME = 1024                  # larger frames can take 6 GB of memory in the twin
+TWIN_MEMORY = "4500M"
 MODEL = "claude-opus-5-5"
 
 ALLOWED_IMPORTS = {"numpy", "scipy", "skimage", "math", "time", "json", "itertools", "collections", "functools",
@@ -49,6 +53,8 @@ def violations(code):
             bad.append("use of %s" % n.id)
         if isinstance(n, ast.Attribute) and (n.attr in FORBIDDEN_ATTRIBUTES or n.attr.startswith("__")):
             bad.append("use of .%s" % n.attr)
+        if isinstance(n, ast.Constant) and n.value in (2048, 4096):
+            bad.append("frame size %d (largest allowed: %d)" % (n.value, MAX_FRAME))
         if isinstance(n, ast.Constant) and isinstance(n.value, str) and n.value.startswith("twin."):
             bad.append("twin-only call %r" % n.value[:40])
     if not any(isinstance(n, ast.FunctionDef) and n.name == "run" for n in tree.body):
@@ -73,7 +79,32 @@ def ask_llm(system, prompt):
                          "seconds": round(d["duration_ms"] / 1000, 1)}
 
 
+def twin_is_up(port):
+    with socket.socket() as s:
+        s.settimeout(2)
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
+
+def ensure_twin(port):
+    """Start the twin if it is not running, with a memory limit where systemd is available."""
+    if twin_is_up(port):
+        return
+    cmd = [sys.executable, "-m", "tem_twin3", "--engine", "python", "--no-browser", "--no-workbench", "--port", str(port)]
+    if shutil.which("systemd-run"):
+        cmd = ["systemd-run", "--user", "--scope", "-q", "-p", "MemoryMax=" + TWIN_MEMORY, "-p", "MemorySwapMax=0"] + cmd
+    with open(ROOT / "twin.log", "a") as log:
+        subprocess.Popen(cmd, cwd=Path(os.environ["EDMORE"]) / "vendor" / "talos-twin", stdout=log, stderr=log,
+                         env=dict(os.environ, TEM_TWIN_WAVE_CACHE="1"), start_new_session=True)
+    for _ in range(60):
+        time.sleep(1)
+        if twin_is_up(port):
+            time.sleep(3)
+            return
+    sys.exit("the twin does not start: see twin.log")
+
+
 def run_on_twin(kind, path, task, seed, port):
+    ensure_twin(port)
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "out.json"
         t0 = time.time()
@@ -88,6 +119,9 @@ def run_on_twin(kind, path, task, seed, port):
             res = json.loads(out.read_text())
         else:
             res = {"seed": seed, "ok": False, "error": err, "details": {}, "seconds": round(time.time() - t0, 1)}
+    if not twin_is_up(port):
+        res["ok"] = False
+        res["error"] = "The twin crashed during this run (probably out of memory). It is restarted for the next run."
     res["printed"] = printed[-7000:] if kind == "experiment" else printed[-1500:]
     return res
 

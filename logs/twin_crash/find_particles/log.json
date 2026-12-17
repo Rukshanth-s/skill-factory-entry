@@ -1,0 +1,79 @@
+{
+ "task": "find_particles",
+ "model": "claude-opus-5-5",
+ "dev_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "iterations": [
+  {
+   "iteration": 1,
+   "kind": "experiment",
+   "file": "01_experiment.py",
+   "llm": {
+    "tokens_in": 2243,
+    "tokens_out": 3101,
+    "seconds": 26.1
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.7,
+     "printed": ""
+    }
+   ],
+   "comment": "This first experiment measures the basics: field of view and timing at several magnifications, the format of `truth()`, and the image-to-stage transform. It gets the transform by fitting detected dark blobs to the true positions. It also measures particle contrast by type and the stage-move error."
+  },
+  {
+   "iteration": 2,
+   "kind": "experiment",
+   "file": "02_experiment.py",
+   "llm": {
+    "tokens_in": 5398,
+    "tokens_out": 2946,
+    "seconds": 22.6
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.7,
+     "printed": ""
+    }
+   ],
+   "comment": "The run stopped before my code started: the client couldn't reach the microscope server at 127.0.0.1:7524. I learned nothing about the microscope, and the error doesn't point to a fault in the experiment. I'm sending the same experiment again, because I still need the image-to-stage transform, the contrast and the stage error before writing a skill. If the same error comes back, the twin server on that port probably isn't running or is starting too slowly, and that has to be fixed on the runner side."
+  },
+  {
+   "iteration": 3,
+   "kind": "experiment",
+   "file": "03_experiment.py",
+   "llm": {
+    "tokens_in": 8622,
+    "tokens_out": 3691,
+    "seconds": 31.0
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 2,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.7,
+     "printed": ""
+    }
+   ],
+   "comment": "Both runs failed while the runner was connecting (`bench.connect`, port 7524), before any of my code ran. I still have no measurements, and nothing in my file can fix the connection.\n\n**For you to check:** make sure the twin server is running and listening on 127.0.0.1:7524 before the next run. If it's down, this run will fail too and use up another attempt.\n\nI changed three things in this experiment:\n- **Seed:** it now uses seed 2, to show whether the failure is specific to seed 1.\n- **Search window:** the old \u00b1600 nm offset search could never have found the 1000 nm shift after the stage move. It is now \u00b11500 nm.\n- **Fit speed:** the orientation search is now vectorised and uses only the 120 largest blobs, to keep the run well within 300 s."
+  }
+ ]
+}

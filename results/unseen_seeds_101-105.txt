@@ -1,0 +1,146 @@
+MLM3_Challenges/mlm3/skills.py:134: DeprecationWarning: The function 'unblank' is deprecated and will be removed in version 1.21
+  m.vacuum.column_valves.open(); m.optics.unblank()
+ctrl 0 nm: dx 4.16 dy 40.12 q 84.4 -> defocus -2455 nm ok=True
+ctrl 1955 nm: dx 0.79 dy 8.19 q 58.8 -> defocus -501 nm ok=True
+focus at ctrl 2456 nm, converged True, 3.1 s
+tem_autofocus        seed 101  ok    3.1 s  {"defocus_nm": 0.11463318733624853}
+ctrl 0 nm: dx 4.27 dy 41.91 q 90.0 -> defocus -2564 nm ok=True
+ctrl 2064 nm: dx 0.73 dy 8.16 q 60.6 -> defocus -499 nm ok=True
+focus at ctrl 2563 nm, converged True, 2.8 s
+tem_autofocus        seed 102  ok    2.8 s  {"defocus_nm": 3.467513819246085}
+ctrl 0 nm: dx -2.01 dy -15.14 q 89.5 -> defocus 929 nm ok=True
+ctrl -429 nm: dx -0.40 dy -8.87 q 78.6 -> defocus 540 nm ok=True
+focus at ctrl -969 nm, converged True, 2.8 s
+tem_autofocus        seed 103  ok    2.8 s  {"defocus_nm": -19.660139897664603}
+ctrl 0 nm: dx 1.47 dy 17.29 q 70.5 -> defocus -1056 nm ok=True
+ctrl 556 nm: dx 0.75 dy 7.94 q 64.5 -> defocus -486 nm ok=True
+focus at ctrl 1042 nm, converged True, 2.7 s
+tem_autofocus        seed 104  ok    2.7 s  {"defocus_nm": 7.788878936327387}
+ctrl 0 nm: dx -1.24 dy -12.08 q 83.8 -> defocus 739 nm ok=True
+ctrl -239 nm: dx -0.75 dy -8.07 q 63.5 -> defocus 493 nm ok=True
+focus at ctrl -732 nm, converged True, 2.7 s
+tem_autofocus        seed 105  ok    2.7 s  {"defocus_nm": 3.565825299717095}
+deg 1.0 err 5.67 um q 0.31 q2 0.02 perp 1 nm ok True
+z 0.00 -> -5.67 um
+deg 3.0 err 0.05 um q 0.26 q2 0.02 perp 0 nm ok True
+end z -5.67 um tilt 0.000 deg converged True
+eucentric_height     seed 101  ok    2.7 s  {"start_um": 5.718892738432624, "end_um": 0.050868667846223126}
+deg 1.0 err 6.55 um q 0.43 q2 0.02 perp -0 nm ok True
+z 0.00 -> -6.55 um
+deg 3.0 err -0.05 um q 0.26 q2 0.02 perp -0 nm ok True
+end z -6.55 um tilt 0.000 deg converged True
+eucentric_height     seed 102  ok    2.6 s  {"start_um": 6.52231060329359, "end_um": -0.02383360718828076}
+deg 1.0 err -6.40 um q 0.43 q2 0.03 perp 0 nm ok True
+z 0.00 -> 6.40 um
+deg 3.0 err 0.00 um q 0.32 q2 0.02 perp -0 nm ok True
+end z 6.40 um tilt 0.000 deg converged True
+eucentric_height     seed 103  ok    2.4 s  {"start_um": -6.417131621553563, "end_um": -0.014690311805326317}
+deg 1.0 err 5.52 um q 0.45 q2 0.02 perp 1 nm ok True
+z 0.00 -> -5.52 um
+deg 3.0 err -0.05 um q 0.30 q2 0.02 perp -0 nm ok True
+end z -5.52 um tilt 0.000 deg converged True
+eucentric_height     seed 104  ok    2.4 s  {"start_um": 5.493814231851139, "end_um": -0.030506938001627404}
+deg 1.0 err -7.71 um q 0.47 q2 0.03 perp 0 nm ok True
+z 0.00 -> 7.71 um
+deg 3.0 err 0.10 um q 0.21 q2 0.02 perp 1 nm ok True
+end z 7.71 um tilt 0.000 deg converged True
+eucentric_height     seed 105  ok    2.4 s  {"start_um": -7.6316609111381695, "end_um": 0.080009240706441}
+w0 [  8.16 -10.25] J px/um [[1.905, 0.001], [0.0, -1.905]]
+walk [ 0.01  -0.012] correction um [-0.005 -0.006]
+moved um -4.28 -5.38 converged True time 3.7
+center_c2_aperture   seed 101  ok    3.7 s  {"start": 0.3443399111717008, "end": 0.0006017609448769391}
+w0 [-14.92  -1.24] J px/um [[1.902, -0.002], [-0.003, -1.905]]
+walk [0.002 0.001] correction um [-0.001  0.001]
+moved um 7.847 -0.664 converged True time 3.4
+center_c2_aperture   seed 102  ok    3.4 s  {"start": 0.3938776316633448, "end": 0.00019526406786515258}
+w0 [-7.12 -6.37] J px/um [[1.905, 0.002], [0.0, -1.902]]
+walk [0.024 0.004] correction um [-0.013  0.002]
+moved um 3.739 -3.349 converged True time 3.4
+center_c2_aperture   seed 103  ok    3.4 s  {"start": 0.25069174573989594, "end": 0.00033874443055970235}
+w0 [-1.9  14.66] J px/um [[1.905, 0.0], [-0.0, -1.903]]
+walk [0.018 0.019] correction um [-0.009  0.01 ]
+moved um 0.994 7.701 converged True time 3.3
+center_c2_aperture   seed 104  ok    3.3 s  {"start": 0.38829193304758514, "end": 8.196568221786887e-05}
+w0 [ -0.57 -16.63] J px/um [[1.904, 0.0], [0.002, -1.898]]
+walk [0.011 0.042] correction um [-0.006  0.022]
+moved um 0.3 -8.758 converged True time 3.4
+center_c2_aperture   seed 105  ok    3.4 s  {"start": 0.4366495252097956, "end": 0.0015107463227909243}
+exp 4.50 bright 429061 even 0.99 focus -0.55 um px 2.936
+sig 0.096 det 197
+1r:5,-2 z86 2r:7,13 z86 3:175,-25 z110 4:-73,74 z94 5:-138,-170 z120 6:-22,297 z114 7:55,-17 z96 8:161,-57 z73
+cover 1.000 all 663 10R:188 10N:159 20R:137 20N:241 40R:15 40N:55
+round d hist 0-120 by 10: [117, 108, 80, 46, 8, 3, 4, 0, 0, 0, 0, 0]
+size [10.0, 30.0] aspect [3.0, 50.0] tiles 9 returned 181 t 42
+find_particles       seed 101  ok    42.4 s  {"true": 194, "found": 181, "matched": 139, "f1": 0.7413333333333334}
+exp 4.50 bright 433227 even 1.00 focus -0.60 um px 2.936
+sig 0.082 det 215
+1r:48,7 z104 2r:-7,4 z96 3:-66,17 z81 4:275,5 z116 5:27,174 z86 6r:11,-11 z76 7:107,9 z94 8r:-106,7 z114
+cover 1.000 all 511 10R:141 10N:136 20R:94 20N:194 40R:14 40N:43
+round d hist 0-120 by 10: [85, 83, 58, 27, 6, 3, 3, 1, 0, 1, 0, 0]
+size [10.0, 30.0] aspect [1.0, 1.6] tiles 9 returned 155 t 77
+find_particles       seed 102  FAIL  76.7 s  {"true": 285, "found": 155, "matched": 86, "f1": 0.39090909090909093}
+exp 4.35 bright 396984 even 1.00 focus 0.56 um px 2.936
+sig 0.080 det 309
+1:228,-19 z96 2r:1,-59 z75 3:-29,27 z125 4:153,-25 z124 5:1,218 z146 6r:-1,-5 z96 7:-221,11 z99 8:-10,-10 z102
+cover 1.000 all 1034 10R:374 10N:141 20R:317 20N:317 40R:107 40N:87
+round d hist 0-120 by 10: [90, 235, 139, 98, 56, 24, 16, 0, 3, 3, 3, 2]
+size [40.0, 120.0] aspect [3.0, 50.0] tiles 9 returned 106 t 40
+find_particles       seed 103  FAIL  40.5 s  {"true": 39, "found": 106, "matched": 32, "f1": 0.4413793103448276}
+exp 4.51 bright 428202 even 0.99 focus -0.53 um px 2.936
+sig 0.075 det 172
+1:-228,6 z78 2:-32,-277 z92 3r:110,-11 z112 4:-221,35 z79 5:-17,90 z121 6:-51,14 z98 7:-119,-14 z80 8:259,31 z111
+cover 1.000 all 620 10R:186 10N:147 20R:129 20N:227 40R:20 40N:52
+round d hist 0-120 by 10: [82, 121, 65, 46, 15, 3, 0, 0, 2, 0, 0, 0]
+size [10.0, 30.0] aspect [1.0, 1.6] tiles 9 returned 215 t 71
+find_particles       seed 104  FAIL  71.2 s  {"true": 274, "found": 215, "matched": 130, "f1": 0.5316973415132924}
+exp 4.34 bright 394166 even 0.99 focus 0.68 um px 2.936
+sig 0.090 det 245
+1:187,-55 z114 2:14,33 z103 3r:86,0 z99 4:-87,-43 z106 5:-16,-270 z130 6r:-5,11 z113 7:194,-41 z139 8:111,-66 z121
+cover 1.000 all 1079 10R:372 10N:139 20R:358 20N:279 40R:148 40N:85
+round d hist 0-120 by 10: [84, 246, 126, 138, 53, 41, 29, 6, 8, 9, 1, 1]
+size [40.0, 120.0] aspect [3.0, 50.0] tiles 9 returned 96 t 47
+find_particles       seed 105  FAIL  47.0 s  {"true": 36, "found": 96, "matched": 30, "f1": 0.45454545454545453}
+C2 0.400 cover 0.998
+focus um -13.89 sd [(-16, 6.1), (-12, 6.1), (-8, 7.6), (-4, 9.4), (0, 11.4), (4, 16.7), (8, 22.1), (12, 27.4)]
+move [-635.  927.] pred [-853.  731.] meas [-658.  728.] peak 144 err [196.  -3.]
+noise 0.0058 thr: all/blob [(4, 248, 248), (5, 241, 241), (6, 241, 241), (8, 241, 241), (12, 241, 241)]
+ratio pct [0.71 0.75 0.79 0.86 0.91] contrast pct [0.023 0.12  0.444]
+count 241 covered True t 9.2
+raster_count         seed 101  ok    9.2 s  {"true": 242, "count": 241, "relative_error": 0.004132231404958678}
+C2 0.400 cover 0.996
+focus um -21.39 sd [(-24, 9.6), (-20, 9.5), (-16, 9.9), (-12, 11.0), (-8, 13.1), (-4, 16.5), (0, 20.2), (4, 25.7), (8, 29.7), (12, 35.6)]
+move [1328. -582.] pred [  436. -1383.] meas [  376. -1365.] peak 133 err [-60.  18.]
+move [1339. -644.] pred [  495. -1400.] meas [  420. -1603.] peak 134 err [ -76. -203.]
+noise 0.0059 thr: all/blob [(4, 237, 235), (5, 230, 228), (6, 229, 227), (8, 229, 227), (12, 228, 226)]
+ratio pct [0.44 0.58 0.77 0.84 0.9 ] contrast pct [0.024 0.13  0.502]
+count 228 covered True t 11.1
+raster_count         seed 102  ok    11.1 s  {"true": 224, "count": 228, "relative_error": 0.017857142857142856}
+C2 0.400 cover 0.999
+focus um -8.76 sd [(-12, 4.6), (-8, 4.2), (-4, 5.0), (0, 8.4), (4, 12.7), (8, 16.7), (12, 21.4)]
+move [-267. 1272.] pred [-1235.   403.] meas [-872.  358.] peak 161 err [363. -45.]
+move [-137.  819.] pred [-799.  224.] meas [-746.  147.] peak 155 err [ 54. -77.]
+move [-208.  881.] pred [-853.  302.] meas [-784.  255.] peak 149 err [ 69. -46.]
+noise 0.0056 thr: all/blob [(4, 304, 208), (5, 293, 197), (6, 293, 197), (8, 292, 196), (12, 287, 191)]
+ratio pct [0.02 0.04 0.05 0.15 0.83] contrast pct [0.023 0.128 0.301]
+count 197 covered True t 11.4
+raster_count         seed 103  ok    11.4 s  {"true": 194, "count": 197, "relative_error": 0.015463917525773196}
+C2 0.400 cover 0.997
+focus um -23.90 sd [(-28, 7.7), (-24, 7.6), (-20, 7.7), (-16, 8.3), (-12, 9.0), (-8, 10.5), (-4, 13.0), (0, 18.6), (4, 23.0), (8, 27.7), (12, 32.7)]
+move [-825. -761.] pred [845. 738.] meas [881. 625.] peak 141 err [  36. -113.]
+move [-880. -737.] pred [827. 795.] meas [728. 711.] peak 151 err [-99. -84.]
+move [-974. -826.] pred [927. 880.] meas [614. 766.] peak 148 err [-313. -113.]
+noise 0.0060 thr: all/blob [(4, 235, 234), (5, 228, 227), (6, 228, 227), (8, 227, 226), (12, 225, 224)]
+ratio pct [0.49 0.71 0.81 0.87 0.92] contrast pct [0.024 0.176 0.595]
+count 227 covered True t 13.5
+raster_count         seed 104  ok    13.5 s  {"true": 225, "count": 227, "relative_error": 0.008888888888888889}
+C2 0.400 cover 0.998
+focus um -10.06 sd [(-16, 6.3), (-12, 5.3), (-8, 5.4), (-4, 6.8), (0, 9.9), (4, 13.7), (8, 19.0), (12, 25.3)]
+move [-1079.  -963.] pred [1074.  969.] meas [963. 757.] peak 150 err [-111. -211.]
+move [-651. -526.] pred [593. 590.] meas [437. 437.] peak 157 err [-155. -153.]
+move [-819. -664.] pred [748. 743.] meas [564. 467.] peak 161 err [-185. -276.]
+noise 0.0057 thr: all/blob [(4, 225, 225), (5, 225, 225), (6, 224, 224), (8, 223, 223), (12, 219, 219)]
+ratio pct [0.7  0.77 0.81 0.85 0.9 ] contrast pct [0.031 0.138 0.418]
+count 225 covered True t 11.6
+raster_count         seed 105  ok    11.6 s  {"true": 225, "count": 225, "relative_error": 0.0}
+
+score 0.821

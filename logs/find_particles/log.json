@@ -1,0 +1,353 @@
+{
+ "task": "find_particles",
+ "model": "claude-opus-5-5",
+ "dev_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "iterations": [
+  {
+   "iteration": 1,
+   "kind": "experiment",
+   "file": "01_experiment.py",
+   "llm": {
+    "tokens_in": 2274,
+    "tokens_out": 3826,
+    "seconds": 33.3
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 21.1,
+     "printed": "params {'size_nm': [10.0, 30.0], 'aspect': [3.0, 50.0]}\nstage 3.318744206489495e-08 1.7927371880251982e-06 0.0 0.0 defocus 0.0 int 0.457138\ntruth <class 'list'> [{'x_nm': -2920.5016340086686, 'y_nm': -720.2465075218404, 'd_nm': np.float64(22.895), 'aspect': 4.99991452260877}, {'x_nm': -2828.9816340086686, 'y_nm': -529.7965075218403, 'd_nm': np.float64(18.83), 'aspect': 4.999896071502806}, {'x_nm': -2832.3516340086685, 'y_nm': -158.2665075218403, 'd_nm': np.\nn 1156 min [-2.96151163e+03 -1.19610651e+03  3.49700000e+00  1.00000000e+00] max [3018.23836599 4792.27349248   87.786         5.00033967]\nd pct [ 7.3 12.  26.3 36.5 51.4]\n  size 10 round 266 needle 209 between 0\n  size 20 round 432 needle 289 between 0\n  size 40 round 170 needle 36 between 0\nmag start 20000.0 stage nm [  33.18744206 1792.73718803]\nstart n 1024 px 2.936 nm fov 3006 dt 2.3 mean 29041 min 0 max 307083 sig 0.3295 det 0 corners [1, 1, 1, 1]\nstart512 n 512 px 5.872 nm fov 3006 dt 0.3 mean 116169 min 0 max 1136330 sig 0.3366 det 0 corners [3, 3, 3, 3]\n  df -8 um std 0.4795 grad 0.18100\n  df -4 um std 0.4799 grad 0.18091\n  df -2 um std 0.4802 grad 0.18056\n  df -1 um std 0.4815 grad 0.18053\n  df 0 um std 0.4798 grad 0.17969\n  df 1 um std 0.4797 grad 0.18007\n  df 2 um std 0.4792 grad 0.18016\n  df 4 um std 0.4818 grad 0.18017\n  df 8 um std 0.4798 grad 0.17954\nmoved readout nm 1000.0 2.1175823681357508e-13 t 6.31501030921936\nx+1um n 1024 px 2.936 nm fov 3006 dt 1.3 mean 29080 min 0 max 303827 sig 0.3256 det 0 corners [1, 1, 1, 1]\nback readout nm 10.850365824049875 2.1175823681357508e-13\nback n 1024 px 2.936 nm fov 3006 dt 0.9 mean 29046 min 0 max 308015 sig 0.3285 det 0 corners [1, 1, 1, 1]\nmags [8300, 11000, 14000, 17500, 21500, 28500, 36000, 46000, 59000, 74000, 94000, 120000, 150000, 190000, 245000, 320000, 410000, 530000, 660000, 830000, 1050000, 1350000, 1700000, 2100000, 2700000, 2950000, 2300000, 1800000, 1450000, 1150000, 870000, 690000, 540000, 420000, 340000, 275000, 215000, 160000, 125000, 98000, 77000, 62000, 50000, 20000, 15000, 7300]\nmag 8300 n 1024 px 6.981 nm fov 7148 dt 5.6 mean 10549 min 0 max 516347 sig 0.3471 det 0 corners [1, 1, 1, 1]\nmag 11000 n 1024 px 5.409 nm fov 5539 dt 2.5 mean 16871 min 0 max 516913 sig 0.3445 det 0 corners [1, 1, 1, 1]\nmag 46000 n 1024 px 1.262 nm fov 1292 dt 2.9 mean 28988 min 0 max 100528 sig 0.0126 det 131 corners [1, 1, 1, 1]\n  fit votes 17.0 runner-up 10.0 flip 1 ang 92 M [[-0.0593, -1.0025], [1.0093, -0.0512]] off [-773.4 -223.5] matched 30 / 131 res 20.096223074379285\n   det(d,asp,level)|true(d,asp): 5,1.7,0.79|10,1.0; 6,2.0,0.69|54,1.0; 10,1.9,0.60|30,1.0; 5,2.9,0.92|40,1.0; 5,2.8,0.91|40,1.0; 4,4.1,0.93|35,5.0; 7,7.5,0.92|10,1.0; 5,3.0,0.74|42,1.0\ntotal t 21.116104125976562\n"
+    }
+   ],
+   "comment": "This first experiment covers the basics: the truth format, field of view, timing, focus, the image-to-stage axis transform, stage move error, and how visible particles are at each magnification."
+  },
+  {
+   "iteration": 2,
+   "kind": "experiment",
+   "file": "02_experiment.py",
+   "llm": {
+    "tokens_in": 7011,
+    "tokens_out": 6902,
+    "seconds": 60.7
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 37.5,
+     "printed": "C2 0.4571 read 0.4571 lit 0.12 eq.diam 1161 nm centre(px from mid) -4 -4 level 1082378 mean 115968\nC2 0.4500 read 0.4500 lit 0.20 eq.diam 1499 nm centre(px from mid) -3 -3 level 605452 mean 115942\nC2 0.4400 read 0.4400 lit 0.34 eq.diam 1966 nm centre(px from mid) -3 -3 level 330737 mean 115998\nC2 0.4200 read 0.4200 lit 0.81 eq.diam 3051 nm centre(px from mid) -3 -3 level 142839 mean 115199\nC2 0.4000 read 0.4000 lit 1.00 eq.diam 3386 nm centre(px from mid) -1 -1 level 79247 mean 79045\nC2 0.3700 read 0.3700 lit 1.00 eq.diam 3392 nm centre(px from mid) 0 0 level 41452 mean 41462\nC2 0.3300 read 0.3300 lit 1.00 eq.diam 3392 nm centre(px from mid) 0 0 level 22107 mean 22115\nC2 0.2800 read 0.2800 lit 1.00 eq.diam 3392 nm centre(px from mid) 0 0 level 12366 mean 12369\nC2 0.5000 read 0.5000 lit 0.12 eq.diam 1161 nm centre(px from mid) -4 4 level 1039371 mean 115963\nC2 0.5200 read 0.5200 lit 0.43 eq.diam 2214 nm centre(px from mid) -6 4 level 280392 mean 115993\nC2 0.5500 read 0.5500 lit 0.98 eq.diam 3352 nm centre(px from mid) -2 2 level 94767 mean 91947\nC2 0.6000 read 0.6000 lit 1.00 eq.diam 3392 nm centre(px from mid) 0 0 level 32879 mean 32889\nusing C2 0.4 t 5\n  df -16 std 0.0301 lap 0.02791 p1 0.881 p99.9 1.158\n  df -8 std 0.0342 lap 0.01350 p1 0.939 p99.9 1.073\n  df -4 std 0.0416 lap 0.00751 p1 0.969 p99.9 1.030\n  df -2 std 0.0465 lap 0.00588 p1 0.983 p99.9 1.014\n  df -1 std 0.0491 lap 0.00575 p1 0.984 p99.9 1.014\n  df 0 std 0.0518 lap 0.00618 p1 0.981 p99.9 1.018\n  df 1 std 0.0546 lap 0.00710 p1 0.973 p99.9 1.032\n  df 2 std 0.0576 lap 0.00838 p1 0.964 p99.9 1.049\n  df 4 std 0.0636 lap 0.01151 p1 0.943 p99.9 1.080\n  df 8 std 0.0763 lap 0.01915 p1 0.888 p99.9 1.148\n  df 16 std 0.1034 lap 0.03527 p1 0.285 p99.9 1.289\nstart px 2.936 dt 1.0 lit 1.00 med 0.998 sig 0.0062 det 20\n  fit votes 9.0 10th 5.0 flip -1 ang 244 M [[-0.441, -0.8997], [-0.9001, 0.4316]] off-c [-743.8  627.1] matched 7 / 20 res 16.2\n  truth inside 312 hit 3 det 20\n   round 3-10 n 62 recall 0.00 level p10/50/90 [0.99 1.   1.  ]\n   round 10-20 n 44 recall 0.02 level p10/50/90 [0.99 1.   1.01] d_det/d p10/50/90 [6.58 6.58 6.58] asp [1.7 1.7 1.7]\n   round 20-30 n 29 recall 0.00 level p10/50/90 [0.98 1.   1.  ]\n   round 30-45 n 61 recall 0.02 level p10/50/90 [0.99 1.   1.01] d_det/d p10/50/90 [0.29 0.29 0.29] asp [4.15 4.15 4.15]\n   round 45-120 n 28 recall 0.00 level p10/50/90 [0.99 1.   1.  ]\n   needle 10-20 n 15 recall 0.00 level p10/50/90 [0.99 1.   1.01]\n   needle 20-30 n 41 recall 0.02 level p10/50/90 [0.99 1.   1.01] d_det/d p10/50/90 [0.28 0.28 0.28] asp [1.52 1.52 1.52]\n   needle 30-45 n 32 recall 0.00 level p10/50/90 [0.99 1.   1.  ]\n  approx F1: 10R 0.00(t73 p2) 10N 0.03(t56 p3) 20R 0.02(t113 p5) 20N 0.03(t73 p2) 40R 0.00(t40 p6) 40N 0.00(t6 p1)\nexposure 0.5 dt 1.0 sig 0.0040\n  truth inside 312 hit 3 det 20\n  approx F1: 10R 0.00(t73 p4) 10N 0.00(t56 p3) 20R 0.02(t113 p6) 20N 0.00(t73 p0) 40R 0.00(t40 p6) 40N 0.00(t6 p1)\nexposure 1.0 dt 1.0 sig 0.0029\n  truth inside 312 hit 3 det 18\n  approx F1: 10R 0.00(t73 p1) 10N 0.00(t56 p3) 20R 0.02(t113 p5) 20N 0.03(t73 p2) 40R 0.00(t40 p6) 40N 0.00(t6 p1)\nmove 2000.0 0.0 readout [2000.    0.] truth same True det 24\n  fit votes 10.0 10th 4.0 flip -1 ang 84 M [[0.1095, 0.9917], [0.9916, -0.1042]] off-c [-232.2   -0.9] matched 16 / 24 res 7.7\nmove 2000.0 2000.0 readout [2000. 2000.] truth same True det 30\n  fit votes 17.0 10th 4.0 flip -1 ang 84 M [[0.1089, 0.9942], [0.9943, -0.1092]] off-c [-230.4 -613.6] matched 13 / 30 res 5.1\nmove -2000.0 -2000.0 readout [-1988.7 -1989. ] truth same True det 37\n  fit votes 16.0 10th 5.0 flip -1 ang 84 M [[0.1101, 0.9925], [0.9901, -0.1092]] off-c [ 444.8 -188.5] matched 15 / 37 res 2.4\nmove 0.0 0.0 readout [-16.  -13.1] truth same True det 32\n  fit votes 13.0 10th 6.0 flip -1 ang 83 M [[0.105, 0.9966], [0.9931, -0.1075]] off-c [-180.6 -759.6] matched 18 / 32 res 3.1\nt 30\n28500 px 2.090 lit 1.00 sig 0.0088 det 167\n  fit votes 57.0 10th 17.0 flip -1 ang 84 M [[0.1064, 0.9918], [0.997, -0.1118]] off-c [-184.5 -760.6] matched 58 / 167 res 10.6\n  truth inside 135 hit 54 det 167\n  approx F1: 10R 0.00(t29 p6) 10N 0.04(t23 p28) 20R 0.15(t49 p4) 20N 0.00(t27 p0) 40R 0.16(t23 p2) 40N 0.00(t2 p1)\ntotal t 38\n"
+    }
+   ],
+   "comment": "The beam was the problem. The total counts are the same at 20 000x and 46 000x, and the corners are always dark, so the beam is a disc less than about 1.3 \u00b5m wide. My threshold was dominated by the beam edge, and the one \"fit\" was spurious because its offset is nowhere near the stage position.\n\nThis experiment does the following:\n- **Beam:** scan C2 to find a setting that lights the whole 3 \u00b5m field.\n- **Detection:** repeat it inside the lit area only, and fit the image-to-stage transform with the offset limited to near the stage position.\n- **Focus and contrast:** measure both against the matched truth.\n- **Stage and scoring:** measure the stage move error, and F1 for each size and shape class."
+  },
+  {
+   "iteration": 3,
+   "kind": "experiment",
+   "file": "03_experiment.py",
+   "llm": {
+    "tokens_in": 14590,
+    "tokens_out": 9118,
+    "seconds": 86.2
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 2,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 26.1,
+     "printed": "n 1236 stage [-937.  -795.1] neighbour dist pct [ 33.   58.4  83.8 114.8] touching 0.02\nstart 20000 px 2.936 dt 1.2 sig 0.0045 z 34.5 ang 84 off-c [0. 0.] refined [0.1 0.2] M [[0.108, 0.992], [0.992, -0.108]] matched 84 res 1.1\n  contrast R5:0.014/0.024/0.033 R10:0.014/0.039/0.048 R20:-0.001/0.005/0.029 R30:-0.005/0.004/0.045 R45:-0.002/0.004/0.022 N10:0.003/0.009/0.021 N20:0.005/0.012/0.022 N30:0.003/0.014/0.037 N45:0.005/0.011/0.033\n28500 px 2.090 dt 1.1 sig 0.0049 z 30.8 ang 84 off-c [-0. -4.] refined [-2.4 -2.8] M [[0.108, 0.992], [0.994, -0.109]] matched 78 res 1.8\n df -6 lap 0.02216 R5:-0.031/0.093/0.274 R10:0.009/0.165/0.248 R20:-0.009/0.004/0.046 R30:-0.008/0.002/0.042 R45:-0.005/0.003/0.197 N10:0.028/0.079/0.114 N20:0.063/0.091/0.129 N30:0.040/0.075/0.121 N45:0.031/0.046/0.103\n df -4 lap 0.01560 R5:0.006/0.132/0.225 R10:-0.000/0.161/0.208 R20:-0.003/0.006/0.046 R30:-0.003/0.003/0.045 R45:-0.002/0.008/0.185 N10:0.045/0.081/0.090 N20:0.041/0.067/0.088 N30:0.028/0.052/0.093 N45:0.026/0.032/0.072\n df -3 lap 0.01247 R5:0.026/0.122/0.195 R10:0.013/0.132/0.172 R20:-0.002/0.006/0.037 R30:-0.004/0.004/0.047 R45:0.000/0.004/0.188 N10:0.051/0.074/0.080 N20:0.027/0.049/0.066 N30:0.026/0.037/0.069 N45:0.018/0.029/0.065\n df -2 lap 0.00951 R5:0.048/0.107/0.152 R10:0.004/0.117/0.138 R20:-0.002/0.005/0.036 R30:-0.004/0.005/0.042 R45:-0.006/0.004/0.191 N10:0.040/0.052/0.056 N20:0.027/0.037/0.051 N30:0.015/0.032/0.059 N45:0.009/0.018/0.047\n df -1 lap 0.00686 R5:0.043/0.080/0.111 R10:0.007/0.082/0.105 R20:-0.002/0.005/0.038 R30:-0.004/0.002/0.048 R45:0.000/0.001/0.195 N10:0.025/0.033/0.036 N20:0.014/0.027/0.034 N30:0.010/0.022/0.045 N45:0.010/0.013/0.034\n df 0 lap 0.00489 R5:0.025/0.040/0.049 R10:0.006/0.041/0.051 R20:-0.001/0.004/0.027 R30:-0.007/0.004/0.040 R45:-0.003/0.004/0.184 N10:0.012/0.013/0.020 N20:0.004/0.010/0.022 N30:0.006/0.015/0.041 N45:0.005/0.010/0.023\n df 2 lap 0.00645 R5:-0.086/-0.068/-0.057 R10:-0.072/-0.051/-0.001 R20:-0.004/0.002/0.013 R30:-0.006/0.003/0.037 R45:-0.003/0.004/0.189 N10:-0.038/-0.028/-0.013 N20:-0.024/-0.016/-0.003 N30:-0.016/-0.011/0.001 N45:-0.010/-0.004/-0.001\n df 4 lap 0.01261 R5:-0.242/-0.211/-0.140 R10:-0.240/-0.165/-0.004 R20:-0.004/0.004/0.008 R30:-0.004/0.004/0.043 R45:-0.005/0.006/0.191 N10:-0.091/-0.078/-0.039 N20:-0.066/-0.043/-0.025 N30:-0.045/-0.029/-0.018 N45:-0.039/-0.009/-0.005\nfocus used 0 t 12\nmag 8300 px 6.981 dt 5.5 sig 0.0045 z 5.0 ang 85 off-c [141. 170.] refined [141.  169.9] M [[0.087, 0.996], [0.996, -0.087]] matched 0 res -1.0\n  contrast R5:-0.005/0.001/0.008 R10:-0.004/0.000/0.006 R20:-0.006/-0.001/0.005 R30:-0.005/0.002/0.007 R45:-0.006/0.000/0.007 N10:-0.005/0.002/0.008 N20:-0.005/0.001/0.007 N30:-0.005/0.001/0.006 N45:-0.003/-0.000/0.006\n   thr 0.018 det 0\nmag 20000 px 2.936 dt 1.3 sig 0.0045 z 33.6 ang 84 off-c [ 6. -1.] refined [3.2 1.8] M [[0.108, 0.992], [0.992, -0.109]] matched 83 res 1.3\n  contrast R5:0.014/0.023/0.035 R10:0.012/0.037/0.048 R20:-0.006/0.002/0.019 R30:-0.001/0.005/0.049 R45:-0.004/0.003/0.021 N10:0.003/0.012/0.015 N20:0.003/0.011/0.023 N30:0.002/0.012/0.043 N45:0.006/0.012/0.035\n   thr 0.018 det 103 true 296 hit 86 R size ratio [0.66 0.86 1.06] asp [1.  1.1 1.3] N size ratio [0.26 0.43 0.9 ] asp [1.5 2.2 5.6]\n     F1 10R 0.39 10N 0.12 20R 0.28 20N 0.10 40R 0.16 40N 0.25\n   thr 0.036 det 33 true 296 hit 29 R size ratio [0.46 0.66 1.01] asp [1.  1.1 1.3] N size ratio [0.26 0.48 0.89] asp [2.  3.7 6.4]\n     F1 10R 0.07 10N 0.00 20R 0.20 20N 0.03 40R 0.09 40N 0.13\nmag 28500 px 2.090 dt 1.0 sig 0.0049 z 31.0 ang 84 off-c [-0. -4.] refined [-2.4 -2.6] M [[0.108, 0.992], [0.994, -0.107]] matched 78 res 1.5\n  contrast R5:0.026/0.043/0.050 R10:0.008/0.044/0.054 R20:-0.004/0.004/0.026 R30:-0.003/0.005/0.045 R45:-0.004/0.002/0.190 N10:0.006/0.014/0.016 N20:0.005/0.012/0.020 N30:0.007/0.015/0.035 N45:0.006/0.007/0.027\n   thr 0.020 det 163 true 172 hit 95 R size ratio [0.13 0.35 0.94] asp [1.  1.6 5.8] N size ratio [0.19 0.28 0.81] asp [1.4 1.7 3.9]\n     F1 10R 0.34 10N 0.04 20R 0.33 20N 0.09 40R 0.19 40N 0.00\n   thr 0.039 det 42 true 172 hit 31 R size ratio [0.29 0.79 0.97] asp [1.  1.1 2.3]\n     F1 10R 0.15 10N 0.00 20R 0.18 20N 0.00 40R 0.19 40N 0.00\ncrop, one char = 1 px, darkness 0.03 per step\n                             .                      \n                                      .             \n                                      .             \n                           .                        \n                                                    \n                                                    \n                                                    \n                                                    \n                                                    \n                                                    \n                                                    \n                                                    \n                      .                             \n                                                    \n                                                    \n                                                    \n                                                    \n                                                    \n                            .                       \n                             .                      \n                                                    \n                 .                                  \n                                                    \n                                                    \n               . .                                  \n               ..                                   \n              ..                                    \n                                                    \nin crop col,row,d,asp: [(25, 14, 45, 5)]\nmag 46000 px 1.262 dt 2.1 sig 0.0060 z 22.0 ang 84 off-c [0. 0.] refined [0.3 0.2] M [[0.108, 0.994], [0.992, -0.108]] matched 55 res 1.5\n  contrast R5:0.040/0.051/0.060 R10:0.005/0.046/0.055 R20:0.002/0.007/0.014 R30:-0.003/0.004/0.027 R45:-0.008/0.002/0.137 N10:0.015/0.019/0.020 N20:0.007/0.011/0.020 N30:0.001/0.008/0.059\n   thr 0.024 det 151 true 68 hit 59 R size ratio [0.22 0.45 0.92] asp [1.  1.1 5.4] N size ratio [0.1  0.15 0.65] asp [1.3 2.  4.3]\n     F1 10R 0.32 10N 0.15 20R 0.52 20N 0.11 40R 0.18 40N 0.00\n   thr 0.048 det 80 true 68 hit 36 R size ratio [0.12 0.22 0.58] asp [1.  3.2 7.2]\n     F1 10R 0.00 10N 0.00 20R 0.23 20N 0.00 40R 0.18 40N 0.00\nmoved 1500,1500 px 2.936 dt 1.4 sig 0.0045 z 26.7 ang 84 off-c [-115.  -82.] refined [-114.7  -83.7] M [[0.109, 0.992], [0.992, -0.108]] matched 58 res 1.2\ntotal t 26\n"
+    }
+   ],
+   "comment": "The earlier fits show a fixed image-to-stage transform: mirrored, at about 84\u00b0, with scale 1. They also show real stage errors of several hundred nm, even though the readout looks exact. Widening the beam to C2 \u2248 0.40 lights the full field at 20 000x.\n\nWhat I still don't know is why only 20-37 objects are detected where about 300 are expected. The start image also never registered convincingly, so its recall figures mean nothing.\n\nThis experiment runs on seed 2, to check that the transform isn't specific to seed 1. It does the following:\n- **Registration:** correlate a rendered truth map with the image, which doesn't depend on good detections.\n- **Contrast:** measure true contrast by shape and size against defocus and magnification.\n- **Detection:** compare thresholds, and print one small crop to show what the particles look like.\n- **Overview option:** check whether a single 8300x image covers the whole area well enough to act as a registration map for the tiles."
+  },
+  {
+   "iteration": 4,
+   "kind": "experiment",
+   "file": "04_experiment.py",
+   "llm": {
+    "tokens_in": 23223,
+    "tokens_out": 9416,
+    "seconds": 88.6
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 2,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 59.6,
+     "printed": "exposure 1 dt 1.2 median 77471 max 103122 sig 0.0032\nexposure 2 dt 1.0 median 154952 max 207737 sig 0.0024\nexposure 4 dt 1.0 median 309917 max 415383 sig 0.0018\n20000 df 2 e 1 px 2.94 dt 2.2 sig 0.343 z 48.5 ang 83.8 off [1.  0.8] M [[0.109, 0.992], [0.993, -0.108]] matched 42/57 res 2.3\n   true 294 hit 46 det 57 F1 10R 0.11(t76 p18) 10N 0.06(t52 p15) 20R 0.06(t117 p8) 20N 0.34(t72 p17) 40R 0.05(t43 p1) 40N 0.53(t13 p6)\n20000 df 4 e 1 px 2.94 dt 2.3 sig 0.184 z 68.4 ang 83.8 off [-0.1  0.4] M [[0.109, 0.993], [0.992, -0.108]] matched 136/150 res 1.3\n   true 294 hit 139 det 150 F1 10R 0.40(t76 p49) 10N 0.59(t52 p39) 20R 0.42(t117 p36) 20N 0.73(t72 p46) 40R 0.24(t43 p6) 40N 0.74(t13 p14)\n20000 df 4 e 4 px 2.94 dt 2.3 sig 0.097 z 81.4 ang 83.8 off [0.3 0.5] M [[0.109, 0.993], [0.992, -0.108]] matched 224/249 res 1.1\n   R5 n41 rec 0.49 lev 0.38/0.58/0.98 d/d0 0.79/0.95/1.17 asp 1.00/1.07/1.52\n   R10 n46 rec 0.98 lev 0.77/1.19/1.63 d/d0 0.76/0.91/1.03 asp 1.00/1.16/1.34\n   R20 n30 rec 0.73 lev 0.22/0.81/1.24 d/d0 0.74/0.91/0.98 asp 1.04/1.08/1.14\n   R30 n65 rec 0.72 lev 0.01/0.59/1.36 d/d0 0.39/0.93/1.05 asp 1.04/1.17/1.92\n   R45 n26 rec 0.65 lev -0.03/0.29/1.26 d/d0 0.20/0.97/1.13 asp 1.08/1.46/3.02\n   N10 n11 rec 0.64 lev 0.34/0.51/0.86 d/d0 0.46/0.90/1.16 asp 2.70/3.81/4.28\n   N20 n41 rec 0.93 lev 0.82/1.04/1.52 d/d0 0.91/1.13/1.25 asp 2.88/4.95/5.60\n   N30 n24 rec 0.92 lev 1.27/1.78/3.05 d/d0 0.69/1.05/1.15 asp 2.11/4.22/5.29\n   N45 n9 rec 1.00 lev 1.70/1.98/2.83 d/d0 1.02/1.15/1.29 asp 2.08/5.42/5.83\n   true 294 hit 227 det 249 F1 10R 0.72(t76 p85) 10N 0.60(t52 p38) 20R 0.64(t117 p67) 20N 0.86(t72 p68) 40R 0.57(t43 p17) 40N 0.62(t13 p16)\n20000 df 8 e 1 px 2.94 dt 2.3 sig 0.107 z 77.1 ang 83.8 off [0.6 2.2] M [[0.109, 0.993], [0.993, -0.108]] matched 201/238 res 1.8\n   R5 n41 rec 0.29 lev 0.21/0.46/0.70 d/d0 0.77/0.89/1.06 asp 1.14/1.51/1.58\n   R10 n46 rec 0.83 lev 0.45/0.89/1.34 d/d0 0.65/0.95/1.16 asp 1.07/1.27/1.57\n   R20 n30 rec 0.60 lev 0.16/0.64/1.39 d/d0 0.61/0.89/1.10 asp 1.08/1.16/1.30\n   R30 n65 rec 0.85 lev 0.16/0.67/1.33 d/d0 0.39/0.96/1.10 asp 1.10/1.26/2.16\n   R45 n26 rec 0.69 lev -0.02/0.26/1.41 d/d0 0.19/0.96/1.18 asp 1.12/1.44/2.68\n   N10 n11 rec 0.36 lev 0.18/0.45/0.69 d/d0 0.75/0.84/0.93 asp 2.74/4.06/5.22\n   N20 n41 rec 0.88 lev 0.63/0.91/1.26 d/d0 0.90/1.10/1.26 asp 2.52/4.71/6.13\n   N30 n24 rec 0.92 lev 0.89/1.47/2.19 d/d0 0.67/1.03/1.14 asp 1.98/4.11/5.39\n   N45 n9 rec 1.00 lev 1.38/1.65/2.49 d/d0 0.95/1.13/1.20 asp 2.64/5.83/6.30\n   true 294 hit 212 det 238 F1 10R 0.60(t76 p71) 10N 0.60(t52 p41) 20R 0.65(t117 p67) 20N 0.83(t72 p66) 40R 0.54(t43 p24) 40N 0.69(t13 p16)\nt 13\nimage_shift 1000 0 px 2.94 dt 2.3 sig 0.176 z 63.1 ang 83.8 off [-167.4  125.3] M [[0.108, 0.992], [0.993, -0.108]] matched 152/170 res 1.8\n   true 306 hit 155 det 170 F1 10R 0.40(t77 p48) 10N 0.62(t52 p42) 20R 0.44(t121 p39) 20N 0.73(t76 p50) 40R 0.35(t43 p9) 40N 0.65(t15 p16)\nimage_shift 0 1000 px 2.94 dt 2.3 sig 0.183 z 66.8 ang 83.8 off [-124.2 -167.7] M [[0.109, 0.992], [0.993, -0.108]] matched 140/155 res 1.6\n   true 310 hit 146 det 155 F1 10R 0.44(t77 p41) 10N 0.60(t54 p42) 20R 0.36(t125 p32) 20N 0.70(t74 p43) 40R 0.34(t44 p9) 40N 0.76(t14 p15)\nimage_shift 2000 0 px 2.94 dt 2.3 sig 0.178 z 60.6 ang 83.8 off [-335.5  249.4] M [[0.108, 0.992], [0.992, -0.108]] matched 156/178 res 1.6\n   true 311 hit 158 det 178 F1 10R 0.37(t79 p51) 10N 0.61(t55 p46) 20R 0.41(t124 p38) 20N 0.66(t78 p50) 40R 0.31(t43 p9) 40N 0.69(t15 p17)\nt 20\nmag 14000 median 91936 dt 2.2 evenness 0.99\n14000 px 4.28 dt 2.5 sig 0.119 z 22.4 ang 83.8 off [-4.3 -3.2] M [[0.108, 0.993], [0.992, -0.108]] matched 276/306 res 1.8\n   R10 n95 rec 0.40 lev 0.39/0.67/1.12 d/d0 0.73/0.90/1.03 asp 1.00/1.10/1.50\n   R20 n65 rec 0.51 lev 0.20/0.65/0.98 d/d0 0.54/0.73/0.86 asp 1.03/1.15/1.36\n   R30 n139 rec 0.31 lev -0.24/0.36/0.75 d/d0 0.34/0.59/0.88 asp 1.04/1.30/2.02\n   R45 n57 rec 0.25 lev -0.14/0.13/0.60 d/d0 0.19/0.69/0.92 asp 1.18/1.32/1.80\n   N10 n28 rec 0.39 lev 0.25/0.51/0.94 d/d0 0.71/0.79/0.92 asp 1.42/2.87/3.65\n   N20 n94 rec 0.83 lev 0.64/0.87/1.50 d/d0 0.69/0.93/1.17 asp 2.20/4.57/6.36\n   N30 n63 rec 0.92 lev 0.95/1.43/2.26 d/d0 0.66/1.01/1.18 asp 1.50/4.46/5.58\n   N45 n15 rec 1.00 lev 1.42/1.70/2.39 d/d0 0.95/1.13/1.31 asp 2.11/5.52/6.02\n   true 671 hit 290 det 306 F1 10R 0.43(t160 p108) 10N 0.66(t122 p85) 20R 0.24(t249 p48) 20N 0.77(t168 p114) 40R 0.12(t88 p10) 40N 0.67(t25 p32)\nmag 11000 median 93545 dt 2.4 evenness 0.99\n11000 px 5.41 dt 3.4 sig 0.145 z 13.4 ang 83.8 off [-5.2 -4.1] M [[0.105, 0.993], [0.993, -0.105]] matched 211/244 res 2.3\n   true 1030 hit 223 det 244 F1 10R 0.13(t253 p61) 10N 0.41(t187 p91) 20R 0.10(t367 p41) 20N 0.63(t266 p132) 40R 0.07(t135 p9) 40N 0.56(t31 p40)\nmag 8300 median 107633 dt 6.9 evenness 0.75\n8300 px 6.98 dt 11.0 sig 0.400 z 4.1 ang 12.8 off [ 6455.4 -4718.5] M [[0.975, 0.222], [0.222, -0.975]] matched 0/25 res -1.0\n28500 px 2.09 dt 4.6 sig 0.137 z 64.0 ang 83.8 off [2.2 0.6] M [[0.109, 0.992], [0.993, -0.108]] matched 141/155 res 1.3\n   R5 n26 rec 0.65 lev 0.44/0.88/1.16 d/d0 0.68/0.86/1.25 asp 1.13/1.23/1.43\n   R10 n22 rec 0.86 lev 0.84/1.43/1.88 d/d0 0.78/0.95/1.03 asp 1.06/1.10/1.24\n   R20 n22 rec 0.73 lev 0.15/1.07/2.50 d/d0 0.84/1.01/1.32 asp 1.02/1.08/1.32\n   R30 n40 rec 0.82 lev 0.59/1.37/2.86 d/d0 0.95/1.07/1.29 asp 1.06/1.20/1.54\n   R45 n11 rec 0.82 lev 0.27/0.86/2.73 d/d0 0.82/1.08/1.29 asp 1.20/1.30/1.83\n   N10 n7 rec 0.71 lev 0.48/0.69/1.13 d/d0 0.40/0.62/1.03 asp 2.66/4.52/4.76\n   N20 n26 rec 0.88 lev 0.82/1.18/1.54 d/d0 0.88/1.11/1.24 asp 4.08/5.43/7.38\n   N30 n13 rec 1.00 lev 1.35/1.89/2.60 d/d0 0.70/1.03/1.24 asp 3.34/3.89/5.20\n   N45 n5 rec 1.00 lev 1.74/1.95/3.90 d/d0 0.82/1.17/1.18 asp 3.22/5.45/5.66\n   true 173 hit 140 det 155 F1 10R 0.70(t44 p36) 10N 0.71(t33 p26) 20R 0.77(t72 p52) 20N 0.86(t44 p42) 40R 0.76(t21 p24) 40N 0.67(t7 p11)\ntotal t 60\n"
+    }
+   ],
+   "comment": "The main problem is contrast, not registration. In focus, most cubes and needles sit only 0.004-0.015 below background, about the noise level. Small Au flips from dark to bright through focus, so the specimen acts mainly as a phase object.\n\nThis experiment tests these points:\n- **Phase map:** combine one under-focus and one over-focus frame (transport of intensity) into a thickness-like map. Cubes and needles should then appear as solid blobs instead of faint outlines.\n- **Exposure:** longer exposures lowered the noise without taking longer, so I check how far that goes.\n- **Low magnification:** see which magnifications still show particles. 8300x showed none, possibly because of a different rotation or focus.\n- **Image shift:** check whether it can replace the inaccurate stage moves."
+  },
+  {
+   "iteration": 5,
+   "kind": "skill",
+   "file": "05_skill.py",
+   "llm": {
+    "tokens_in": 32119,
+    "tokens_out": 17417,
+    "seconds": 170.4
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": null,
+     "details": {
+      "true": 212,
+      "found": 21,
+      "matched": 0,
+      "f1": 0.0
+     },
+     "seconds": 39.5,
+     "printed": "exp 8.0 even 1.00 focus -1.82 um px 2.936\nsig 0.061 det 377\nredo1(-474,1) 1:3,-21 z77 2:23,-25 z80 redo3(363,-1) 3:30,1 z94 4:197,-30 z66 5:4,123 z95 redo6(31,469) 6:-15,-125 z68 redo7(-495,31) 7:12,1 z95 8:129,-28 z70\nall 1534 10R:744 10N:18 20R:536 20N:52 40R:357 40N:44\nsize [10.0, 30.0] aspect [3.0, 50.0] tiles 9 returned 21 t 39\n"
+    },
+    {
+     "seed": 2,
+     "ok": false,
+     "error": null,
+     "details": {
+      "true": 438,
+      "found": 6,
+      "matched": 4,
+      "f1": 0.018018018018018018
+     },
+     "seconds": 39.0,
+     "printed": "exp 8.0 even 1.00 focus 1.39 um px 2.936\nsig 0.081 det 6\n1:217,-21 z37 2:55,204 z69 redo3(483,15) 3:88,-14 z70 4:-94,64 z58 5:11,115 z66 6:-44,-226 z36 7:126,-71 z57 8:-75,-30 z56\nall 19 10R:8 10N:0 20R:5 20N:0 40R:7 40N:0\nsize [20.0, 60.0] aspect [1.0, 1.6] tiles 9 returned 6 t 39\n"
+    },
+    {
+     "seed": 3,
+     "ok": false,
+     "error": null,
+     "details": {
+      "true": 237,
+      "found": 5,
+      "matched": 0,
+      "f1": 0.0
+     },
+     "seconds": 44.8,
+     "printed": "exp 8.0 even 1.00 focus -1.43 um px 2.936\nsig 0.062 det 354\nredo1(323,-18) 1:9,14 z73 2:55,238 z58 3:-118,42 z85 4:78,26 z79 5:-5,60 z93 redo6(-64,-695) 6:-15,-234 z78 7:-164,20 z93 redo8(-535,42) 8:-19,-1 z72\nall 1438 10R:657 10N:4 20R:575 20N:21 40R:357 40N:30\nsize [10.0, 30.0] aspect [3.0, 50.0] tiles 9 returned 5 t 45\n"
+    }
+   ],
+   "comment": "The specimen is mostly a phase object. A \u00b14 \u00b5m defocus pair turned into a phase map shows all three particle types, and noise was the main limit: going from 1 s to 4 s exposure halved it.\n\nStage moves really travel only about 70-95% of the commanded distance, and the error carries over to the next move. The image axes are fixed (mirrored, 83.8\u00b0).\n\nThis first skill does the following:\n- **Focus:** it takes three frames, fits the true focus, and centres the defocus pair on it.\n- **Tiling:** it takes 3 x 3 tiles at 20 000x in a spiral. Each tile is registered against the mosaic so far, and the stage is corrected if it lands too far off.\n- **Detection:** it thresholds the phase map at many levels and keeps the outline with the steepest edge. This should give unbiased sizes and still separate an Au dot sitting on a cube.\n- **Exposure:** it uses 8 s, reduced if the camera saturates. The twin barely charges run time for exposure, but a real microscope would.\n\nThe detector and the tiling are both untested, so the printout covers noise, registration quality and counts per class.",
+   "score": 0.0
+  },
+  {
+   "iteration": 6,
+   "kind": "skill",
+   "file": "06_skill.py",
+   "llm": {
+    "tokens_in": 39122,
+    "tokens_out": 10570,
+    "seconds": 90.8
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 210,
+      "found": 180,
+      "matched": 129,
+      "f1": 0.6615384615384615
+     },
+     "seconds": 42.1,
+     "printed": "exp 4.63 bright 433224 even 0.99 focus -1.35 um px 2.936\nsig 0.084 det 228\nredo1 1:-25,12 z116 2:59,160 z84 redo3 3:-76,23 z117 redo4 4:100,-7 z107 redo5 5:1,52 z110 6:-33,-282 z83 redo7 7:12,-20 z122 redo8 8:5,-1 z112\nall 823 10R:256 10N:162 20R:221 20N:259 40R:58 40N:69\nd hist 0-100 by 10: [129, 194, 224, 149, 79, 28, 12, 1, 5, 0] asp hist 1,1.3,1.6,2,2.5,3,4,6,20: [351, 100, 32, 31, 24, 66, 186, 33]\nsize [10.0, 30.0] aspect [3.0, 50.0] tiles 9 returned 180 t 42\n"
+    },
+    {
+     "seed": 2,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 438,
+      "found": 310,
+      "matched": 269,
+      "f1": 0.7192513368983958
+     },
+     "seconds": 69.4,
+     "printed": "exp 4.35 bright 396454 even 1.00 focus 0.54 um px 2.936\nsig 0.065 det 314\n1:-60,23 z100 2:39,30 z82 3:236,56 z118 4:99,86 z97 redo5 5:-4,44 z111 redo6 6:-11,14 z107 redo7 7:-46,5 z100 8:-183,-45 z123\nall 924 10R:331 10N:136 20R:309 20N:293 40R:101 40N:79\nd hist 0-100 by 10: [62, 219, 248, 213, 96, 45, 17, 9, 6, 4] asp hist 1,1.3,1.6,2,2.5,3,4,6,20: [423, 112, 48, 32, 48, 71, 178, 12]\nsize [20.0, 60.0] aspect [1.0, 1.6] tiles 9 returned 310 t 69\n"
+    },
+    {
+     "seed": 3,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 237,
+      "found": 198,
+      "matched": 154,
+      "f1": 0.7080459770114943
+     },
+     "seconds": 40.1,
+     "printed": "exp 4.56 bright 424810 even 1.00 focus -0.97 um px 2.936\nsig 0.081 det 260\n1:-221,66 z82 2:18,175 z96 redo3 3:36,-19 z133 4:-30,-16 z100 5:-59,71 z118 6:13,269 z99 7:59,1 z121 8:-117,29 z117\nall 1071 10R:356 10N:175 20R:306 20N:319 40R:66 40N:80\nd hist 0-100 by 10: [167, 255, 276, 227, 94, 28, 14, 8, 2, 0] asp hist 1,1.3,1.6,2,2.5,3,4,6,20: [517, 110, 50, 30, 39, 82, 228, 15]\nsize [10.0, 30.0] aspect [3.0, 50.0] tiles 9 returned 198 t 40\n"
+    },
+    {
+     "seed": 4,
+     "ok": false,
+     "error": null,
+     "details": {
+      "true": 150,
+      "found": 62,
+      "matched": 47,
+      "f1": 0.4433962264150944
+     },
+     "seconds": 69.9,
+     "printed": "exp 4.29 bright 400193 even 0.99 focus 1.07 um px 2.936\nsig 0.063 det 205\n1:-124,-33 z93 2:45,185 z109 3:42,28 z142 redo4 4:88,-13 z110 5:-42,-94 z131 redo6 6:42,378 z109 7:-112,4 z96 8:18,-4 z99\nall 661 10R:248 10N:98 20R:214 20N:247 40R:48 40N:76\nd hist 0-100 by 10: [18, 163, 183, 173, 69, 36, 7, 7, 2, 1] asp hist 1,1.3,1.6,2,2.5,3,4,6,20: [288, 50, 32, 27, 46, 70, 128, 20]\nsize [40.0, 120.0] aspect [1.0, 1.6] tiles 9 returned 62 t 70\n"
+    },
+    {
+     "seed": 5,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 443,
+      "found": 276,
+      "matched": 238,
+      "f1": 0.6620305980528512
+     },
+     "seconds": 73.2,
+     "printed": "exp 4.34 bright 393996 even 0.99 focus 0.65 um px 2.936\nsig 0.071 det 258\n1:-23,-35 z123 2:54,155 z85 redo3 3:-54,39 z117 4:98,-17 z89 redo5 5:7,33 z104 6:1,-59 z100 7:-64,-10 z120 redo8 8:-55,-22 z123\nall 824 10R:284 10N:125 20R:270 20N:261 40R:82 40N:78\nd hist 0-100 by 10: [59, 199, 210, 196, 95, 30, 19, 8, 4, 2] asp hist 1,1.3,1.6,2,2.5,3,4,6,20: [358, 91, 52, 34, 33, 84, 158, 14]\nsize [20.0, 60.0] aspect [1.0, 1.6] tiles 9 returned 276 t 73\n"
+    }
+   ],
+   "comment": "The failure looks like camera saturation, caused by my jump to 8 s exposure, rather than a detector fault.\n\n**What I learned**\n- In iteration 1, the brightest pixel was about 516 000 at both 8300x and 11 000x, although the beam density per pixel differed by about 1.6x. That points to a full well near 516 000 counts per pixel at 1024.\n- At 8 s the background alone would be about 620 000, so most of the image was clipped. The clipped pixels still carry noise, so my check for many pixels at the exact maximum missed it.\n- This explains seed 2, where the centre tile gave 6 detections against 249 in iteration 4. It also makes the fitted focus values unreliable.\n- Tile registration still worked, with peak scores of 36-95.\n\n**What I try now**\n- **Exposure:** a 1 s frame measures the brightness, then the exposure is set so the bright fringes stay near 400 000 counts. Any frame above 460 000 is retaken at a shorter exposure.\n- **Noise:** for round particles, two frames are averaged per defocus, because weak cubes had the lowest recall in iteration 4. Needles keep single frames.\n- **Detector and tiling:** these are unchanged, so this run is the first fair test of them. The printout adds the brightness level and the measured size and aspect distributions.",
+   "score": 0.6686354265336825
+  },
+  {
+   "iteration": 7,
+   "kind": "experiment",
+   "file": "07_experiment.py",
+   "llm": {
+    "tokens_in": 47543,
+    "tokens_out": 7690,
+    "seconds": 65.5
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 4,
+     "ok": false,
+     "error": null,
+     "details": {},
+     "seconds": 25.4,
+     "printed": "3 p15 m11) 40N 0.44(t8 p28 m8)\n round recall, centre level: 20:n11 r0.91 0.5/0.7/0.9 | 25:n15 r0.87 0.3/0.9/1.1 | 30:n14 r0.64 0.1/0.6/1.0 | 35:n14 r0.71 0.0/0.5/0.8 | 40:n12 r0.58 0.1/0.2/0.7 | 45:n9 r0.56 -0.1/0.2/0.9 | 50:n6 r0.33 -0.1/0.0/0.3\n rings d30-40 hit n19 P 0.70/0.69/0.50/0.18/0.02/0.00 A 0.997/0.992/0.945/1.004/1.021/1.001 B 0.999/1.028/1.004/0.974/0.990/0.999\n rings d30-40 MISS n9 P 0.11/0.10/0.08/0.04/0.00/-0.00 A 0.998/1.001/0.986/0.996/1.001/1.000 B 0.998/0.999/0.999/0.992/1.002/1.000\n rings d40-50 hit n12 P 0.54/0.54/0.39/0.12/-0.01/-0.01 A 0.998/0.992/0.962/1.009/1.009/1.000 B 0.998/1.016/1.004/0.985/0.993/0.999\n rings d40-50 MISS n9 P 0.11/0.12/0.08/0.02/0.01/0.01 A 0.998/1.001/0.993/0.998/1.004/1.000 B 0.998/1.002/0.993/0.995/1.002/0.999\n rings d50-90 hit n4 P 0.26/0.25/0.19/0.04/-0.08/-0.04 A 0.997/0.988/0.961/1.007/1.004/1.000 B 0.997/1.003/0.991/0.978/0.996/1.000\n rings d50-90 MISS n7 P 0.09/0.09/0.06/0.01/-0.01/-0.01 A 0.997/0.998/0.994/0.999/1.002/1.000 B 0.997/1.000/0.995/0.992/0.998/1.000\n big round 33 lost 22 of which detected with wrong size/shape 5\n  lost d48 asp1.0 nn66 det(dist26 d21 asp1.7) P 0.19/0.18/0.17/0.09/0.01/0.00\n  lost d80 asp1.0 nn119 det(dist89 d167 asp3.1) P -0.03/-0.04/-0.08/0.03/0.00/-0.01\n  lost d54 asp1.0 nn120 det(dist118 d32 asp1.7) P -0.11/-0.12/-0.09/0.01/0.02/0.01\n  lost d48 asp1.0 nn82 det(dist83 d20 asp1.9) P -0.18/-0.18/-0.16/-0.08/-0.05/-0.08\n  lost d51 asp1.0 nn54 det(dist27 d17 asp1.9) P 0.11/0.11/0.08/-0.04/-0.13/-0.10\n  lost d46 asp1.0 nn94 det(dist7 d36 asp1.2) P 0.30/0.30/0.25/0.14/0.06/0.02\n  lost d41 asp1.0 nn120 det(dist142 d37 asp4.6) P 0.12/0.13/0.08/-0.04/-0.09/-0.08\n  lost d55 asp1.0 nn98 det(dist98 d37 asp4.7) P 0.09/0.09/0.06/-0.04/-0.10/-0.10\n false big round 4 det d,asp>truth d,asp,dist: 49,2.1>23,5.0,178; 38,1.3>38,1.0,3; 57,1.2>8,1.0,170; 52,1.8>10,1.0,122\n crop of P x10 around lost d48\n-1 -1 -1 -1 -1 -1 0 0 0 0 0 0 0 0 0 0 0 0 -1 -1 -1 -1 -1 -1 -1\n-1 -1 -1 -1 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 -1 -1 -1 -1 -1\n-1 0 0 -1 0 0 0 0 0 0 0 0 1 1 1 0 0 0 -1 -1 -1 -1 -1 -1 -1\n0 0 0 0 0 -1 0 0 0 -1 -1 0 1 1 1 0 0 -1 -1 -1 -1 -1 -1 -1 -1\n0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 -1 -1 -3 -2 -1 -1 -1 -1 -1 -1\n0 0 0 0 0 -1 -1 0 0 0 1 0 0 -1 -2 -2 -2 -1 -2 -1 -1 -1 0 0 -1\n0 0 0 0 0 0 0 -1 -1 -2 -1 -1 -1 -1 -1 -2 -1 -2 -1 -1 -1 0 0 0 0\n0 0 0 1 0 -1 0 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 -1 0 0 0 0 0\n0 0 1 2 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 0 0 0 0 0 0\n0 0 1 1 1 0 -1 -1 -1 -1 -1 -1 -1 -2 -2 -2 -1 -1 -1 1 1 0 0 0 0\n0 0 1 1 1 0 -1 -1 -1 -1 -1 -2 -2 -2 -2 -2 -2 -2 -1 0 1 0 0 0 0\n0 0 0 0 1 2 0 -1 -1 -1 -2 -2 -2 -2 -2 -2 -2 -2 -2 0 0 0 0 0 0\n0 0 0 0 -1 -1 -2 -1 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -1 0 0 0 0 0\n0 0 0 0 -1 -1 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -3 -3 -1 0 0 0 0 0\n0 0 0 0 -1 -1 -3 -4 -3 -3 -2 -2 -2 -2 -2 -2 -3 -3 -3 -2 0 0 0 0 0\n0 0 0 0 -1 0 -2 -4 -3 -3 -3 -2 -2 -2 -2 -2 -2 -3 -4 -2 -1 0 0 0 -1\n0 0 0 0 0 0 -2 -4 -3 -3 -3 -3 -3 -2 -2 -2 -3 -4 -4 -2 -1 0 -1 -1 -1\n0 0 0 0 0 0 -1 -3 -4 -3 -3 -2 -3 -3 -4 -3 -3 -3 -3 -1 -1 -1 -1 -1 -1\n0 0 0 0 0 0 -1 -3 -4 -3 -3 -2 -1 -1 -2 -2 -3 -2 -1 -1 -1 -1 -1 -1 -1\n-1 -1 -1 0 0 0 -1 -2 -2 -2 -1 -1 -1 -2 -2 -2 -2 -2 -2 -2 -1 -1 -1 -1 -1\n-1 -1 -1 -1 -1 0 0 0 0 0 -1 -1 -2 -3 -2 -2 -2 -2 -2 -2 -2 -1 -1 -1 -1\n-1 -1 -1 -1 -1 -1 -1 -1 -1 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -1 -1 -1\n-1 -1 -1 -1 -1 -1 -1 -1 -2 -2 -2 -2 -3 -3 -3 -3 -3 -3 -2 -2 -2 -2 -1 -1 -1\n## 20000 df2 sm0.7 e4.0 sig 0.112 off 0.2/-0.3 det 192: 10R 0.74(t62 p82 m53) 10N 0.72(t43 p37 m29) 20R 0.61(t83 p55 m42) 20N 0.85(t70 p64 m57) 40R 0.29(t33 p8 m6) 40N 0.53(t8 p22 m8)\n## 20000 df2 sm1.3 e4.0 sig 0.110 off 0.0/-0.2 det 165: 10R 0.70(t62 p76 m48) 10N 0.60(t43 p24 m20) 20R 0.61(t83 p55 m42) 20N 0.85(t70 p60 m55) 40R 0.29(t33 p8 m6) 40N 0.55(t8 p21 m8)\n round recall, centre level: 20:n11 r0.82 0.4/0.8/0.9 | 25:n15 r0.80 0.5/0.9/1.1 | 30:n14 r0.64 0.0/0.7/1.1 | 35:n14 r0.57 0.2/0.5/1.0 | 40:n12 r0.50 0.1/0.3/0.7 | 45:n9 r0.22 -0.2/0.2/1.2 | 50:n6 r0.00 -0.1/0.0/0.4\n## 20000 df8 sm0.7 e4.0 sig 0.050 off -0.9/1.1 det 289: 10R 0.59(t62 p110 m51) 10N 0.51(t43 p52 m24) 20R 0.70(t83 p77 m56) 20N 0.83(t70 p74 m60) 40R 0.45(t33 p25 m13) 40N 0.52(t8 p23 m8)\n## 20000 df8 sm1.3 e4.0 sig 0.050 off -1.1/1.4 det 232: 10R 0.57(t62 p103 m47) 10N 0.51(t43 p31 m19) 20R 0.69(t83 p77 m55) 20N 0.83(t70 p68 m57) 40R 0.51(t33 p26 m15) 40N 0.46(t8 p27 m8)\n round recall, centre level: 20:n11 r0.82 0.2/0.5/0.8 | 25:n15 r0.93 0.3/0.6/1.2 | 30:n14 r0.79 0.2/0.5/0.9 | 35:n14 r0.86 0.1/0.4/0.8 | 40:n12 r0.75 0.1/0.3/0.8 | 45:n9 r0.67 -0.0/0.2/0.9 | 50:n6 r0.83 -0.1/0.1/0.3\n## 28500 df4 sm0.7 e4.0 sig 0.070 off 1.9/1.8 det 167: 10R 0.78(t33 p44 m30) 10N 0.62(t24 p28 m16) 20R 0.78(t52 p45 m38) 20N 0.88(t39 p43 m36) 40R 0.70(t19 p18 m13) 40N 0.42(t5 p19 m5)\n## 28500 df4 sm1.3 e4.0 sig 0.070 off 1.6/2.1 det 143: 10R 0.64(t33 p45 m25) 10N 0.67(t24 p24 m16) 20R 0.78(t52 p45 m38) 20N 0.88(t39 p43 m36) 40R 0.63(t19 p16 m11) 40N 0.43(t5 p18 m5)\n round recall, centre level: 20:n8 r0.50 0.2/0.4/0.9 | 25:n10 r0.80 0.3/0.9/1.6 | 30:n7 r0.86 0.6/0.9/1.4 | 35:n9 r0.89 0.2/0.8/1.3 | 40:n9 r0.78 0.0/0.5/1.2 | 45:n5 r1.00 0.3/1.0/2.0 | 50:n3 r1.00 0.2/0.4/0.8\n rings d30-40 hit n14 P 0.95/0.93/0.69/0.33/0.06/0.02 A 0.998/0.985/0.953/1.007/1.028/1.003 B 0.998/1.030/1.021/0.967/0.983/1.000\n rings d30-40 MISS n2 P 0.14/0.14/0.16/0.19/0.16/0.13 A 0.998/1.005/0.999/0.984/1.006/1.000 B 0.999/0.997/1.001/0.994/1.001/1.000\n rings d40-50 hit n12 P 0.73/0.73/0.55/0.29/0.08/0.04 A 0.998/0.990/0.966/1.001/1.012/1.001 B 0.997/1.020/1.019/0.972/0.994/0.999\n rings d40-50 MISS n2 P 0.00/0.00/-0.06/-0.16/-0.19/-0.15 A 0.998/0.997/0.993/0.993/1.008/1.000 B 0.998/1.007/1.008/0.984/1.000/0.999\n rings d50-90 hit n3 P 0.60/0.60/0.46/0.23/0.02/-0.01 A 0.997/0.998/0.988/0.994/1.013/1.000 B 0.998/1.016/0.995/0.988/0.997/0.999\n big round 19 lost 8 of which detected with wrong size/shape 5\n  lost d48 asp1.0 nn82 det(dist24 d25 asp3.4) P 0.17/0.18/0.21/0.28/0.27/0.20\n  lost d41 asp1.0 nn120 det(dist121 d62 asp1.7) P -0.03/-0.03/-0.09/-0.19/-0.23/-0.18\n  lost d43 asp1.0 nn42 det(dist13 d50 asp2.3) P 0.45/0.46/0.45/0.41/0.39/0.34\n  lost d41 asp1.0 nn81 det(dist12 d6 asp2.3) P 0.31/0.29/0.25/0.26/0.17/0.11\n  lost d41 asp1.0 nn127 det(dist1 d38 asp1.1) P 0.86/0.84/0.61/0.17/-0.02/-0.03\n false big round 5 det d,asp>truth d,asp,dist: 41,1.5>38,1.0,0; 62,1.8>8,1.0,162; 118,1.4>8,1.0,144; 45,2.0>20,1.0,135; 64,1.5>28,5.0,14\n## 28500 df2 sm0.7 e4.0 sig 0.099 off 2.2/1.5 det 141: 10R 0.76(t33 p35 m26) 10N 0.67(t24 p21 m15) 20R 0.81(t52 p42 m38) 20N 0.84(t39 p44 m35) 40R 0.58(t19 p12 m9) 40N 0.42(t5 p19 m5)\n## 28500 df2 sm1.3 e4.0 sig 0.099 off 2.2/1.5 det 117: 10R 0.75(t33 p36 m26) 10N 0.74(t24 p19 m16) 20R 0.77(t52 p41 m36) 20N 0.84(t39 p42 m34) 40R 0.56(t19 p13 m9) 40N 0.42(t5 p19 m5)\n round recall, centre level: 20:n8 r0.75 0.4/0.7/0.9 | 25:n10 r0.80 0.4/1.1/1.4 | 30:n7 r1.00 0.6/0.9/1.7 | 35:n9 r0.78 0.0/0.9/1.3 | 40:n9 r0.56 0.1/0.5/1.2 | 45:n5 r0.60 0.2/0.9/2.1 | 50:n3 r0.67 0.0/0.3/0.8\ntotal t 25\n"
+    }
+   ],
+   "comment": "The exposure fix worked: four of the five seeds now pass. The exception is the 40-120 nm round class on seed 4, where only 47 of 150 particles matched. The other seeds pass by a small margin, with F1 of 0.66-0.72, so I want to find the cause before tuning anything.\n\n**What I suspect**\n- In iteration 4, the phase level at the centre of large cubes fell as the pixels got coarser: 0.86 at 28 500x, 0.29 at 20 000x and 0.13 at 14 000x.\n- This could be phase wrapping. A 40-60 nm MgO cube shifts the phase by several radians in one sharp step, which the reconstruction can't follow. Some cubes would then look flat, hollow or even negative.\n- If so, more exposure won't help. The detector would need to use cube outlines, negative blobs, or a different magnification or defocus.\n\n**What this experiment measures (seed 4, centre tile, same detector as the skill)**\n- **Settings:** F1 per class and round-particle recall at 20 000x and 28 500x for several defocus values.\n- **Profiles:** radial profiles of the phase map and the raw frames, grouped by true size and by found or missed.\n- **Errors:** individual missed large cubes and false positives, to separate \"not seen\" from \"wrong size or shape\"."
+  },
+  {
+   "iteration": 8,
+   "kind": "skill",
+   "file": "08_skill.py",
+   "llm": {
+    "tokens_in": 58979,
+    "tokens_out": 10613,
+    "seconds": 92.0
+   },
+   "violations": [
+    "frame size 2048 (largest allowed: 1024)"
+   ],
+   "runs": [],
+   "comment": "**What I learned**\n- **Magnification is the main lever for large cubes.** In the centre tile of seed 4, F1 for 40-120 nm round particles went from about 0.3-0.5 at 20 000x to 0.70 at 28 500x (\u00b14 \u00b5m, light smoothing). The missed cubes at 20 000x have an almost flat phase (about 0.1 against 0.5-0.7 for the found ones), which fits steep cube edges being under-sampled.\n- **Some large cubes are lost only at the size limit.** One 41 nm cube, for example, was measured as 38 nm.\n- **The other classes already pass at 20 000x**, so I leave them as they are.\n\n**What I try now**\n- **Large round particles:** these now run at 28 500x. The start position is imaged first as the position reference, then a 4 x 4 grid with 1600 nm steps covers the area, including the 6\u00b0 image rotation.\n- **Placement:** the smaller field leaves less margin, so a tile in this mode is retaken if it lands more than 220 nm off (300 nm otherwise).\n- **Frames:** one frame per defocus in this mode, to limit the cost of the extra tiles. A single 2 s frame at 28 500x already gave 0.76 for this class on seed 2.\n- **Size limit:** the lower limit is relaxed to 0.9 x min for this class, because it misses more particles than it wrongly adds.\n\nThe main test is seed 4. Seeds 1, 2, 3 and 5 should stay about the same.",
+   "score": 0.0
+  },
+  {
+   "iteration": 9,
+   "kind": "skill",
+   "file": "09_skill.py",
+   "llm": {
+    "tokens_in": 66200,
+    "tokens_out": 7820,
+    "seconds": 58.6
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 212,
+      "found": 181,
+      "matched": 133,
+      "f1": 0.6768447837150127
+     },
+     "seconds": 36.4,
+     "printed": "exp 4.63 bright 432976 even 0.99 focus -1.36 um px 2.936\nsig 0.081 det 226\n1:-214,26 z114 2r:2,12 z97 3:-279,58 z97 4:36,-12 z101 5:-60,-77 z100 6r:5,61 z83 7:276,-49 z101 8:50,16 z108\ncover 1.000 all 952 10R:309 10N:165 20R:262 20N:288 40R:61 40N:77\nround d hist 0-120 by 10: [155, 175, 134, 77, 39, 12, 8, 0, 1, 1, 0, 0]\nsize [10.0, 30.0] aspect [3.0, 50.0] tiles 9 returned 181 t 36\n"
+    },
+    {
+     "seed": 2,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 437,
+      "found": 254,
+      "matched": 214,
+      "f1": 0.6193921852387845
+     },
+     "seconds": 78.0,
+     "printed": "exp 4.36 bright 396443 even 1.00 focus 0.50 um px 2.936\nsig 0.064 det 322\n1r:-118,18 z97 2:18,55 z78 3r:-46,8 z97 4r:-103,17 z101 5:-31,191 z105 6:9,266 z113 7r:35,-2 z96 8r:-137,24 z110\ncover 1.000 all 820 10R:281 10N:115 20R:252 20N:270 40R:72 40N:78\nround d hist 0-120 by 10: [56, 181, 100, 101, 33, 18, 14, 5, 0, 1, 1, 0]\nsize [20.0, 60.0] aspect [1.0, 1.6] tiles 9 returned 254 t 78\n"
+    },
+    {
+     "seed": 3,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 237,
+      "found": 203,
+      "matched": 152,
+      "f1": 0.6909090909090908
+     },
+     "seconds": 41.2,
+     "printed": "exp 4.56 bright 425075 even 1.00 focus -0.97 um px 2.936\nsig 0.080 det 269\n1:-62,21 z75 2:68,298 z89 3:-111,-37 z127 4:282,8 z115 5:44,230 z122 6r:-10,-64 z77 7:-192,-69 z112 8:-136,53 z114\ncover 1.000 all 1036 10R:361 10N:180 20R:282 20N:317 40R:60 40N:81\nround d hist 0-120 by 10: [144, 215, 146, 86, 35, 15, 8, 2, 0, 0, 0, 0]\nsize [10.0, 30.0] aspect [3.0, 50.0] tiles 9 returned 203 t 41\n"
+    },
+    {
+     "seed": 4,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 150,
+      "found": 150,
+      "matched": 100,
+      "f1": 0.6666666666666666
+     },
+     "seconds": 61.3,
+     "printed": "exp 4.56 bright 400156 even 0.99 focus 1.03 um px 2.090\nsig 0.080 det 154\n1:-96,45 z129 2:-66,24 z160 3:21,80 z134 4r:-32,1 z138 5r:-124,11 z95 6:33,121 z100 7r:9,50 z105 8:54,-52 z105 9r:57,-17 z133 10:125,18 z107 11r:21,237 z152 12:-2,-120 z105 13r:-3,26 z110 14:2,-4 z132 15r:-23,-1 z129 16:-15,-23 z125\ncover 1.000 all 1199 10R:316 10N:188 20R:328 20N:299 40R:115 40N:81\nround d hist 0-120 by 10: [235, 189, 127, 116, 59, 26, 9, 11, 3, 7, 0, 0]\nsize [40.0, 120.0] aspect [1.0, 1.6] tiles 17 returned 150 t 61\n"
+    },
+    {
+     "seed": 5,
+     "ok": true,
+     "error": null,
+     "details": {
+      "true": 443,
+      "found": 273,
+      "matched": 238,
+      "f1": 0.664804469273743
+     },
+     "seconds": 69.7,
+     "printed": "exp 4.34 bright 394002 even 0.99 focus 0.63 um px 2.936\nsig 0.069 det 265\n1:-143,1 z124 2:34,117 z112 3r:3,10 z114 4r:83,-12 z105 5:-11,114 z110 6r:4,39 z83 7:10,-18 z102 8r:2,12 z109\ncover 1.000 all 837 10R:293 10N:125 20R:265 20N:259 40R:84 40N:71\nround d hist 0-120 by 10: [74, 167, 126, 86, 36, 17, 14, 9, 5, 2, 0, 1]\nsize [20.0, 60.0] aspect [1.0, 1.6] tiles 9 returned 273 t 70\n"
+    }
+   ],
+   "comment": "The last skill was rejected before it ran, so there are no new results. The checker read `2048` as a camera frame size. It was actually the side of the registration mosaic, an array in memory, and every camera frame was already 1024.\n\n**Changes**\n- **Mosaic size:** it is now 1920. The outermost 28 500x tiles still have about 540 nm of slack on each side, more than the largest first-landing error seen so far at tile-sized moves (about 500 nm).\n- **Failed registration:** if a tile can't be registered, the skill now keeps the expected position. Before, it would have kept the unreliable match and steered the next move from it.\n\n**Unchanged from iteration 8, still untested**\n- Large round particles are mapped at 28 500x with one start tile plus a 4 x 4 grid, and the lower size limit is relaxed to 0.9 x min.\n- The other classes stay at 20 000x with the settings that passed in iteration 6.\n\nThe main test is seed 4, which scored F1 0.44 at 20 000x. Seeds 1, 2, 3 and 5 should stay about the same. The `cover` value shows whether the tiles leave gaps.",
+   "score": 0.8395835665509906
+  }
+ ]
+}

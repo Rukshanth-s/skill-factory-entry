@@ -1,0 +1,450 @@
+{
+ "task": "raster_count",
+ "model": "claude-opus-5-5",
+ "dev_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "iterations": [
+  {
+   "iteration": 1,
+   "kind": "experiment",
+   "file": "01_experiment.py",
+   "llm": {
+    "tokens_in": 2152,
+    "tokens_out": 3512,
+    "seconds": 29.7
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 44, in main\n    mod.run(m, lambda: ground_truth(m, task, params, truth), **params)\n  File \"skill-factory-entry/logs/raster_count/01_experiment.py\", line 139, in run\n    _, pxs, dt = grab(m, size)\n                 ^^^^^^^^^^^^^\n  File \"skill-factory-entry/logs/raster_count/01_experiment.py\", line 12, in grab\n    im = m.acquisition.acquire_camera_image(CameraType.BM_CETA, size, exp)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope/_acquisition.py\", line 187, in acquire_camera_image\n    call_response = self.__application_client._perform_call(call_request)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 244, in _perform_call\n    call_response = self.__endpoint.perform_call(call_request)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/autoscript_core/orc/engines.py\", line 227, in perform_call\n    raise api_exception\nautoscript_core.orc.engines.CallInterruptException: Call was interrupted because connection to server has been lost and could not be recovered.\n",
+     "details": {},
+     "seconds": 67.0,
+     "printed": "params {'region_nm': [-2423.361549121465, 794.5977885489756, -423.36154912146503, 2794.5977885489756]}\nstage nm [  47.2864988 1801.8547853] z 0.0 a 0.0 b None\nmag MagnificationData(label=Mh 20000 x, magnification_sub_mode=Mh, objective_lens_mode=HM, nominal=20000, calibrated=19600, rotation=0) defocus 0.0 C2 0.457138 spot 3\ntruth type <class 'list'> len 222\ntruth[0:3] [{'x_nm': -2299.2794343853116, 'y_nm': 829.6111418396328, 'd_nm': np.float64(15.671), 'aspect': 1.0}, {'x_nm': -2348.5994343853113, 'y_nm': 1078.5111418396327, 'd_nm': np.float64(8.834), 'aspect': 1.0}, {'x_nm': -2336.7994343853115, 'y_nm': 1110.4211418396328, 'd_nm': np.float64(7.305), 'aspect': 1.0}]\nn 222 min [-2393.44943439   807.15114184] max [-426.33943439 2793.73114184]\nd pct 0,5,25,50,75,95,100 [ 3.1  4.5  6.5  7.7  9.6 12.5 15.7]\nnearest neighbour pct 5,25,50 [22.7 43.6 59.1] touching frac 0.0\npx nm 2.93603396 shape (1024, 1024) FOV nm 3006.49877504 frame s 3.93\nint pct 1,10,50,90,99 [0.00000e+00 0.00000e+00 1.00000e+00 2.63096e+05 2.73095e+05]\n8x8 block means\n [[2.00000e+00 2.00000e+00 2.00000e+00 2.00000e+00 2.00000e+00 2.00000e+00\n  2.00000e+00 2.00000e+00]\n [2.00000e+00 2.00000e+00 2.00000e+00 2.00000e+00 2.00000e+00 2.00000e+00\n  2.00000e+00 2.00000e+00]\n [2.00000e+00 2.00000e+00 1.08200e+03 9.82370e+04 1.07089e+05 2.01900e+03\n  2.00000e+00 2.00000e+00]\n [2.00000e+00 2.00000e+00 1.03358e+05 2.71464e+05 2.71468e+05 8.46630e+04\n  2.00000e+00 2.00000e+00]\n [2.00000e+00 2.00000e+00 1.26430e+05 2.71526e+05 2.69952e+05 5.87890e+04\n  2.00000e+00 2.00000e+00]\n [2.00000e+00 2.00000e+00 8.92200e+03 1.14467e+05 7.24080e+04 2.00000e+00\n  2.00000e+00 2.00000e+00]\n [2.00000e+00 2.00000e+00 2.00000e+00 2.00000e+00 2.00000e+00 2.00000e+00\n  2.00000e+00 2.00000e+00]\n [2.00000e+00 2.00000e+00 2.00000e+00 2.00000e+00 2.00000e+00 2.00000e+00\n  2.00000e+00 2.00000e+00]]\nmove asked (300, 0) readout [300.   0.] feature shift nm 0.0 0.0 q 104.1 move s 0.02\nmove asked (0, 300) readout [  0. 300.] feature shift nm 0.0 0.0 q 104.0 move s 0.04\nregion [-2423.361549121465, 794.5977885489756, -423.36154912146503, 2794.5977885489756] stage at centre [-1416.1  1809.6] asked [-1423.4  1794.6]\nint pct [0.000000e+00 0.000000e+00 1.000000e+00 2.622765e+05 2.733110e+05]\ndetected 7259 area px pct [  6.  10.  19.  43. 138.]\nratio pct .1,1,5,50,99 [0.143 0.269 0.434 1.    2.277]\nfit (matches, yflip, angle, offx, offy):\n   (20, 1, 175.0, -237.5, 212.5)\n   (20, 1, 166.0, -287.5, 137.5)\n   (19, 1, 338.0, 112.5, -612.5)\n   (19, 1, 337.0, -337.5, 112.5)\n   (19, 1, 210.0, -612.5, 187.5)\n   (19, -1, 322.0, 212.5, 12.5)\n   (19, -1, 271.0, -337.5, -437.5)\n   (19, -1, 268.0, 137.5, -62.5)\nsize 512 px 5.87206793 frame s 0.4\nClient lost connection to server\nClient is trying to recover connection...\nClient was not able to recover connection. Next recovery attempt in 0.5s\nClient is trying to recover connection...\nClient was not able to recover connection. Next recovery attempt in 0.5s\nClient is trying to recover connection...\nClient was not able to recover connection. Next recovery attempt in 2.0s\nClient is trying to recover connection...\nClient was not able to recover connection. Next recovery attempt in 2.0s\nClient is trying to recover connection...\nClient was not able to recover connection. Next recovery attempt in 5.0s\nClient is trying to recover connection...\nClient was not able to recover connection. Next recovery attempt in 5.0s\nClient is trying to recover connection...\nClient was not able to recover connection. Next recovery attempt in 5.0s\nClient is trying to recover connection...\nClient was not able to recover connection. Next recovery attempt in 5.0s\nClient is trying to recover connection...\nClient was not able to recover connection. Next recovery attempt in 5.0s\nClient is trying to recover connection...\nClient was not able to recover connection\n"
+    }
+   ],
+   "comment": "This first experiment measures what the skill depends on: pixel size, image contrast, frame timing, stage axis directions and rotation, stage error, and how the truth frame maps to image pixels. It moves the stage in x and y and registers the images. It then goes to the region, detects dark blobs and fits their positions to the true particles over all rotations and flips."
+  },
+  {
+   "iteration": 2,
+   "kind": "experiment",
+   "file": "02_experiment.py",
+   "llm": {
+    "tokens_in": 7929,
+    "tokens_out": 6054,
+    "seconds": 51.8
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 1.0,
+     "printed": ""
+    }
+   ],
+   "comment": "The first experiment gave four results:\n- **Beam:** it lights only about 1.3 \u00b5m of the 3 \u00b5m field at 20 000x. The dark surround and the beam edge spoiled both the detection (7259 false blobs) and the registration (shift of exactly 0).\n- **Particles:** the median diameter is 7.7 nm, only 2.6 px at 20 000x, so counting probably needs a higher magnification.\n- **Stage:** the readout can differ from the requested position by about 15 nm.\n- **Camera:** the server connection dropped during the 2048 frame. I can't tell if the frame size caused it, so I stay at 1024 or below.\n\nThis experiment finds a C2 value that fills the field, then repeats the stage-axis test on background-normalised images with the unlit area masked. It also runs a defocus series at 46 000x and fits the image-to-truth transform at 46 000x and 20 000x. For each fit it prints recall and false detections at several thresholds."
+  },
+  {
+   "iteration": 3,
+   "kind": "experiment",
+   "file": "03_experiment.py",
+   "llm": {
+    "tokens_in": 12615,
+    "tokens_out": 4599,
+    "seconds": 34.9
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    }
+   ],
+   "comment": "The last run failed before any of my code started: the runner couldn't connect to the server at 127.0.0.1:7524. It says nothing about the microscope, and the likely cause is that the server was still down after the connection was lost in iteration 1.\n\nI'm sending the same experiment again, with frames still at 1024 or below. If the connection fails again, the twin server needs a restart on your side, because nothing in this file can fix that.\n\nIt should answer four questions:\n- **Beam:** which C2 value fills the field?\n- **Stage:** what are the axis directions in the image, and how large is the stage error?\n- **Frame:** how do image pixels map to the truth frame?\n- **Detection:** what are the recall and false detections at 46 000x and at 20 000x? This decides the magnification and the number of tiles."
+  },
+  {
+   "iteration": 4,
+   "kind": "experiment",
+   "file": "04_experiment.py",
+   "llm": {
+    "tokens_in": 17237,
+    "tokens_out": 5197,
+    "seconds": 42.6
+   },
+   "violations": [
+    "use of .__name__"
+   ],
+   "runs": [],
+   "comment": "Iterations 2 and 3 both failed in `bench.connect`, before any of my code ran, so there are no new results. The server at 127.0.0.1:7524 has been unreachable since it dropped during the 2048 frame in iteration 1. **Please check that the twin server is running, or restart it, before running this file.** I can't fix that from here, and another failed connection would use up one of the 3 remaining experiments.\n\nI still need these measurements, because a skill written now would be guessing the image orientation, beam setting and detection threshold. This is the same experiment with two changes:\n- **Order:** the image-to-truth fit and detection test now come before the stage-axis test and the defocus series, so the most important results come first if the connection drops again.\n- **Errors:** each part is caught separately, so one failure doesn't lose the rest.\n\nFrames stay at 1024 or below. I don't know that the 2048 frame caused the drop, but there's no need to risk it."
+  },
+  {
+   "iteration": 5,
+   "kind": "experiment",
+   "file": "05_experiment.py",
+   "llm": {
+    "tokens_in": 21601,
+    "tokens_out": 4778,
+    "seconds": 37.2
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    }
+   ],
+   "comment": "# Iteration 5 (experiment)\nThe checker rejected the last file because I used `.__name__` to label the parts. It never ran, so there are no new results. The labels are now plain strings.\n\nI also added 28 500x to the mapping test. Its field should be about 2.1 \u00b5m, so one frame might nearly cover the region if 7.7 nm particles are still detectable there. Comparing 46 000x, 28 500x and 20 000x will decide the magnification and the number of tiles.\n\n**Check that the twin server is running first.** It was unreachable in iterations 2 and 3, and the rejected file didn't test the connection."
+  },
+  {
+   "iteration": 6,
+   "kind": "skill",
+   "file": "06_skill.py",
+   "llm": {
+    "tokens_in": 26279,
+    "tokens_out": 14384,
+    "seconds": 137.0
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    },
+    {
+     "seed": 2,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    },
+    {
+     "seed": 3,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    }
+   ],
+   "comment": "The server at 127.0.0.1:7524 was still unreachable in iteration 5, so there is nothing new about the microscope. **Please restart the twin server before running this file.** Another failed connection would cost an attempt without telling us anything.\n\nI'm sending a skill because I have 8 skill attempts but only 1 experiment left. I'm saving that experiment for when there is a count to check against the truth. This skill measures what the experiments were meant to find, and prints it:\n\n- **Beam:** it spreads C2 until the 20 000x field is lit.\n- **Axes:** two 600 nm stage moves give the image rotation and flip.\n- **Position:** it steps to the region and registers each frame to the last. It then takes one 20 000x frame there as a map.\n- **Counting:** it takes tiles at 46 000x, registers each one to the map, and counts each particle in one tile only.\n\nTwo things are still unverified:\n- **Detection threshold:** 10 % contrast, or 5x the noise if that is higher, is a first guess. The skill prints counts at five thresholds so I can tune it.\n- **Stage direction:** I assume that moving the stage to a position centres that position in the image.\n\nFrames stay at 1024 or below, because the connection dropped during the 2048 frame.",
+   "score": 0.0
+  },
+  {
+   "iteration": 7,
+   "kind": "skill",
+   "file": "07_skill.py",
+   "llm": {
+    "tokens_in": 33629,
+    "tokens_out": 7246,
+    "seconds": 55.2
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    },
+    {
+     "seed": 2,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.7,
+     "printed": ""
+    },
+    {
+     "seed": 3,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    }
+   ],
+   "comment": "# Iteration 7 (skill)\nAll three seeds failed in `bench.connect` before my code ran, so the 0.000 score says nothing about the skill. The server at 127.0.0.1:7524 has refused every connection since it dropped during the 2048 frame in iteration 1.\n\n**Please restart the twin server and check that port 7524 accepts connections before running this file.** I can't fix this from inside a skill, and each failed connection costs an attempt.\n\nI'm resending the same skill because I have no new data to justify changing the method. I'm also keeping the last experiment until there is a count to compare with the truth. The only change is that the beam and axis results are printed again at the end, so the 1500-character limit doesn't cut them off.\n\nThe skill has never run on the microscope, and these points are still unverified:\n- **Detection threshold:** 10 % contrast, or 5x the noise if that is higher, is a first guess. The counts at five contrast levels will help me tune it.\n- **Stage direction:** I assume that moving the stage to a position centres that position in the image.\n- **Beam:** I assume that moving C2 further from focus lights the whole 20 000x field.",
+   "score": 0.0
+  },
+  {
+   "iteration": 8,
+   "kind": "skill",
+   "file": "08_skill.py",
+   "llm": {
+    "tokens_in": 40916,
+    "tokens_out": 7542,
+    "seconds": 59.8
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    },
+    {
+     "seed": 2,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    },
+    {
+     "seed": 3,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    }
+   ],
+   "comment": "# Iteration 8 (skill)\n\nAll three seeds failed in `bench.connect` again, so the 0.000 score is not a result for this skill. My code has not run on the microscope since iteration 1.\n\n**Please don't run this file until the twin server is back.** Nothing is accepting connections on 127.0.0.1:7524, and I can't start the server from a skill. `ss -ltn | grep 7524` should show a listening port. If it doesn't, restart the twin and look in its log for what happened during the 2048 frame in iteration 1. If your rules allow it, attempts that failed to connect shouldn't count.\n\nThe code is the same as in iteration 7, because I have no new data to tune it with. I re-read it and found no reason to change it. It never asks for a 2048 or 4096 frame, in case the frame size caused the crash. I'm keeping the last experiment until there is a count to compare with the truth.\n\nThe first real run should settle three points:\n- **Detection threshold:** `counts at contrast` shows how much the count depends on my guess of 10 %. For comparison, seed 1 had 222 true particles in iteration 1.\n- **Beam and axes:** `lit` should be near 1, and both `sv` values should be near 1.\n- **Registration:** `q` should be well above 5 for each step and tile, and `cover` should be near 1.",
+   "score": 0.0
+  },
+  {
+   "iteration": 9,
+   "kind": "skill",
+   "file": "09_skill.py",
+   "llm": {
+    "tokens_in": 48262,
+    "tokens_out": 7259,
+    "seconds": 56.4
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.7,
+     "printed": ""
+    },
+    {
+     "seed": 2,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.7,
+     "printed": ""
+    },
+    {
+     "seed": 3,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    }
+   ],
+   "comment": "# Iteration 9 (skill)\n\nAll three seeds failed in `bench.connect` again, so this 0.000 doesn't measure the skill either. The skill has never run on the microscope. My only real data is still from iteration 1.\n\n**Please don't run this file until port 7524 accepts connections.** I can't start the server from a skill file. `ss -ltn | grep 7524` should show a listening port. If it doesn't, restart the twin and check its log around the 2048 frame in iteration 1, which is when the connection dropped. I don't know whether that frame caused it, so this skill only uses 512 and 1024 frames.\n\nThe code is the same as in iteration 8, because I have no new data to tune it with. I'm using a skill attempt because 5 are left, and keeping the last experiment until there is a count to compare with the truth.\n\nWhen it does run, I'll check these first:\n- **Detection threshold:** `counts at contrast` shows how much the count depends on my 10 % guess. Seed 1 had 222 true particles in iteration 1.\n- **Beam and axes:** `lit` and both `sv` values should be near 1.\n- **Registration:** `q` should be well above 5 for each step and tile, and `cover` should be near 1.",
+   "score": 0.0
+  },
+  {
+   "iteration": 10,
+   "kind": "skill",
+   "file": "10_skill.py",
+   "llm": {
+    "tokens_in": 55572,
+    "tokens_out": 7920,
+    "seconds": 63.5
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.7,
+     "printed": ""
+    },
+    {
+     "seed": 2,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    },
+    {
+     "seed": 3,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.7,
+     "printed": ""
+    }
+   ],
+   "comment": "# Iteration 9 result and iteration 10 (skill)\n\nAll three seeds failed in `bench.connect` again, before any skill code ran. This 0.000 says nothing about the skill, and I've learned nothing new about the microscope since iteration 1.\n\n**Please fix the server before running this file, because resubmitting can't.** Every run since iteration 1 that got as far as connecting was refused on 127.0.0.1:7524.\n1. Run `ss -ltnp | grep 7524`. If nothing is listening, the twin is down. If a process is listed, it may be a hung leftover that needs to be killed.\n2. Restart the twin and check its log around the 2048 frame in iteration 1, when the connection dropped. I don't know if that frame was the cause.\n3. Confirm that `bench.connect(7524)` works on its own, then run this file.\n\nThe code is unchanged. I checked the coordinate signs, the tile registration and the background filter sizes again and found no errors. It only takes 512 and 1024 frames. I'm keeping the last experiment for when there is a count to compare with the truth.\n\n**This skill is still untested.** In its first real run I'll check:\n- **Threshold:** `counts at contrast` shows how much the count depends on my 10 % guess. Seed 1 has 222 true particles.\n- **Beam and axes:** `lit` and both `sv` values should be near 1.\n- **Registration:** `q` should be well above 5, and `cover` near 1.",
+   "score": 0.0
+  },
+  {
+   "iteration": 11,
+   "kind": "skill",
+   "file": "11_skill.py",
+   "llm": {
+    "tokens_in": 62965,
+    "tokens_out": 7577,
+    "seconds": 58.8
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.7,
+     "printed": ""
+    },
+    {
+     "seed": 2,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    },
+    {
+     "seed": 3,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    }
+   ],
+   "comment": "# Iteration 11 (skill)\n\nAll three seeds failed in `bench.connect` again, so this 0.000 doesn't measure the skill. It has still never run on the microscope, and my only real data is from iteration 1.\n\n**Please pause the loop until the server is back.** Port 7524 has refused every connection since it dropped during iteration 1, and nothing in this file can fix that. If the loop resubmits automatically, the last 3 skill attempts and the experiment will be lost the same way.\n1. Run `ss -ltnp | grep 7524` to see whether the twin is down or a hung process is holding the port.\n2. Restart the twin and check its log around the 2048 frame in iteration 1. The connection dropped during that frame, but I don't know if it was the cause.\n3. Check that `bench.connect(7524)` works on its own, then run this file.\n\nIf possible, also reset the attempts that never connected.\n\nThe code is unchanged, because I have no new data to tune it with. It only takes 512 and 1024 frames. I chose a skill over the experiment because its diagnostics cover several seeds, and the experiment is more useful once there is a count to compare with the truth.\n\nIn the first real run I'll check:\n- **Threshold:** `counts at contrast` shows how much the count depends on my 10 % guess. Seed 1 has 222 true particles.\n- **Beam and axes:** `lit` and both `sv` values should be near 1.\n- **Registration:** `q` should be well above 5, and `cover` near 1.",
+   "score": 0.0
+  },
+  {
+   "iteration": 12,
+   "kind": "experiment",
+   "file": "12_experiment.py",
+   "llm": {
+    "tokens_in": 70366,
+    "tokens_out": 6525,
+    "seconds": 53.0
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    }
+   ],
+   "comment": "# Iteration 12 (experiment)\n\nAll three seeds failed in `bench.connect` again, so the skill is still untested and this 0.000 says nothing about it.\n\n**Please don't run this until `bench.connect(7524)` works on its own.** Every connection has been refused since the server dropped in iteration 1. `ss -ltnp | grep 7524` shows whether the twin is down or a hung process is holding the port.\n\nI'm changing plan and using the last experiment now, not a skill attempt. If the server is back, I get a comparison with the truth and still have both skill attempts to use it. If it's still down, no skill attempt is lost.\n\nThe experiment tests the parts the skill depends on, using the skill's own background and detection code:\n- **Beam:** which C2 value lights the field.\n- **Axes:** whether the rotation and flip from two stage moves match the fit to the true particles.\n- **Magnification and threshold:** found/true ratio, recall and false detections at 46 000x, 28 500x and 20 000x. If a lower magnification is good enough, the skill needs fewer tiles.\n- **Stage error:** the true position against the readout at two more tiles.\n- **Defocus:** whether focusing improves the contrast.\n\nEach part is caught separately, and frames stay at 512 or 1024."
+  },
+  {
+   "iteration": 13,
+   "kind": "skill",
+   "file": "13_skill.py",
+   "llm": {
+    "tokens_in": 76064,
+    "tokens_out": 7496,
+    "seconds": 57.9
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    },
+    {
+     "seed": 2,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    },
+    {
+     "seed": 3,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    }
+   ],
+   "comment": "# Iteration 13 (skill)\n\nThe experiment failed in `bench.connect` too, so there's no new data and the skill has never run on the microscope. The earlier 0.000 scores only show that the server was unreachable.\n\n**Please stop the loop here until the twin server is back.** Only 2 skill attempts are left, and running this file while port 7524 refuses connections will waste one.\n1. Run `ss -ltnp | grep 7524` to see whether the twin is down or a hung process holds the port.\n2. Restart the twin and check its log around the 2048 frame in iteration 1. The connection dropped during that frame, but I don't know if it was the cause.\n3. Check that `bench.connect(7524)` works on its own, then run this file.\n\nIf your rules allow it, please also restore the attempts that never connected, especially the experiments. With none left, I can only tune from the skill's own printed output.\n\nThe method is the same as in iteration 11, because I have nothing to tune it with. It only takes 512 and 1024 frames. The 10 % contrast threshold, the stage direction and the beam spread are still assumptions.\n\nIf it runs, I'll use the last attempt to correct whatever these show:\n- **Threshold:** `counts at contrast` shows how much the count depends on the 10 % guess. Seed 1 has 222 true particles.\n- **Beam and axes:** `lit` and both `sv` values should be near 1.\n- **Registration:** `q` should be well above 5, and `cover` near 1.",
+   "score": 0.0
+  },
+  {
+   "iteration": 14,
+   "kind": "skill",
+   "file": "14_skill.py",
+   "llm": {
+    "tokens_in": 83459,
+    "tokens_out": 8340,
+    "seconds": 68.5
+   },
+   "violations": [],
+   "runs": [
+    {
+     "seed": 1,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    },
+    {
+     "seed": 2,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    },
+    {
+     "seed": 3,
+     "ok": false,
+     "error": "Traceback (most recent call last):\n  File \"skill-factory-entry/factory/runner.py\", line 58, in <module>\n    main()\n  File \"skill-factory-entry/factory/runner.py\", line 35, in main\n    m = bench.connect(port)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"MLM3_Challenges/mlm3/skills.py\", line 70, in connect\n    m.connect(\"127.0.0.1\", port)\n  File \".venv/lib/python3.12/site-packages/autoscript_tem_microscope_client/tem_microscope_client.py\", line 167, in connect\n    raise ApiException(ApiErrorCode.APPLICATION_CLIENT_ERROR, error_message)\nautoscript_core.common.ApiException: Client cannot establish connection with server at [127.0.0.1:7524]\n",
+     "details": {},
+     "seconds": 0.6,
+     "printed": ""
+    }
+   ],
+   "comment": "# Iteration 14 (skill, last attempt)\n\nAll three seeds failed in `bench.connect` again, so there is no new data. **This skill has never run on the microscope, and I can't say whether it meets the 15 % limit.**\n\n**Please hold this file until `bench.connect(7524)` works on its own.** It's the last attempt, and it will be wasted if the server is still down. `ss -ltnp | grep 7524` shows whether the twin is down or a hung process holds the port. The server dropped during the 2048 frame in iteration 1, so its log from then is the place to look. If your rules allow it, please also restore the attempts that never connected, because the skill needs at least one real run for tuning.\n\nThe method is unchanged, because I have nothing to tune it with. I re-checked the coordinate signs and tile registration by reading the code, and it only takes 512 and 1024 frames.\n\nThese assumptions are still untested:\n- **Threshold:** a particle is at least 10 % darker than its background, or 5x the noise if that is higher.\n- **Stage direction:** moving the stage to a position centres that position in the image.\n- **Beam:** moving C2 further from focus lights the whole 20 000x field.\n- **Focus:** the starting focus is good enough, as the skill doesn't adjust it.\n\nIf it runs, compare `counts at contrast` with the 222 true particles on seed 1. `lit`, `sv` and `cover` should be near 1, and `q` well above 5.",
+   "score": 0.0
+  }
+ ]
+}

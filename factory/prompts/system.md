@@ -33,10 +33,10 @@ functools, autoscript_tem_microscope_client. No eval, exec, open, getattr, setat
 from autoscript_tem_microscope_client.enumerations import CameraType, ProjectorMode
 from autoscript_tem_microscope_client.structures import StagePosition, Point
 
-- image: img = m.acquisition.acquire_camera_image(CameraType.BM_CETA, 1024, 0.2)   # size 512, 1024, 2048 or 4096; exposure
+- image: img = m.acquisition.acquire_camera_image(CameraType.BM_CETA, 1024, 0.2)   # size 512 or 1024 (larger is rejected); exposure
   img.data (2-D integer array), img.metadata.binary_result.pixel_size.x (m per pixel). About 1 s at 512, 4-5 s at 1024.
 - the fluorescent screen camera sees the beam: m.detectors.screen.insert(), then CameraType.FLUCAM; for BM_CETA call
-  m.detectors.screen.retract(). Values can saturate at long exposure.
+  m.detectors.screen.retract(). Values can saturate at long exposure. From 660 000x the twin computes atoms: slow and heavy on memory, avoid it.
 - magnification: mags = list(m.optics.magnification.available_values); m.optics.magnification.value = mags[i]; v.nominal.
   Nominal values include 8300, 11000, 14000, 20000, 28500, 46000, 59000, 98000, 120000, 190000, 245000, 320000, 530000.
 - focus: m.optics.focusing.tem.defocus (m, read and write; the readback is 0 at the start and its zero is arbitrary)
