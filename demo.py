@@ -1,6 +1,6 @@
 """Run one finished skill on one seed and show the twin's ground truth before and after. No LLM is used.
 
-    python demo.py [tem_autofocus | eucentric_height | center_c2_aperture] [seed]
+    python demo.py [tem_autofocus | eucentric_height | center_c2_aperture] [seed] [pause in s]
 """
 import contextlib
 import io
@@ -19,12 +19,14 @@ TRUTH = {"tem_autofocus": ("defocus_nm", "nm from focus", 50), "eucentric_height
 def main():
     task = sys.argv[1] if len(sys.argv) > 1 else "tem_autofocus"
     seed = int(sys.argv[2]) if len(sys.argv) > 2 else 101
+    pause = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0     # time to look at the start state
     key, unit, limit = TRUTH[task]
     skill = bench.load_skills(Path(__file__).parent / "skills")[task]
     m = bench.connect()
     params, truth = bench.prepare(m, task, seed)
     print("\n  Skill: %s     Seed: %d     LLM calls: 0\n" % (task, seed))
     print("  Before:  %10.3f %s" % (bench.metrics(m)[key], unit), flush=True)
+    time.sleep(pause)
     t0 = time.time()
     with contextlib.redirect_stdout(io.StringIO()):
         result = skill.run(m, **params)
